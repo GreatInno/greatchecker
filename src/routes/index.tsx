@@ -13,7 +13,6 @@ import {
 } from "lucide-react";
 import { toast } from "sonner";
 
-import logo from "@/assets/great-logo.png.asset.json";
 import { HighlightedDocument } from "@/components/highlighted-document";
 import type { FlagDetail } from "@/components/highlighted-document";
 import { ScoreGauge } from "@/components/score-gauge";
