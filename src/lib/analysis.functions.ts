@@ -8,7 +8,7 @@ const Input = z.object({ text: z.string().min(40, "Add at least 40 characters to
 export const analyzeDocument = createServerFn({ method: "POST" })
   .inputValidator((input: unknown) => Input.parse(input))
   .handler(async ({ data }): Promise<AnalysisResult> => {
-    const { analyzeWithAi, mockAnalysis } = await import("./analysis.server");
+    const { analyzeWithAi, heuristicAnalysis } = await import("./analysis.server");
     try {
       return await analyzeWithAi(data.text);
     } catch (error) {
@@ -17,6 +17,6 @@ export const analyzeDocument = createServerFn({ method: "POST" })
         throw new Error(message);
       }
       console.error(message);
-      return mockAnalysis(data.text);
+      return heuristicAnalysis(data.text);
     }
   });
