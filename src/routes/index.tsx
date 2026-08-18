@@ -91,7 +91,7 @@ function Index() {
       setActive(null);
       const record = saveScan(res, text, title);
       setHistory((prev) => [record, ...prev].slice(0, 25));
-      if (res.mocked) toast.info("Showing demo results — no detection provider responded.");
+      if (res.mocked) toast.info("Analysed with the built-in heuristic engine — no detection provider responded.");
       else toast.success("Analysis complete");
       requestAnimationFrame(() => resultsRef.current?.scrollIntoView({ behavior: "smooth" }));
     } catch (error) {
@@ -228,7 +228,7 @@ function Index() {
                       <Button size="lg" onClick={() => void exportReport(result, title)}>
                         <Download className="mr-2 h-4 w-4" /> Download AI &amp; Plagiarism PDF
                       </Button>
-                      {result.mocked && <Badge variant="outline">Demo data</Badge>}
+                      {result.mocked && <Badge variant="outline">Heuristic engine</Badge>}
                     </div>
                   </div>
                 </div>
