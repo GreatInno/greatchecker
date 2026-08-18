@@ -13,7 +13,6 @@ import {
 } from "lucide-react";
 import { toast } from "sonner";
 
-import logo from "@/assets/great-logo.png.asset.json";
 import { HighlightedDocument } from "@/components/highlighted-document";
 import type { FlagDetail } from "@/components/highlighted-document";
 import { ScoreGauge } from "@/components/score-gauge";
@@ -108,7 +107,7 @@ function Index() {
       <header className="border-border/60 border-b">
         <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-5 py-4">
           <div className="flex items-center gap-3">
-            <img src={logo.url} alt="GREAT Checker logo" className="h-11 w-11 rounded-lg" />
+            <img src="/great-logo.png" alt="GREAT Checker logo" className="h-11 w-11 rounded-lg" />
             <div>
               <h1 className="text-xl font-bold">
                 GREAT <span className="text-gradient-brand">Checker</span>
