@@ -15,6 +15,7 @@ import { toast } from "sonner";
 
 import logo from "@/assets/great-logo.png.asset.json";
 import { HighlightedDocument } from "@/components/highlighted-document";
+import type { FlagDetail } from "@/components/highlighted-document";
 import { ScoreGauge } from "@/components/score-gauge";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -58,6 +59,7 @@ function Index() {
   const [analyzedText, setAnalyzedText] = useState("");
   const [history, setHistory] = useState<ScanRecord[]>([]);
   const [mode, setMode] = useState<"both" | "ai" | "plag">("both");
+  const [active, setActive] = useState<{ detail: FlagDetail; id: string } | null>(null);
   const inputRef = useRef<HTMLInputElement>(null);
   const resultsRef = useRef<HTMLDivElement>(null);
 
@@ -87,6 +89,7 @@ function Index() {
       const res = await analyze({ data: { text } });
       setResult(res);
       setAnalyzedText(text);
+      setActive(null);
       const record = saveScan(res, text, title);
       setHistory((prev) => [record, ...prev].slice(0, 25));
       if (res.mocked) toast.info("Showing demo results — no detection provider responded.");
@@ -223,8 +226,8 @@ function Index() {
                       </p>
                     </div>
                     <div className="flex flex-wrap items-center gap-3">
-                      <Button variant="secondary" onClick={() => void exportReport(result, title)}>
-                        <Download className="mr-2 h-4 w-4" /> Export PDF Report
+                      <Button size="lg" onClick={() => void exportReport(result, title)}>
+                        <Download className="mr-2 h-4 w-4" /> Download AI &amp; Plagiarism PDF
                       </Button>
                       {result.mocked && <Badge variant="outline">Demo data</Badge>}
                     </div>
@@ -255,7 +258,56 @@ function Index() {
                       <span className="mark-plag inline-block h-3 w-6" /> Possible plagiarism
                     </span>
                   </div>
-                  <HighlightedDocument text={analyzedText} result={result} mode={mode} />
+                  <div className="grid gap-5 lg:grid-cols-[1fr_minmax(0,300px)]">
+                    <HighlightedDocument
+                      text={analyzedText}
+                      result={result}
+                      mode={mode}
+                      activeId={active?.id ?? null}
+                      onSelect={(detail, id) => setActive({ detail, id })}
+                    />
+                    <aside className="border-border/70 bg-card/60 h-fit rounded-xl border p-4 lg:sticky lg:top-6">
+                      {!active && (
+                        <p className="text-muted-foreground text-sm leading-6">
+                          Hover or click any highlighted sentence to see why it was flagged.
+                        </p>
+                      )}
+                      {active?.detail.kind === "ai" && (
+                        <div className="space-y-2">
+                          <Badge className="text-[11px]">
+                            {active.detail.flag.confidence} confidence · AI
+                          </Badge>
+                          <p className="text-sm leading-6 italic">
+                            “{active.detail.flag.sentence}”
+                          </p>
+                          <p className="text-muted-foreground text-xs leading-5">
+                            {active.detail.flag.reason}
+                          </p>
+                        </div>
+                      )}
+                      {active?.detail.kind === "plag" && (
+                        <div className="space-y-2">
+                          <Badge variant="outline" className="text-[11px]">
+                            {active.detail.match.similarity}% match · Plagiarism
+                          </Badge>
+                          <p className="text-sm font-medium">{active.detail.match.source}</p>
+                          <p className="text-sm leading-6 italic">
+                            “{active.detail.match.sentence}”
+                          </p>
+                          {active.detail.match.url && (
+                            <a
+                              href={active.detail.match.url}
+                              target="_blank"
+                              rel="noreferrer noopener"
+                              className="text-primary inline-block text-xs break-all underline"
+                            >
+                              {active.detail.match.url}
+                            </a>
+                          )}
+                        </div>
+                      )}
+                    </aside>
+                  </div>
                 </div>
 
                 <div className="grid gap-5 lg:grid-cols-2">
