@@ -120,7 +120,7 @@ function renderDocumentBody(
     doc.setFont("helvetica", info ? "bold" : "normal");
     doc.setFontSize(9.5);
     const lines = doc.splitTextToSize(sentence, bodyW - (info ? 12 : 0)) as string[];
-    const blockH = lines.length * 13 + 6;
+    const blockH = lines.length * 13 + (info ? 16 : 6);
     ensure(c, blockH + 4, () => head());
 
     const top = c.y;
@@ -174,7 +174,7 @@ export function buildAiReport(result: AnalysisResult, title: string, text: strin
 
   c.y = 96;
   doc.setFont("helvetica", "bold");
-  doc.setFontSize(30);
+  doc.setFontSize(26);
   doc.setTextColor(...INK);
   doc.text(`${result.aiScore}% detected as AI`, margin, c.y);
   c.y += 16;
@@ -188,24 +188,24 @@ export function buildAiReport(result: AnalysisResult, title: string, text: strin
   const boxX = margin + c.width * 0.5;
   const boxW = c.width * 0.5;
   doc.setFillColor(...INFO_BG);
-  doc.rect(boxX, 84, boxW, 96, "F");
+  doc.rect(boxX, 112, boxW, 100, "F");
   doc.setFont("helvetica", "bold");
   doc.setFontSize(9.5);
   doc.setTextColor(...INK);
-  doc.text("Caution: Review required.", boxX + 14, 106);
+  doc.text("Caution: Review required.", boxX + 14, 134);
   doc.setFont("helvetica", "normal");
   doc.setFontSize(9);
   const cautionLines = doc.splitTextToSize(
     "It is essential to understand the limitations of AI detection before making decisions about a student's work. Scores are indicators, not proof, and should be combined with human judgement.",
     boxW - 28,
   ) as string[];
-  let cy = 126;
+  let cy = 154;
   for (const l of cautionLines) {
     doc.text(l, boxX + 14, cy);
     cy += 12;
   }
 
-  c.y = Math.max(c.y, 200);
+  c.y = Math.max(c.y, 232);
   doc.setDrawColor(...RULE);
   doc.line(margin, c.y, pw - margin, c.y);
   c.y += 26;
@@ -369,9 +369,10 @@ export function buildPlagiarismReport(result: AnalysisResult, title: string, tex
     doc.setFontSize(big ? 34 : 26);
     doc.setTextColor(...(big ? PLAG : INK));
     const v = String(value);
+    const vw = doc.getTextWidth(v);
     doc.text(v, x, c.y);
     doc.setFontSize(big ? 15 : 12);
-    doc.text("%", x + doc.getTextWidth(v) + 2, c.y);
+    doc.text("%", x + vw + 3, c.y);
     doc.setFont("helvetica", "normal");
     doc.setFontSize(7.5);
     doc.setTextColor(...MUTED);
@@ -402,7 +403,7 @@ export function buildPlagiarismReport(result: AnalysisResult, title: string, tex
     doc.setFont("helvetica", "normal");
     doc.setFontSize(11.5);
     const nameLines = doc.splitTextToSize(m.source, c.width - 110) as string[];
-    const blockH = Math.max(38, nameLines.length * 16 + 20);
+    const blockH = Math.max(46, nameLines.length * 16 + (m.url ? 32 : 22));
     ensure(c, blockH, () => runningHead(c, "Similarity Report", title));
     const top = c.y;
     doc.setFillColor(...color);
