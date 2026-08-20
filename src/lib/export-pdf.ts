@@ -158,7 +158,7 @@ function renderDocumentBody(
    1. AI Writing Report (Turnitin AI overview style)
 ---------------------------------------------------------------- */
 
-export async function exportAiReport(result: AnalysisResult, title: string, text: string) {
+export function buildAiReport(result: AnalysisResult, title: string, text: string): jsPDF {
   const c = newDoc();
   const { doc, margin, pw } = c;
   const label = "AI Writing Overview";
@@ -323,14 +323,18 @@ export async function exportAiReport(result: AnalysisResult, title: string, text
   renderDocumentBody(c, text, map, bodyHead);
 
   footers(c, "AI Writing Report");
-  doc.save(fileName("great-checker-ai-report", title));
+  return doc;
+}
+
+export async function exportAiReport(result: AnalysisResult, title: string, text: string) {
+  buildAiReport(result, title, text).save(fileName("great-checker-ai-report", title));
 }
 
 /* ---------------------------------------------------------------
    2. Similarity / Plagiarism Report (Turnitin originality style)
 ---------------------------------------------------------------- */
 
-export async function exportPlagiarismReport(result: AnalysisResult, title: string, text: string) {
+export function buildPlagiarismReport(result: AnalysisResult, title: string, text: string): jsPDF {
   const c = newDoc();
   const { doc, margin, pw } = c;
   runningHead(c, "Similarity Report", title);
@@ -464,5 +468,9 @@ export async function exportPlagiarismReport(result: AnalysisResult, title: stri
   renderDocumentBody(c, text, map, bodyHead);
 
   footers(c, "Similarity Report");
-  doc.save(fileName("great-checker-similarity-report", title));
+  return doc;
+}
+
+export async function exportPlagiarismReport(result: AnalysisResult, title: string, text: string) {
+  buildPlagiarismReport(result, title, text).save(fileName("great-checker-similarity-report", title));
 }
