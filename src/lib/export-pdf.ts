@@ -1,167 +1,292 @@
 import { jsPDF } from "jspdf";
 
 import type { AnalysisResult } from "./analysis-types";
+import { splitSentences } from "./analysis-types";
 
-const INK: [number, number, number] = [32, 30, 28];
-const MUTED: [number, number, number] = [110, 105, 100];
-const BRAND: [number, number, number] = [214, 122, 40];
-const AI: [number, number, number] = [104, 90, 214];
-const PLAG: [number, number, number] = [200, 70, 40];
-const RISK_HIGH: [number, number, number] = [199, 45, 45];
-const RISK_MID: [number, number, number] = [201, 138, 26];
-const RISK_LOW: [number, number, number] = [32, 128, 88];
+type RGB = [number, number, number];
 
-function riskOf(v: number): { label: string; color: [number, number, number] } {
-  if (v >= 70) return { label: "HIGH RISK", color: RISK_HIGH };
-  if (v >= 35) return { label: "MODERATE", color: RISK_MID };
-  return { label: "LOW RISK", color: RISK_LOW };
+const INK: RGB = [28, 28, 30];
+const MUTED: RGB = [120, 118, 116];
+const RULE: RGB = [222, 220, 218];
+const AI: RGB = [104, 90, 214];
+const AI_SOFT: RGB = [232, 228, 252];
+const PLAG: RGB = [214, 44, 62];
+const PLAG_SOFT: RGB = [255, 226, 222];
+const INFO_BG: RGB = [219, 236, 248];
+
+const SOURCE_COLORS: RGB[] = [
+  [226, 30, 46],
+  [214, 40, 160],
+  [124, 68, 214],
+  [22, 170, 170],
+  [40, 160, 70],
+  [230, 140, 20],
+];
+
+interface Ctx {
+  doc: jsPDF;
+  pw: number;
+  ph: number;
+  margin: number;
+  width: number;
+  y: number;
 }
 
-export async function exportReport(result: AnalysisResult, title: string) {
+function newDoc(): Ctx {
   const doc = new jsPDF({ unit: "pt", format: "a4" });
   const pw = doc.internal.pageSize.getWidth();
   const ph = doc.internal.pageSize.getHeight();
-  const margin = 48;
-  const width = pw - margin * 2;
-  let y = 0;
+  const margin = 52;
+  return { doc, pw, ph, margin, width: pw - margin * 2, y: margin };
+}
 
-  const ensure = (needed: number) => {
-    if (y + needed > ph - margin) {
-      doc.addPage();
-      y = margin;
-    }
-  };
-
-  const text = (
-    value: string,
-    opts: { size?: number; bold?: boolean; color?: [number, number, number]; gap?: number; indent?: number } = {},
-  ) => {
-    const { size = 10.5, bold = false, color = INK, gap = 15, indent = 0 } = opts;
-    doc.setFont("helvetica", bold ? "bold" : "normal");
-    doc.setFontSize(size);
-    doc.setTextColor(...color);
-    const lines = doc.splitTextToSize(value, width - indent) as string[];
-    for (const l of lines) {
-      ensure(gap);
-      doc.text(l, margin + indent, y + gap - 4);
-      y += gap;
-    }
-  };
-
-  const sectionTitle = (label: string) => {
-    y += 14;
-    ensure(34);
-    doc.setFillColor(...BRAND);
-    doc.rect(margin, y + 2, 4, 16, "F");
-    doc.setFont("helvetica", "bold");
-    doc.setFontSize(13);
-    doc.setTextColor(...INK);
-    doc.text(label, margin + 12, y + 15);
-    y += 26;
-    doc.setDrawColor(225, 220, 214);
-    doc.line(margin, y, pw - margin, y);
-    y += 10;
-  };
-
-  // ---- Header banner ----
-  doc.setFillColor(28, 26, 24);
-  doc.rect(0, 0, pw, 110, "F");
-  doc.setFillColor(...BRAND);
-  doc.rect(0, 108, pw, 4, "F");
-  doc.setTextColor(255, 255, 255);
-  doc.setFont("helvetica", "bold");
-  doc.setFontSize(22);
-  doc.text("GREAT Checker — Analysis Report", margin, 48);
-  doc.setFont("helvetica", "normal");
-  doc.setFontSize(10);
-  doc.setTextColor(215, 210, 205);
-  doc.text(`Document: ${title}`, margin, 70);
-  doc.text(
-    `Date: ${new Date().toLocaleString()}    ·    Word count: ${result.wordCount}`,
-    margin,
-    88,
-  );
-  y = 140;
-
-  // ---- Metric boxes ----
-  const gap = 18;
-  const boxW = (width - gap) / 2;
-  const boxH = 104;
-  const metric = (x: number, label: string, value: number, accent: [number, number, number]) => {
-    const risk = riskOf(value);
-    // bold bordered grid box
-    doc.setFillColor(252, 250, 248);
-    doc.setDrawColor(...risk.color);
-    doc.setLineWidth(1.6);
-    doc.roundedRect(x, y, boxW, boxH, 6, 6, "FD");
-    doc.setLineWidth(0.5);
-    // accent header strip
-    doc.setFillColor(...accent);
-    doc.rect(x + 1, y + 1, boxW - 2, 22, "F");
-    doc.setFont("helvetica", "bold");
-    doc.setFontSize(10);
-    doc.setTextColor(255, 255, 255);
-    doc.text(label.toUpperCase(), x + 12, y + 16);
-    // big value
-    doc.setFontSize(38);
-    doc.setTextColor(...risk.color);
-    doc.text(`${value}%`, x + 12, y + 68);
-    // progress bar
-    const barY = y + 78;
-    const barW = boxW - 24;
-    doc.setFillColor(232, 228, 222);
-    doc.roundedRect(x + 12, barY, barW, 7, 3.5, 3.5, "F");
-    doc.setFillColor(...risk.color);
-    doc.roundedRect(x + 12, barY, Math.max(3, (barW * value) / 100), 7, 3.5, 3.5, "F");
-    // risk badge
-    doc.setFontSize(9);
-    doc.setTextColor(...risk.color);
-    const bw = doc.getTextWidth(risk.label) + 14;
-    doc.setDrawColor(...risk.color);
-    doc.roundedRect(x + boxW - 12 - bw, y + 44, bw, 18, 4, 4, "S");
-    doc.text(risk.label, x + boxW - 12 - bw + 7, y + 56);
-    doc.setDrawColor(228, 222, 216);
-  };
-  metric(margin, "AI Detection Score", result.aiScore, AI);
-  metric(margin + boxW + gap, "Plagiarism Score", result.plagiarismScore, PLAG);
-  y += boxH + 6;
-
-  // ---- Executive summary ----
-  sectionTitle("Executive Summary");
-  text(
-    result.summary ||
-      "No summary was returned for this document. Review the flagged sections below for detail.",
-    { size: 10.5, gap: 15 },
-  );
-
-  // ---- AI section ----
-  sectionTitle(`Flagged AI Sentences (${result.aiFlags.length})`);
-  if (!result.aiFlags.length) {
-    text("No AI-generated sentences were detected.", { color: MUTED });
+function ensure(c: Ctx, needed: number, onNewPage?: (c: Ctx) => void) {
+  if (c.y + needed > c.ph - 60) {
+    c.doc.addPage();
+    c.y = c.margin;
+    onNewPage?.(c);
   }
-  result.aiFlags.forEach((f, i) => {
-    // measure block height
-    doc.setFont("helvetica", "bolditalic");
+}
+
+function runningHead(c: Ctx, label: string, docName: string) {
+  const { doc, margin, pw } = c;
+  doc.setFont("helvetica", "bold");
+  doc.setFontSize(11);
+  doc.setTextColor(...INK);
+  doc.text("GREAT Checker", margin, 34);
+  doc.setFont("helvetica", "normal");
+  doc.setFontSize(9);
+  doc.setTextColor(...MUTED);
+  doc.text(label, margin + 92, 34);
+  const right = doc.splitTextToSize(docName, 220)[0] as string;
+  doc.text(right, pw - margin - doc.getTextWidth(right), 34);
+  doc.setDrawColor(...RULE);
+  doc.line(margin, 46, pw - margin, 46);
+  c.y = Math.max(c.y, 70);
+}
+
+function footers(c: Ctx, label: string) {
+  const { doc, margin, pw, ph } = c;
+  const pages = doc.getNumberOfPages();
+  for (let p = 1; p <= pages; p++) {
+    doc.setPage(p);
+    doc.setFont("helvetica", "normal");
+    doc.setFontSize(8.5);
+    doc.setTextColor(...MUTED);
+    doc.text(`GREAT Checker — ${label}`, margin, ph - 26);
+    doc.text(`Page ${p} of ${pages}`, pw - margin - 56, ph - 26);
+  }
+}
+
+function paragraph(c: Ctx, value: string, opts: { size?: number; bold?: boolean; color?: RGB; gap?: number; indent?: number; maxWidth?: number } = {}) {
+  const { size = 10, bold = false, color = INK, gap = 14, indent = 0, maxWidth } = opts;
+  const { doc, margin } = c;
+  doc.setFont("helvetica", bold ? "bold" : "normal");
+  doc.setFontSize(size);
+  doc.setTextColor(...color);
+  const lines = doc.splitTextToSize(value, maxWidth ?? c.width - indent) as string[];
+  for (const l of lines) {
+    ensure(c, gap);
+    doc.text(l, margin + indent, c.y + gap - 4);
+    c.y += gap;
+  }
+}
+
+function fileName(prefix: string, title: string) {
+  return `${prefix}-${title.replace(/\W+/g, "-").toLowerCase() || "report"}.pdf`;
+}
+
+/* ---------------------------------------------------------------
+   Line-by-line document rendering with sentence highlights
+---------------------------------------------------------------- */
+
+function normalize(s: string) {
+  return s.replace(/\s+/g, " ").trim().toLowerCase();
+}
+
+function renderDocumentBody(
+  c: Ctx,
+  text: string,
+  flagged: Map<string, { color: RGB; soft: RGB; tag: string }>,
+  head: () => void,
+) {
+  const { doc, margin } = c;
+  const sentences = splitSentences(text);
+  const numW = 26;
+  const bodyW = c.width - numW - 8;
+
+  sentences.forEach((sentence, i) => {
+    const info = flagged.get(normalize(sentence));
+    doc.setFont("helvetica", info ? "bold" : "normal");
+    doc.setFontSize(9.5);
+    const lines = doc.splitTextToSize(sentence, bodyW - (info ? 12 : 0)) as string[];
+    const blockH = lines.length * 13 + (info ? 16 : 6);
+    ensure(c, blockH + 4, () => head());
+
+    const top = c.y;
+    if (info) {
+      doc.setFillColor(...info.soft);
+      doc.rect(margin + numW, top - 2, c.width - numW, blockH, "F");
+      doc.setFillColor(...info.color);
+      doc.rect(margin + numW, top - 2, 3, blockH, "F");
+    }
+    doc.setFont("helvetica", "normal");
+    doc.setFontSize(8);
+    doc.setTextColor(...MUTED);
+    doc.text(String(i + 1).padStart(2, "0"), margin, top + 9);
+
+    doc.setFont("helvetica", info ? "bold" : "normal");
+    doc.setFontSize(9.5);
+    doc.setTextColor(...INK);
+    let ly = top + 9;
+    for (const l of lines) {
+      doc.text(l, margin + numW + (info ? 12 : 6), ly);
+      ly += 13;
+    }
+    if (info) {
+      doc.setFont("helvetica", "bold");
+      doc.setFontSize(7.5);
+      doc.setTextColor(...info.color);
+      const tw = doc.getTextWidth(info.tag);
+      doc.text(info.tag, margin + c.width - tw - 6, top + blockH - 1);
+    }
+    c.y = top + blockH + 4;
+  });
+}
+
+/* ---------------------------------------------------------------
+   1. AI Writing Report (Turnitin AI overview style)
+---------------------------------------------------------------- */
+
+export function buildAiReport(result: AnalysisResult, title: string, text: string): jsPDF {
+  const c = newDoc();
+  const { doc, margin, pw } = c;
+  const label = "AI Writing Overview";
+  runningHead(c, label, title);
+
+  const highCount = result.aiFlags.filter((f) => f.confidence === "High").length;
+  const paraphrased = Math.max(
+    0,
+    Math.round((result.aiFlags.filter((f) => f.confidence !== "High").length /
+      Math.max(1, result.aiFlags.length)) * result.aiScore),
+  );
+  const aiOnly = Math.max(0, result.aiScore - paraphrased);
+
+  c.y = 96;
+  doc.setFont("helvetica", "bold");
+  doc.setFontSize(26);
+  doc.setTextColor(...INK);
+  doc.text(`${result.aiScore}% detected as AI`, margin, c.y);
+  c.y += 16;
+  paragraph(
+    c,
+    "The percentage indicates the combined amount of likely AI-generated text as well as likely AI-generated text that was also likely AI-paraphrased.",
+    { size: 9.5, color: [70, 68, 66], gap: 13, maxWidth: c.width * 0.44 },
+  );
+
+  // caution box (right column)
+  const boxX = margin + c.width * 0.5;
+  const boxW = c.width * 0.5;
+  doc.setFillColor(...INFO_BG);
+  doc.rect(boxX, 112, boxW, 100, "F");
+  doc.setFont("helvetica", "bold");
+  doc.setFontSize(9.5);
+  doc.setTextColor(...INK);
+  doc.text("Caution: Review required.", boxX + 14, 134);
+  doc.setFont("helvetica", "normal");
+  doc.setFontSize(9);
+  const cautionLines = doc.splitTextToSize(
+    "It is essential to understand the limitations of AI detection before making decisions about a student's work. Scores are indicators, not proof, and should be combined with human judgement.",
+    boxW - 28,
+  ) as string[];
+  let cy = 154;
+  for (const l of cautionLines) {
+    doc.text(l, boxX + 14, cy);
+    cy += 12;
+  }
+
+  c.y = Math.max(c.y, 232);
+  doc.setDrawColor(...RULE);
+  doc.line(margin, c.y, pw - margin, c.y);
+  c.y += 26;
+
+  doc.setFont("helvetica", "bold");
+  doc.setFontSize(15);
+  doc.setTextColor(...INK);
+  doc.text("Detection Groups", margin, c.y);
+  c.y += 24;
+
+  const group = (count: number, name: string, pct: number, desc: string, dot: RGB) => {
+    doc.setFillColor(...dot);
+    doc.circle(margin + 8, c.y + 2, 8, "F");
+    doc.setFont("helvetica", "bold");
     doc.setFontSize(10);
-    const quote = doc.splitTextToSize(`“${f.sentence}”`, width - 44) as string[];
+    doc.setTextColor(...INK);
+    doc.text(`${count}`, margin + 26, c.y + 6);
+    doc.text(`${name}   ${pct}%`, margin + 40, c.y + 6);
     doc.setFont("helvetica", "normal");
     doc.setFontSize(9);
-    const reason = doc.splitTextToSize(f.reason, width - 56) as string[];
-    const blockH = 26 + quote.length * 14 + 10 + reason.length * 12 + 12;
-    ensure(blockH + 8);
+    doc.setTextColor(...MUTED);
+    const lines = doc.splitTextToSize(desc, c.width - 60) as string[];
+    let ly = c.y + 20;
+    for (const l of lines) {
+      doc.text(l, margin + 40, ly);
+      ly += 12;
+    }
+    c.y = ly + 12;
+  };
+  group(highCount, "AI-generated only", aiOnly, "Likely AI-generated text from a large-language model.", [70, 190, 190]);
+  group(
+    result.aiFlags.length - highCount,
+    "AI-generated text that was AI-paraphrased",
+    paraphrased,
+    "Likely AI-generated text that was likely revised using an AI-paraphrase tool or word spinner.",
+    AI,
+  );
 
-    const top = y;
+  doc.setDrawColor(...RULE);
+  doc.line(margin, c.y, pw - margin, c.y);
+  c.y += 18;
+  paragraph(c, "Disclaimer", { size: 8.5, bold: true, gap: 12 });
+  paragraph(
+    c,
+    "Our AI writing assessment is designed to help educators identify text that might be prepared by a generative AI tool. It may not always be accurate (it may produce false positive or false negative results), so it should not be used as the sole basis for adverse actions against a student.",
+    { size: 8, color: MUTED, gap: 11 },
+  );
+
+  // Summary + word count strip
+  c.y += 10;
+  paragraph(c, `Document: ${title}    ·    Words: ${result.wordCount}    ·    Date: ${new Date().toLocaleString()}`, {
+    size: 8.5,
+    color: MUTED,
+    gap: 12,
+  });
+
+  // ---- Flagged sentences detail ----
+  doc.addPage();
+  c.y = c.margin;
+  runningHead(c, "AI Writing — Flagged Sentences", title);
+  paragraph(c, `Flagged AI Sentences (${result.aiFlags.length})`, { size: 14, bold: true, gap: 24 });
+  if (!result.aiFlags.length) paragraph(c, "No AI-generated sentences were detected.", { color: MUTED });
+  result.aiFlags.forEach((f, i) => {
+    doc.setFont("helvetica", "bolditalic");
+    doc.setFontSize(10);
+    const quote = doc.splitTextToSize(`\u201C${f.sentence}\u201D`, c.width - 44) as string[];
+    doc.setFont("helvetica", "normal");
+    doc.setFontSize(9);
+    const reason = doc.splitTextToSize(f.reason, c.width - 56) as string[];
+    const blockH = 26 + quote.length * 14 + 10 + reason.length * 12 + 12;
+    ensure(c, blockH + 8, () => runningHead(c, "AI Writing — Flagged Sentences", title));
+    const top = c.y;
     doc.setFillColor(252, 251, 255);
-    doc.setDrawColor(222, 218, 240);
-    doc.roundedRect(margin, top, width, blockH, 6, 6, "FD");
+    doc.setDrawColor(...AI_SOFT);
+    doc.roundedRect(margin, top, c.width, blockH, 6, 6, "FD");
     doc.setFillColor(...AI);
     doc.rect(margin, top + 1, 4, blockH - 2, "F");
-
     doc.setFont("helvetica", "bold");
     doc.setFontSize(9.5);
     doc.setTextColor(...AI);
     doc.text(`${i + 1}.  [${f.confidence.toUpperCase()} CONFIDENCE]`, margin + 16, top + 18);
-
     let iy = top + 34;
     doc.setFont("helvetica", "bolditalic");
     doc.setFontSize(10);
@@ -170,91 +295,183 @@ export async function exportReport(result: AnalysisResult, title: string) {
       doc.text(l, margin + 16, iy);
       iy += 14;
     }
-
-    const rBoxTop = iy - 4;
-    const rBoxH = reason.length * 12 + 14;
+    const rTop = iy - 4;
     doc.setFillColor(240, 238, 235);
-    doc.roundedRect(margin + 28, rBoxTop, width - 44, rBoxH, 4, 4, "F");
+    doc.roundedRect(margin + 28, rTop, c.width - 44, reason.length * 12 + 14, 4, 4, "F");
     doc.setFont("helvetica", "normal");
     doc.setFontSize(9);
     doc.setTextColor(...MUTED);
-    let ry = rBoxTop + 13;
+    let ry = rTop + 13;
     for (const l of reason) {
       doc.text(l, margin + 38, ry);
       ry += 12;
     }
-
-    y = top + blockH + 10;
+    c.y = top + blockH + 10;
   });
 
-  // ---- Plagiarism section ----
-  sectionTitle(`Plagiarism Matches (${result.plagiarismMatches.length})`);
-  if (!result.plagiarismMatches.length) {
-    text("No matching sources were found.", { color: MUTED });
+  // ---- Line-by-line document ----
+  doc.addPage();
+  c.y = c.margin;
+  const bodyHead = () => runningHead(c, "AI Writing — Document Text", title);
+  bodyHead();
+  paragraph(c, "Document text, line by line", { size: 13, bold: true, gap: 20 });
+  paragraph(c, "Highlighted lines were flagged as likely AI-generated.", { size: 9, color: MUTED, gap: 18 });
+  const map = new Map<string, { color: RGB; soft: RGB; tag: string }>();
+  result.aiFlags.forEach((f) =>
+    map.set(normalize(f.sentence), { color: AI, soft: AI_SOFT, tag: `AI · ${f.confidence.toUpperCase()}` }),
+  );
+  renderDocumentBody(c, text, map, bodyHead);
+
+  footers(c, "AI Writing Report");
+  return doc;
+}
+
+export async function exportAiReport(result: AnalysisResult, title: string, text: string) {
+  buildAiReport(result, title, text).save(fileName("great-checker-ai-report", title));
+}
+
+/* ---------------------------------------------------------------
+   2. Similarity / Plagiarism Report (Turnitin originality style)
+---------------------------------------------------------------- */
+
+export function buildPlagiarismReport(result: AnalysisResult, title: string, text: string): jsPDF {
+  const c = newDoc();
+  const { doc, margin, pw } = c;
+  runningHead(c, "Similarity Report", title);
+
+  c.y = 92;
+  doc.setFont("helvetica", "normal");
+  doc.setFontSize(17);
+  doc.setTextColor(...INK);
+  const titleLines = doc.splitTextToSize(title, c.width) as string[];
+  for (const l of titleLines) {
+    doc.text(l, margin, c.y);
+    c.y += 21;
   }
-  result.plagiarismMatches.forEach((m, i) => {
-    doc.setFont("helvetica", "bolditalic");
-    doc.setFontSize(10);
-    const quote = doc.splitTextToSize(`“${m.sentence}”`, width - 44) as string[];
-    const blockH = 24 + (m.url ? 14 : 0) + 10 + quote.length * 14 + 10;
-    ensure(blockH + 8);
+  c.y += 6;
+  doc.setFont("helvetica", "bold");
+  doc.setFontSize(8.5);
+  doc.setTextColor(...PLAG);
+  doc.text("ORIGINALITY REPORT", margin, c.y);
+  c.y += 8;
+  doc.setDrawColor(...RULE);
+  doc.line(margin, c.y, pw - margin, c.y);
+  c.y += 34;
 
-    const top = y;
-    doc.setFillColor(255, 251, 249);
-    doc.setDrawColor(240, 214, 206);
-    doc.roundedRect(margin, top, width, blockH, 6, 6, "FD");
-    doc.setFillColor(...PLAG);
-    doc.rect(margin, top + 1, 4, blockH - 2, "F");
+  const internet = result.plagiarismMatches.filter((m) => m.url).length;
+  const total = Math.max(1, result.plagiarismMatches.length);
+  const internetPct = Math.round((internet / total) * result.plagiarismScore);
+  const publications = 0;
+  const otherPct = Math.max(0, result.plagiarismScore - internetPct - publications);
 
-    // structured row: Source | Match % | URL
+  const stat = (x: number, value: number, label: string, big: boolean) => {
     doc.setFont("helvetica", "bold");
-    doc.setFontSize(9.5);
-    doc.setTextColor(...PLAG);
-    const head = `${i + 1}.  ${m.source}`;
-    doc.text(head, margin + 16, top + 17);
-    const pct = `${m.similarity}% MATCH`;
-    doc.setTextColor(...INK);
-    doc.text(pct, margin + width - 16 - doc.getTextWidth(pct), top + 17);
-    doc.setDrawColor(240, 214, 206);
-    doc.line(margin + 16, top + 23, margin + width - 16, top + 23);
+    doc.setFontSize(big ? 34 : 26);
+    doc.setTextColor(...(big ? PLAG : INK));
+    const v = String(value);
+    const vw = doc.getTextWidth(v);
+    doc.text(v, x, c.y);
+    doc.setFontSize(big ? 15 : 12);
+    doc.text("%", x + vw + 3, c.y);
+    doc.setFont("helvetica", "normal");
+    doc.setFontSize(7.5);
+    doc.setTextColor(...MUTED);
+    doc.text(label.toUpperCase(), x, c.y + 15);
+  };
+  const colW = c.width / 4;
+  stat(margin, result.plagiarismScore, "Similarity index", true);
+  stat(margin + colW, internetPct, "Internet sources", false);
+  stat(margin + colW * 2, publications, "Publications", false);
+  stat(margin + colW * 3, otherPct, "Other matches", false);
+  c.y += 34;
+  doc.setDrawColor(...RULE);
+  doc.line(margin, c.y, pw - margin, c.y);
+  c.y += 22;
 
-    let iy = top + 36;
-    if (m.url) {
-      doc.setFont("helvetica", "normal");
-      doc.setFontSize(8.5);
-      doc.setTextColor(...MUTED);
-      doc.text(m.url, margin + 16, iy);
-      iy += 14;
-    }
-    doc.setFont("helvetica", "bolditalic");
+  doc.setFont("helvetica", "bold");
+  doc.setFontSize(8.5);
+  doc.setTextColor(...PLAG);
+  doc.text("PRIMARY SOURCES", margin, c.y);
+  c.y += 18;
+
+  if (!result.plagiarismMatches.length) {
+    paragraph(c, "No matching sources were found for this submission.", { color: MUTED });
+  }
+
+  result.plagiarismMatches.forEach((m, i) => {
+    const color = SOURCE_COLORS[i % SOURCE_COLORS.length]!;
+    doc.setFont("helvetica", "normal");
+    doc.setFontSize(11.5);
+    const nameLines = doc.splitTextToSize(m.source, c.width - 110) as string[];
+    const blockH = Math.max(46, nameLines.length * 16 + (m.url ? 32 : 22));
+    ensure(c, blockH, () => runningHead(c, "Similarity Report", title));
+    const top = c.y;
+    doc.setFillColor(...color);
+    doc.rect(margin, top + 2, 18, 18, "F");
+    doc.setFont("helvetica", "bold");
     doc.setFontSize(10);
-    doc.setTextColor(...INK);
-    for (const l of quote) {
-      doc.text(l, margin + 16, iy);
-      iy += 14;
+    doc.setTextColor(255, 255, 255);
+    doc.text(String(i + 1), margin + 9 - doc.getTextWidth(String(i + 1)) / 2, top + 15);
+
+    doc.setFont("helvetica", "normal");
+    doc.setFontSize(11.5);
+    doc.setTextColor(...color);
+    let ny = top + 15;
+    for (const l of nameLines) {
+      doc.text(l, margin + 30, ny);
+      ny += 16;
+    }
+    doc.setFontSize(7.5);
+    doc.setTextColor(...MUTED);
+    doc.text(m.url ? "Internet Source" : "Repeated / boilerplate text", margin + 30, ny);
+    if (m.url) {
+      doc.setFontSize(7.5);
+      doc.text(doc.splitTextToSize(m.url, c.width - 130)[0] as string, margin + 30, ny + 10);
     }
 
-    y = top + blockH + 10;
+    doc.setFont("helvetica", "bold");
+    doc.setFontSize(20);
+    doc.setTextColor(...INK);
+    const pv = String(m.similarity);
+    doc.text(pv, pw - margin - 22 - doc.getTextWidth(pv), top + 18);
+    doc.setFontSize(10);
+    doc.text("%", pw - margin - 18, top + 18);
+
+    c.y = top + blockH;
+    doc.setDrawColor(...RULE);
+    doc.line(margin, c.y - 4, pw - margin, c.y - 4);
   });
 
-  if (result.mocked) {
-    y += 12;
-    text("Note: scores produced by the built-in local heuristic engine (no third-party detection API key configured).", {
-      size: 9,
-      color: MUTED,
-    });
-  }
+  c.y += 12;
+  paragraph(c, "Summary", { size: 11, bold: true, gap: 16 });
+  paragraph(c, result.summary || "No summary was returned for this document.", { size: 9.5, gap: 13 });
+  paragraph(c, `Words: ${result.wordCount}    ·    Date: ${new Date().toLocaleString()}`, {
+    size: 8.5,
+    color: MUTED,
+    gap: 14,
+  });
 
-  // ---- Footers ----
-  const pages = doc.getNumberOfPages();
-  for (let p = 1; p <= pages; p++) {
-    doc.setPage(p);
-    doc.setFont("helvetica", "normal");
-    doc.setFontSize(8.5);
-    doc.setTextColor(...MUTED);
-    doc.text("GREAT Checker — AI & Plagiarism Analysis Report", margin, ph - 24);
-    doc.text(`Page ${p} of ${pages}`, pw - margin - 52, ph - 24);
-  }
+  // ---- Line-by-line document ----
+  doc.addPage();
+  c.y = c.margin;
+  const bodyHead = () => runningHead(c, "Similarity — Document Text", title);
+  bodyHead();
+  paragraph(c, "Document text, line by line", { size: 13, bold: true, gap: 20 });
+  paragraph(c, "Highlighted lines matched a source listed above.", { size: 9, color: MUTED, gap: 18 });
+  const map = new Map<string, { color: RGB; soft: RGB; tag: string }>();
+  result.plagiarismMatches.forEach((m, i) =>
+    map.set(normalize(m.sentence), {
+      color: SOURCE_COLORS[i % SOURCE_COLORS.length]!,
+      soft: PLAG_SOFT,
+      tag: `SOURCE ${i + 1} · ${m.similarity}%`,
+    }),
+  );
+  renderDocumentBody(c, text, map, bodyHead);
 
-  doc.save(`great-checker-${title.replace(/\W+/g, "-").toLowerCase() || "report"}.pdf`);
+  footers(c, "Similarity Report");
+  return doc;
+}
+
+export async function exportPlagiarismReport(result: AnalysisResult, title: string, text: string) {
+  buildPlagiarismReport(result, title, text).save(fileName("great-checker-similarity-report", title));
 }

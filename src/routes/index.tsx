@@ -23,7 +23,7 @@ import { Textarea } from "@/components/ui/textarea";
 import { Toaster } from "@/components/ui/sonner";
 import { analyzeDocument } from "@/lib/analysis.functions";
 import type { AnalysisResult, ScanRecord } from "@/lib/analysis-types";
-import { exportReport } from "@/lib/export-pdf";
+import { exportAiReport, exportPlagiarismReport } from "@/lib/export-pdf";
 import { extractText } from "@/lib/extract-text";
 import { deleteScan, loadHistory, saveScan } from "@/lib/history";
 
@@ -225,8 +225,18 @@ function Index() {
                       </p>
                     </div>
                     <div className="flex flex-wrap items-center gap-3">
-                      <Button size="lg" onClick={() => void exportReport(result, title)}>
-                        <Download className="mr-2 h-4 w-4" /> Download AI &amp; Plagiarism PDF
+                      <Button
+                        size="lg"
+                        onClick={() => void exportAiReport(result, title, analyzedText)}
+                      >
+                        <Download className="mr-2 h-4 w-4" /> AI Writing Report PDF
+                      </Button>
+                      <Button
+                        size="lg"
+                        variant="secondary"
+                        onClick={() => void exportPlagiarismReport(result, title, analyzedText)}
+                      >
+                        <Download className="mr-2 h-4 w-4" /> Similarity Report PDF
                       </Button>
                       {result.mocked && <Badge variant="outline">Heuristic engine</Badge>}
                     </div>
@@ -396,8 +406,21 @@ function Index() {
                   >
                     Open
                   </Button>
-                  <Button size="sm" variant="ghost" onClick={() => void exportReport(scan, scan.title)}>
-                    <Download className="h-4 w-4" />
+                  <Button
+                    size="sm"
+                    variant="ghost"
+                    title="Download AI writing report"
+                    onClick={() => void exportAiReport(scan, scan.title, scan.text)}
+                  >
+                    <Download className="h-4 w-4" /> AI
+                  </Button>
+                  <Button
+                    size="sm"
+                    variant="ghost"
+                    title="Download similarity report"
+                    onClick={() => void exportPlagiarismReport(scan, scan.title, scan.text)}
+                  >
+                    <Download className="h-4 w-4" /> Similarity
                   </Button>
                   <Button
                     size="sm"
