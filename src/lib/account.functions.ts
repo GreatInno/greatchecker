@@ -2,6 +2,7 @@ import { createServerFn } from "@tanstack/react-start";
 import { z } from "zod";
 
 import { requireSupabaseAuth } from "@/integrations/supabase/auth-middleware";
+import type { Json } from "@/integrations/supabase/types";
 import type { AnalysisResult } from "./analysis-types";
 
 export interface AccountOverview {
@@ -183,7 +184,7 @@ export const runCheck = createServerFn({ method: "POST" })
         ai_score: result.aiScore,
         plagiarism_score: result.plagiarismScore,
         content: data.text,
-        result: result as unknown as Record<string, unknown>,
+        result: result as unknown as Json,
       })
       .select("id")
       .single();
