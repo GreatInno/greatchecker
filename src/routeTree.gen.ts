@@ -16,6 +16,7 @@ import { Route as CheckRouteImport } from './routes/check'
 import { Route as DashboardRouteImport } from './routes/dashboard'
 import { Route as DownloadRouteImport } from './routes/download'
 import { Route as FeaturesRouteImport } from './routes/features'
+import { Route as InstitutionalAccessRouteImport } from './routes/institutional-access'
 import { Route as PricingRouteImport } from './routes/pricing'
 import { Route as ResourcesRouteImport } from './routes/resources'
 
@@ -54,6 +55,11 @@ const FeaturesRoute = FeaturesRouteImport.update({
   path: '/features',
   getParentRoute: () => rootRouteImport,
 } as any)
+const InstitutionalAccessRoute = InstitutionalAccessRouteImport.update({
+  id: '/institutional-access',
+  path: '/institutional-access',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const PricingRoute = PricingRouteImport.update({
   id: '/pricing',
   path: '/pricing',
@@ -73,6 +79,7 @@ export interface FileRoutesByFullPath {
   '/dashboard': typeof DashboardRoute
   '/download': typeof DownloadRoute
   '/features': typeof FeaturesRoute
+  '/institutional-access': typeof InstitutionalAccessRoute
   '/pricing': typeof PricingRoute
   '/resources': typeof ResourcesRoute
 }
@@ -84,6 +91,7 @@ export interface FileRoutesByTo {
   '/dashboard': typeof DashboardRoute
   '/download': typeof DownloadRoute
   '/features': typeof FeaturesRoute
+  '/institutional-access': typeof InstitutionalAccessRoute
   '/pricing': typeof PricingRoute
   '/resources': typeof ResourcesRoute
 }
@@ -96,6 +104,7 @@ export interface FileRoutesById {
   '/dashboard': typeof DashboardRoute
   '/download': typeof DownloadRoute
   '/features': typeof FeaturesRoute
+  '/institutional-access': typeof InstitutionalAccessRoute
   '/pricing': typeof PricingRoute
   '/resources': typeof ResourcesRoute
 }
@@ -109,6 +118,7 @@ export interface FileRouteTypes {
     | '/dashboard'
     | '/download'
     | '/features'
+    | '/institutional-access'
     | '/pricing'
     | '/resources'
   fileRoutesByTo: FileRoutesByTo
@@ -120,6 +130,7 @@ export interface FileRouteTypes {
     | '/dashboard'
     | '/download'
     | '/features'
+    | '/institutional-access'
     | '/pricing'
     | '/resources'
   id:
@@ -131,6 +142,7 @@ export interface FileRouteTypes {
     | '/dashboard'
     | '/download'
     | '/features'
+    | '/institutional-access'
     | '/pricing'
     | '/resources'
   fileRoutesById: FileRoutesById
@@ -143,6 +155,7 @@ export interface RootRouteChildren {
   DashboardRoute: typeof DashboardRoute
   DownloadRoute: typeof DownloadRoute
   FeaturesRoute: typeof FeaturesRoute
+  InstitutionalAccessRoute: typeof InstitutionalAccessRoute
   PricingRoute: typeof PricingRoute
   ResourcesRoute: typeof ResourcesRoute
 }
@@ -198,6 +211,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof FeaturesRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/institutional-access': {
+      id: '/institutional-access'
+      path: '/institutional-access'
+      fullPath: '/institutional-access'
+      preLoaderRoute: typeof InstitutionalAccessRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/pricing': {
       id: '/pricing'
       path: '/pricing'
@@ -223,6 +243,7 @@ const rootRouteChildren: RootRouteChildren = {
   DashboardRoute: DashboardRoute,
   DownloadRoute: DownloadRoute,
   FeaturesRoute: FeaturesRoute,
+  InstitutionalAccessRoute: InstitutionalAccessRoute,
   PricingRoute: PricingRoute,
   ResourcesRoute: ResourcesRoute,
 }
