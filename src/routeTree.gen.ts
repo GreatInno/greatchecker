@@ -11,8 +11,12 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as AboutRouteImport } from './routes/about'
+import { Route as AuthRouteImport } from './routes/auth'
+import { Route as CheckRouteImport } from './routes/check'
+import { Route as DashboardRouteImport } from './routes/dashboard'
 import { Route as DownloadRouteImport } from './routes/download'
 import { Route as FeaturesRouteImport } from './routes/features'
+import { Route as InstitutionalAccessRouteImport } from './routes/institutional-access'
 import { Route as PricingRouteImport } from './routes/pricing'
 import { Route as ResourcesRouteImport } from './routes/resources'
 
@@ -26,6 +30,21 @@ const AboutRoute = AboutRouteImport.update({
   path: '/about',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AuthRoute = AuthRouteImport.update({
+  id: '/auth',
+  path: '/auth',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CheckRoute = CheckRouteImport.update({
+  id: '/check',
+  path: '/check',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const DashboardRoute = DashboardRouteImport.update({
+  id: '/dashboard',
+  path: '/dashboard',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const DownloadRoute = DownloadRouteImport.update({
   id: '/download',
   path: '/download',
@@ -34,6 +53,11 @@ const DownloadRoute = DownloadRouteImport.update({
 const FeaturesRoute = FeaturesRouteImport.update({
   id: '/features',
   path: '/features',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const InstitutionalAccessRoute = InstitutionalAccessRouteImport.update({
+  id: '/institutional-access',
+  path: '/institutional-access',
   getParentRoute: () => rootRouteImport,
 } as any)
 const PricingRoute = PricingRouteImport.update({
@@ -50,16 +74,24 @@ const ResourcesRoute = ResourcesRouteImport.update({
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
+  '/auth': typeof AuthRoute
+  '/check': typeof CheckRoute
+  '/dashboard': typeof DashboardRoute
   '/download': typeof DownloadRoute
   '/features': typeof FeaturesRoute
+  '/institutional-access': typeof InstitutionalAccessRoute
   '/pricing': typeof PricingRoute
   '/resources': typeof ResourcesRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
+  '/auth': typeof AuthRoute
+  '/check': typeof CheckRoute
+  '/dashboard': typeof DashboardRoute
   '/download': typeof DownloadRoute
   '/features': typeof FeaturesRoute
+  '/institutional-access': typeof InstitutionalAccessRoute
   '/pricing': typeof PricingRoute
   '/resources': typeof ResourcesRoute
 }
@@ -67,23 +99,50 @@ export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
+  '/auth': typeof AuthRoute
+  '/check': typeof CheckRoute
+  '/dashboard': typeof DashboardRoute
   '/download': typeof DownloadRoute
   '/features': typeof FeaturesRoute
+  '/institutional-access': typeof InstitutionalAccessRoute
   '/pricing': typeof PricingRoute
   '/resources': typeof ResourcesRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
-    '/' | '/about' | '/download' | '/features' | '/pricing' | '/resources'
+    | '/'
+    | '/about'
+    | '/auth'
+    | '/check'
+    | '/dashboard'
+    | '/download'
+    | '/features'
+    | '/institutional-access'
+    | '/pricing'
+    | '/resources'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/about' | '/download' | '/features' | '/pricing' | '/resources'
+  to:
+    | '/'
+    | '/about'
+    | '/auth'
+    | '/check'
+    | '/dashboard'
+    | '/download'
+    | '/features'
+    | '/institutional-access'
+    | '/pricing'
+    | '/resources'
   id:
     | '__root__'
     | '/'
     | '/about'
+    | '/auth'
+    | '/check'
+    | '/dashboard'
     | '/download'
     | '/features'
+    | '/institutional-access'
     | '/pricing'
     | '/resources'
   fileRoutesById: FileRoutesById
@@ -91,8 +150,12 @@ export interface FileRouteTypes {
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AboutRoute: typeof AboutRoute
+  AuthRoute: typeof AuthRoute
+  CheckRoute: typeof CheckRoute
+  DashboardRoute: typeof DashboardRoute
   DownloadRoute: typeof DownloadRoute
   FeaturesRoute: typeof FeaturesRoute
+  InstitutionalAccessRoute: typeof InstitutionalAccessRoute
   PricingRoute: typeof PricingRoute
   ResourcesRoute: typeof ResourcesRoute
 }
@@ -113,6 +176,27 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AboutRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/auth': {
+      id: '/auth'
+      path: '/auth'
+      fullPath: '/auth'
+      preLoaderRoute: typeof AuthRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/check': {
+      id: '/check'
+      path: '/check'
+      fullPath: '/check'
+      preLoaderRoute: typeof CheckRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/dashboard': {
+      id: '/dashboard'
+      path: '/dashboard'
+      fullPath: '/dashboard'
+      preLoaderRoute: typeof DashboardRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/download': {
       id: '/download'
       path: '/download'
@@ -125,6 +209,13 @@ declare module '@tanstack/react-router' {
       path: '/features'
       fullPath: '/features'
       preLoaderRoute: typeof FeaturesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/institutional-access': {
+      id: '/institutional-access'
+      path: '/institutional-access'
+      fullPath: '/institutional-access'
+      preLoaderRoute: typeof InstitutionalAccessRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/pricing': {
@@ -147,8 +238,12 @@ declare module '@tanstack/react-router' {
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AboutRoute: AboutRoute,
+  AuthRoute: AuthRoute,
+  CheckRoute: CheckRoute,
+  DashboardRoute: DashboardRoute,
   DownloadRoute: DownloadRoute,
   FeaturesRoute: FeaturesRoute,
+  InstitutionalAccessRoute: InstitutionalAccessRoute,
   PricingRoute: PricingRoute,
   ResourcesRoute: ResourcesRoute,
 }
