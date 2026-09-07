@@ -77,17 +77,21 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "GREAT Checker — AI & Plagiarism Detection" },
+      { title: "Great Media Checker — Similarity & AI Content Detection" },
       {
         name: "description",
         content:
-          "Scan documents for AI-generated writing and plagiarism, with highlighted sentences and exportable reports.",
+          "Great Media Checker scans documents for similarity and AI-generated writing, with highlighted sentences and downloadable reports.",
       },
-      { name: "author", content: "GREAT TECH" },
-      { property: "og:title", content: "GREAT Checker — AI & Plagiarism Detection" },
+      { name: "author", content: "Great Media Checker (GREAT TECH)" },
+      {
+        property: "og:title",
+        content: "Great Media Checker — Similarity & AI Content Detection",
+      },
       {
         property: "og:description",
-        content: "Detect AI-written and plagiarised text with scores, highlights and PDF reports.",
+        content:
+          "Check documents for similarity and AI-written text, with scores, highlights and PDF reports.",
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
