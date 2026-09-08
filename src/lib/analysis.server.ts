@@ -4,7 +4,7 @@ import { splitSentences } from "./analysis-types";
 const GATEWAY = "https://ai.gateway.lovable.dev/v1/chat/completions";
 const MODEL = "google/gemini-2.5-flash";
 
-const SYSTEM = `You are GREAT Checker, an expert AI-content and plagiarism analyst.
+const SYSTEM = `You are Great Media Checker, an expert AI-content and plagiarism analyst.
 Analyse the user's document and reply with ONLY minified JSON matching:
 {"aiScore":0-100,"plagiarismScore":0-100,"summary":"one short paragraph",
 "aiFlags":[{"sentence":"exact sentence copied verbatim from the document","confidence":"High|Medium|Low","reason":"short reason"}],
