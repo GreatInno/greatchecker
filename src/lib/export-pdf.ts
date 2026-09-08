@@ -155,7 +155,7 @@ function renderDocumentBody(
 }
 
 /* ---------------------------------------------------------------
-   1. AI Writing Report (Turnitin AI overview style)
+   1. AI Writing Report (AI writing overview style)
 ---------------------------------------------------------------- */
 
 export function buildAiReport(result: AnalysisResult, title: string, text: string): jsPDF {
@@ -331,7 +331,7 @@ export async function exportAiReport(result: AnalysisResult, title: string, text
 }
 
 /* ---------------------------------------------------------------
-   2. Similarity / Plagiarism Report (Turnitin originality style)
+   2. Similarity / Plagiarism Report (originality report style)
 ---------------------------------------------------------------- */
 
 export function buildPlagiarismReport(result: AnalysisResult, title: string, text: string): jsPDF {
