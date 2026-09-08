@@ -15,6 +15,7 @@ const NAV = [
   { to: "/institutional-access", label: "Institutional Access" },
   { to: "/resources", label: "Resources" },
   { to: "/download", label: "Download Software" },
+  { to: "/contact", label: "Contact" },
 ] as const;
 
 const LEGAL = [

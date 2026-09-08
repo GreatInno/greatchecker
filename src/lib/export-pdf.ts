@@ -53,7 +53,7 @@ function runningHead(c: Ctx, label: string, docName: string) {
   doc.setFont("helvetica", "bold");
   doc.setFontSize(11);
   doc.setTextColor(...INK);
-  doc.text("GREAT Checker", margin, 34);
+  doc.text("Great Media Checker", margin, 34);
   doc.setFont("helvetica", "normal");
   doc.setFontSize(9);
   doc.setTextColor(...MUTED);
@@ -73,7 +73,7 @@ function footers(c: Ctx, label: string) {
     doc.setFont("helvetica", "normal");
     doc.setFontSize(8.5);
     doc.setTextColor(...MUTED);
-    doc.text(`GREAT Checker — ${label}`, margin, ph - 26);
+    doc.text(`Great Media Checker — ${label}`, margin, ph - 26);
     doc.text(`Page ${p} of ${pages}`, pw - margin - 56, ph - 26);
   }
 }
@@ -155,7 +155,7 @@ function renderDocumentBody(
 }
 
 /* ---------------------------------------------------------------
-   1. AI Writing Report (Turnitin AI overview style)
+   1. AI Writing Report (AI writing overview style)
 ---------------------------------------------------------------- */
 
 export function buildAiReport(result: AnalysisResult, title: string, text: string): jsPDF {
@@ -331,7 +331,7 @@ export async function exportAiReport(result: AnalysisResult, title: string, text
 }
 
 /* ---------------------------------------------------------------
-   2. Similarity / Plagiarism Report (Turnitin originality style)
+   2. Similarity / Plagiarism Report (originality report style)
 ---------------------------------------------------------------- */
 
 export function buildPlagiarismReport(result: AnalysisResult, title: string, text: string): jsPDF {
