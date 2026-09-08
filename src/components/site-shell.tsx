@@ -125,6 +125,7 @@ export function SiteShell({ children }: { children: ReactNode }) {
               { to: "/resources", label: "Help Center" },
               { to: "/contact", label: "Contact" },
               { to: "/download", label: "Desktop Software" },
+              { to: "/institution", label: "Institution Dashboard" },
               { to: "/auth", label: "Create an account" },
             ]}
           />
