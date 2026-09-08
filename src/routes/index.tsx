@@ -150,7 +150,7 @@ function Home() {
   );
 }
 
-function Stat({ label, value }: { label: string; value?: number }) {
+function Stat({ label, value }: { label: string; value?: number | undefined }) {
   return (
     <div className="border-border/70 rounded-xl border p-4">
       <p className="font-display text-2xl font-bold tabular-nums">{value ?? "—"}</p>

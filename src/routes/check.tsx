@@ -69,7 +69,10 @@ function CheckPage() {
   }
 
   async function analyse() {
-    if (words < 10) return toast.error("Add a bit more text before running a check.");
+    if (words < 10) {
+      toast.error("Add a bit more text before running a check.");
+      return;
+    }
     setBusy(true);
     setDetail(null);
     try {

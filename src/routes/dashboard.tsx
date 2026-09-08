@@ -170,7 +170,15 @@ function DashboardPage() {
   );
 }
 
-function Metric({ label, value, hint }: { label: string; value?: number | null; hint?: string }) {
+function Metric({
+  label,
+  value,
+  hint,
+}: {
+  label: string;
+  value?: number | null | undefined;
+  hint?: string | undefined;
+}) {
   return (
     <div className="panel p-5">
       <p className="font-display text-2xl font-bold tabular-nums">
