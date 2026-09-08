@@ -177,9 +177,11 @@ function Home() {
 
 function Stat({ label, value }: { label: string; value?: number | undefined }) {
   return (
-    <div className="border-border/70 rounded-xl border p-4">
-      <p className="font-display text-2xl font-bold tabular-nums">{value ?? "—"}</p>
-      <p className="text-muted-foreground text-xs">{label}</p>
+    <div className="border-border/70 bg-background/60 hover:border-primary/50 rounded-2xl border p-4 transition-colors">
+      <p className="font-display text-3xl font-bold tabular-nums">
+        {value === undefined ? "—" : value.toLocaleString()}
+      </p>
+      <p className="text-muted-foreground mt-1 text-xs">{label}</p>
     </div>
   );
 }
