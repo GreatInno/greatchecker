@@ -1,4 +1,5 @@
 import { createServerFn } from "@tanstack/react-start";
+import { z } from "zod";
 
 import { requireSupabaseAuth } from "@/integrations/supabase/auth-middleware";
 
@@ -57,4 +58,61 @@ export const getAdminOverview = createServerFn({ method: "GET" })
       institutionEnquiries: instEnq.data ?? [],
       contactEnquiries: contactEnq.data ?? [],
     };
+  });
+
+export const approveInstitutionEnquiry = createServerFn({ method: "POST" })
+  .middleware([requireSupabaseAuth])
+  .inputValidator((i: unknown) => z.object({ id: z.string().uuid() }).parse(i))
+  .handler(async ({ context, data }) => {
+    await assertAdmin(context.supabase, context.userId);
+    const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
+
+    const { data: enq, error: enqError } = await supabaseAdmin
+      .from("institution_enquiries")
+      .select("*")
+      .eq("id", data.id)
+      .maybeSingle();
+    if (enqError) throw new Error(enqError.message);
+    if (!enq) throw new Error("That request no longer exists.");
+
+    const { data: inst, error: instError } = await supabaseAdmin
+      .from("institutions")
+      .insert({ name: enq.institution_name, type: enq.institution_type })
+      .select("id")
+      .single();
+    if (instError) throw new Error(instError.message);
+
+    const { data: profile } = await supabaseAdmin
+      .from("profiles")
+      .select("id")
+      .eq("email", enq.email)
+      .maybeSingle();
+
+    if (profile) {
+      await supabaseAdmin.from("profiles").update({ institution_id: inst.id }).eq("id", profile.id);
+      await supabaseAdmin.from("institutions").update({ admin_user_id: profile.id }).eq("id", inst.id);
+      await supabaseAdmin
+        .from("user_roles")
+        .upsert({ user_id: profile.id, role: "institution_admin" }, { onConflict: "user_id,role" });
+    }
+
+    await supabaseAdmin
+      .from("institution_enquiries")
+      .update({ status: "approved" })
+      .eq("id", enq.id);
+
+    return { ok: true, linked: !!profile, email: enq.email };
+  });
+
+export const declineInstitutionEnquiry = createServerFn({ method: "POST" })
+  .middleware([requireSupabaseAuth])
+  .inputValidator((i: unknown) => z.object({ id: z.string().uuid() }).parse(i))
+  .handler(async ({ context, data }) => {
+    await assertAdmin(context.supabase, context.userId);
+    const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
+    await supabaseAdmin
+      .from("institution_enquiries")
+      .update({ status: "declined" })
+      .eq("id", data.id);
+    return { ok: true };
   });

@@ -20,6 +20,7 @@ import { Route as DashboardRouteImport } from './routes/dashboard'
 import { Route as DataProtectionRouteImport } from './routes/data-protection'
 import { Route as DownloadRouteImport } from './routes/download'
 import { Route as FeaturesRouteImport } from './routes/features'
+import { Route as InstitutionRouteImport } from './routes/institution'
 import { Route as InstitutionalAccessRouteImport } from './routes/institutional-access'
 import { Route as PricingRouteImport } from './routes/pricing'
 import { Route as PrivacyRouteImport } from './routes/privacy'
@@ -82,6 +83,11 @@ const FeaturesRoute = FeaturesRouteImport.update({
   path: '/features',
   getParentRoute: () => rootRouteImport,
 } as any)
+const InstitutionRoute = InstitutionRouteImport.update({
+  id: '/institution',
+  path: '/institution',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const InstitutionalAccessRoute = InstitutionalAccessRouteImport.update({
   id: '/institutional-access',
   path: '/institutional-access',
@@ -125,6 +131,7 @@ export interface FileRoutesByFullPath {
   '/data-protection': typeof DataProtectionRoute
   '/download': typeof DownloadRoute
   '/features': typeof FeaturesRoute
+  '/institution': typeof InstitutionRoute
   '/institutional-access': typeof InstitutionalAccessRoute
   '/pricing': typeof PricingRoute
   '/privacy': typeof PrivacyRoute
@@ -144,6 +151,7 @@ export interface FileRoutesByTo {
   '/data-protection': typeof DataProtectionRoute
   '/download': typeof DownloadRoute
   '/features': typeof FeaturesRoute
+  '/institution': typeof InstitutionRoute
   '/institutional-access': typeof InstitutionalAccessRoute
   '/pricing': typeof PricingRoute
   '/privacy': typeof PrivacyRoute
@@ -164,6 +172,7 @@ export interface FileRoutesById {
   '/data-protection': typeof DataProtectionRoute
   '/download': typeof DownloadRoute
   '/features': typeof FeaturesRoute
+  '/institution': typeof InstitutionRoute
   '/institutional-access': typeof InstitutionalAccessRoute
   '/pricing': typeof PricingRoute
   '/privacy': typeof PrivacyRoute
@@ -185,6 +194,7 @@ export interface FileRouteTypes {
     | '/data-protection'
     | '/download'
     | '/features'
+    | '/institution'
     | '/institutional-access'
     | '/pricing'
     | '/privacy'
@@ -204,6 +214,7 @@ export interface FileRouteTypes {
     | '/data-protection'
     | '/download'
     | '/features'
+    | '/institution'
     | '/institutional-access'
     | '/pricing'
     | '/privacy'
@@ -223,6 +234,7 @@ export interface FileRouteTypes {
     | '/data-protection'
     | '/download'
     | '/features'
+    | '/institution'
     | '/institutional-access'
     | '/pricing'
     | '/privacy'
@@ -243,6 +255,7 @@ export interface RootRouteChildren {
   DataProtectionRoute: typeof DataProtectionRoute
   DownloadRoute: typeof DownloadRoute
   FeaturesRoute: typeof FeaturesRoute
+  InstitutionRoute: typeof InstitutionRoute
   InstitutionalAccessRoute: typeof InstitutionalAccessRoute
   PricingRoute: typeof PricingRoute
   PrivacyRoute: typeof PrivacyRoute
@@ -330,6 +343,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof FeaturesRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/institution': {
+      id: '/institution'
+      path: '/institution'
+      fullPath: '/institution'
+      preLoaderRoute: typeof InstitutionRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/institutional-access': {
       id: '/institutional-access'
       path: '/institutional-access'
@@ -387,6 +407,7 @@ const rootRouteChildren: RootRouteChildren = {
   DataProtectionRoute: DataProtectionRoute,
   DownloadRoute: DownloadRoute,
   FeaturesRoute: FeaturesRoute,
+  InstitutionRoute: InstitutionRoute,
   InstitutionalAccessRoute: InstitutionalAccessRoute,
   PricingRoute: PricingRoute,
   PrivacyRoute: PrivacyRoute,

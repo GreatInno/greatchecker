@@ -76,18 +76,43 @@ function Home() {
             <p className="text-muted-foreground text-xs">{BRAND.independence}</p>
           </div>
 
-          <div className="panel space-y-5 p-6">
-            <h2 className="font-display text-lg font-semibold">Platform activity</h2>
-            <div className="grid grid-cols-2 gap-4">
-              <Stat label="Registered users" value={data?.users} />
-              <Stat label="Documents analysed" value={data?.documents} />
-              <Stat label="Reports generated" value={data?.reports} />
-              <Stat label="Institutions" value={data?.institutions} />
+          <div className="relative">
+            <div className="bg-primary/15 absolute -inset-4 rounded-3xl blur-2xl" aria-hidden />
+            <div className="panel relative space-y-6 overflow-hidden p-7">
+              <div className="flex items-center justify-between gap-3">
+                <div>
+                  <p className="text-muted-foreground text-xs font-medium tracking-[0.18em] uppercase">
+                    Live platform activity
+                  </p>
+                  <h2 className="font-display mt-1 text-xl font-bold">Real numbers, updated live</h2>
+                </div>
+                <span className="border-border/60 text-muted-foreground flex items-center gap-2 rounded-full border px-3 py-1 text-[11px]">
+                  <span className="bg-primary inline-block h-2 w-2 animate-pulse rounded-full" />
+                  Live
+                </span>
+              </div>
+
+              <div className="grid grid-cols-2 gap-4">
+                <Stat label="Registered users" value={data?.users} />
+                <Stat label="Documents analysed" value={data?.documents} />
+                <Stat label="Reports generated" value={data?.reports} />
+                <Stat label="Institutions" value={data?.institutions} />
+              </div>
+
+              <div className="border-border/60 flex flex-wrap items-center gap-3 border-t pt-5">
+                <Button asChild size="sm">
+                  <Link to="/check">Check a document</Link>
+                </Button>
+                <Button asChild size="sm" variant="ghost">
+                  <Link to="/features">How it works</Link>
+                </Button>
+              </div>
+
+              <p className="text-muted-foreground text-xs leading-5">
+                These figures are read live from our own platform records. We do not publish
+                estimated or promotional numbers.
+              </p>
             </div>
-            <p className="text-muted-foreground text-xs">
-              These figures are read live from our own platform records. We do not publish estimated
-              or promotional numbers.
-            </p>
           </div>
         </div>
       </section>
@@ -152,9 +177,11 @@ function Home() {
 
 function Stat({ label, value }: { label: string; value?: number | undefined }) {
   return (
-    <div className="border-border/70 rounded-xl border p-4">
-      <p className="font-display text-2xl font-bold tabular-nums">{value ?? "—"}</p>
-      <p className="text-muted-foreground text-xs">{label}</p>
+    <div className="border-border/70 bg-background/60 hover:border-primary/50 rounded-2xl border p-4 transition-colors">
+      <p className="font-display text-3xl font-bold tabular-nums">
+        {value === undefined ? "—" : value.toLocaleString()}
+      </p>
+      <p className="text-muted-foreground mt-1 text-xs">{label}</p>
     </div>
   );
 }
