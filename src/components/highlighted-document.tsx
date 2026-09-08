@@ -30,8 +30,8 @@ export function HighlightedDocument({
   text: string;
   result: AnalysisResult;
   mode: Mode;
-  activeId?: string | null;
-  onSelect?: (detail: FlagDetail, id: string) => void;
+  activeId?: string | null | undefined;
+  onSelect?: ((detail: FlagDetail, id: string) => void) | undefined;
 }) {
   const segments = useMemo<Segment[]>(() => {
     const marks: Array<{
