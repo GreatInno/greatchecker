@@ -1,13 +1,19 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { useQuery } from "@tanstack/react-query";
+import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { useServerFn } from "@tanstack/react-start";
+import { useState } from "react";
+import { toast } from "sonner";
 
 import { PageHero } from "@/components/page-hero";
 import { SiteShell } from "@/components/site-shell";
 import { Button } from "@/components/ui/button";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { useAuth } from "@/hooks/use-auth";
-import { getAdminOverview } from "@/lib/admin.functions";
+import {
+  approveInstitutionEnquiry,
+  declineInstitutionEnquiry,
+  getAdminOverview,
+} from "@/lib/admin.functions";
 
 export const Route = createFileRoute("/admin")({
   head: () => ({
@@ -31,6 +37,10 @@ export const Route = createFileRoute("/admin")({
 function AdminPage() {
   const { user, loading } = useAuth();
   const overviewFn = useServerFn(getAdminOverview);
+  const approveFn = useServerFn(approveInstitutionEnquiry);
+  const declineFn = useServerFn(declineInstitutionEnquiry);
+  const queryClient = useQueryClient();
+  const [busy, setBusy] = useState<string | null>(null);
 
   const { data, error, isLoading } = useQuery({
     queryKey: ["admin-overview"],
@@ -38,6 +48,35 @@ function AdminPage() {
     enabled: !!user,
     retry: false,
   });
+
+  async function approve(id: string) {
+    setBusy(id);
+    try {
+      const res = await approveFn({ data: { id } });
+      toast.success(
+        res.linked
+          ? "Institution dashboard created and linked to the requester's account."
+          : `Institution created. Ask ${res.email} to create an account with that email so the dashboard links automatically.`,
+      );
+      queryClient.invalidateQueries({ queryKey: ["admin-overview"] });
+    } catch (err) {
+      toast.error(err instanceof Error ? err.message : "That could not be approved.");
+    } finally {
+      setBusy(null);
+    }
+  }
+
+  async function decline(id: string) {
+    setBusy(id);
+    try {
+      await declineFn({ data: { id } });
+      queryClient.invalidateQueries({ queryKey: ["admin-overview"] });
+    } catch (err) {
+      toast.error(err instanceof Error ? err.message : "That could not be updated.");
+    } finally {
+      setBusy(null);
+    }
+  }
 
   if (!loading && !user) {
     return (
