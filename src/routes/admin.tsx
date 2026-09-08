@@ -151,15 +151,49 @@ function AdminPage() {
 
               <TabsContent value="enquiries" className="space-y-6 pt-5">
                 <Panel title="Institutional access requests">
-                  <Table
-                    head={["Institution", "Contact", "Email", "Received"]}
-                    rows={data.institutionEnquiries.map((e) => [
-                      e.institution_name,
-                      e.contact_person,
-                      e.email,
-                      new Date(e.created_at).toLocaleDateString(),
-                    ])}
-                  />
+                  {data.institutionEnquiries.length === 0 ? (
+                    <p className="text-muted-foreground text-sm">Nothing yet.</p>
+                  ) : (
+                    <ul className="divide-border/50 divide-y">
+                      {data.institutionEnquiries.map((e) => (
+                        <li
+                          key={e.id}
+                          className="flex flex-wrap items-center justify-between gap-3 py-3"
+                        >
+                          <div className="text-sm">
+                            <p className="font-medium">{e.institution_name}</p>
+                            <p className="text-muted-foreground text-xs">
+                              {e.contact_person} · {e.email} ·{" "}
+                              {new Date(e.created_at).toLocaleDateString()} · {e.status}
+                            </p>
+                          </div>
+                          {e.status === "approved" ? (
+                            <span className="text-muted-foreground text-xs">
+                              Dashboard created
+                            </span>
+                          ) : (
+                            <div className="flex gap-2">
+                              <Button
+                                size="sm"
+                                disabled={busy === e.id}
+                                onClick={() => approve(e.id)}
+                              >
+                                {busy === e.id ? "Working…" : "Approve & create dashboard"}
+                              </Button>
+                              <Button
+                                size="sm"
+                                variant="ghost"
+                                disabled={busy === e.id}
+                                onClick={() => decline(e.id)}
+                              >
+                                Decline
+                              </Button>
+                            </div>
+                          )}
+                        </li>
+                      ))}
+                    </ul>
+                  )}
                 </Panel>
                 <Panel title="Contact messages">
                   <Table
