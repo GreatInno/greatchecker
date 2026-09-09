@@ -14,16 +14,333 @@ export type Database = {
   }
   public: {
     Tables: {
-      [_ in never]: never
+      contact_enquiries: {
+        Row: {
+          category: string
+          created_at: string
+          email: string
+          id: string
+          message: string
+          name: string
+          status: string
+          subject: string | null
+        }
+        Insert: {
+          category: string
+          created_at?: string
+          email: string
+          id?: string
+          message: string
+          name: string
+          status?: string
+          subject?: string | null
+        }
+        Update: {
+          category?: string
+          created_at?: string
+          email?: string
+          id?: string
+          message?: string
+          name?: string
+          status?: string
+          subject?: string | null
+        }
+        Relationships: []
+      }
+      credits: {
+        Row: {
+          ai_credits: number
+          ai_used: number
+          expires_at: string | null
+          max_words: number
+          similarity_credits: number
+          similarity_used: number
+          updated_at: string
+          user_id: string
+        }
+        Insert: {
+          ai_credits?: number
+          ai_used?: number
+          expires_at?: string | null
+          max_words?: number
+          similarity_credits?: number
+          similarity_used?: number
+          updated_at?: string
+          user_id: string
+        }
+        Update: {
+          ai_credits?: number
+          ai_used?: number
+          expires_at?: string | null
+          max_words?: number
+          similarity_credits?: number
+          similarity_used?: number
+          updated_at?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
+      institution_enquiries: {
+        Row: {
+          contact_person: string
+          created_at: string
+          department: string | null
+          email: string
+          expected_submissions: string | null
+          id: string
+          institution_name: string
+          institution_type: string
+          phone: string | null
+          requirements: string | null
+          services: string[]
+          status: string
+          user_count: string | null
+        }
+        Insert: {
+          contact_person: string
+          created_at?: string
+          department?: string | null
+          email: string
+          expected_submissions?: string | null
+          id?: string
+          institution_name: string
+          institution_type: string
+          phone?: string | null
+          requirements?: string | null
+          services?: string[]
+          status?: string
+          user_count?: string | null
+        }
+        Update: {
+          contact_person?: string
+          created_at?: string
+          department?: string | null
+          email?: string
+          expected_submissions?: string | null
+          id?: string
+          institution_name?: string
+          institution_type?: string
+          phone?: string | null
+          requirements?: string | null
+          services?: string[]
+          status?: string
+          user_count?: string | null
+        }
+        Relationships: []
+      }
+      institutions: {
+        Row: {
+          admin_user_id: string | null
+          ai_credits_purchased: number
+          ai_credits_used: number
+          contract_note: string | null
+          created_at: string
+          id: string
+          name: string
+          plan: string
+          renewal_date: string | null
+          similarity_credits_purchased: number
+          similarity_credits_used: number
+          type: string | null
+        }
+        Insert: {
+          admin_user_id?: string | null
+          ai_credits_purchased?: number
+          ai_credits_used?: number
+          contract_note?: string | null
+          created_at?: string
+          id?: string
+          name: string
+          plan?: string
+          renewal_date?: string | null
+          similarity_credits_purchased?: number
+          similarity_credits_used?: number
+          type?: string | null
+        }
+        Update: {
+          admin_user_id?: string | null
+          ai_credits_purchased?: number
+          ai_credits_used?: number
+          contract_note?: string | null
+          created_at?: string
+          id?: string
+          name?: string
+          plan?: string
+          renewal_date?: string | null
+          similarity_credits_purchased?: number
+          similarity_credits_used?: number
+          type?: string | null
+        }
+        Relationships: []
+      }
+      profiles: {
+        Row: {
+          created_at: string
+          email: string | null
+          full_name: string | null
+          id: string
+          institution_id: string | null
+          phone: string | null
+          status: string
+          updated_at: string
+        }
+        Insert: {
+          created_at?: string
+          email?: string | null
+          full_name?: string | null
+          id: string
+          institution_id?: string | null
+          phone?: string | null
+          status?: string
+          updated_at?: string
+        }
+        Update: {
+          created_at?: string
+          email?: string | null
+          full_name?: string | null
+          id?: string
+          institution_id?: string | null
+          phone?: string | null
+          status?: string
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "profiles_institution_fk"
+            columns: ["institution_id"]
+            isOneToOne: false
+            referencedRelation: "institutions"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      scans: {
+        Row: {
+          ai_score: number | null
+          content: string
+          created_at: string
+          id: string
+          institution_id: string | null
+          kind: Database["public"]["Enums"]["check_kind"]
+          plagiarism_score: number | null
+          result: Json
+          status: Database["public"]["Enums"]["scan_status"]
+          title: string
+          user_id: string
+          word_count: number
+        }
+        Insert: {
+          ai_score?: number | null
+          content: string
+          created_at?: string
+          id?: string
+          institution_id?: string | null
+          kind: Database["public"]["Enums"]["check_kind"]
+          plagiarism_score?: number | null
+          result: Json
+          status?: Database["public"]["Enums"]["scan_status"]
+          title: string
+          user_id: string
+          word_count?: number
+        }
+        Update: {
+          ai_score?: number | null
+          content?: string
+          created_at?: string
+          id?: string
+          institution_id?: string | null
+          kind?: Database["public"]["Enums"]["check_kind"]
+          plagiarism_score?: number | null
+          result?: Json
+          status?: Database["public"]["Enums"]["scan_status"]
+          title?: string
+          user_id?: string
+          word_count?: number
+        }
+        Relationships: [
+          {
+            foreignKeyName: "scans_institution_id_fkey"
+            columns: ["institution_id"]
+            isOneToOne: false
+            referencedRelation: "institutions"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      subscriptions: {
+        Row: {
+          payment_status: string
+          plan: string
+          price_ngn: number
+          renewal_date: string | null
+          status: string
+          updated_at: string
+          user_id: string
+        }
+        Insert: {
+          payment_status?: string
+          plan?: string
+          price_ngn?: number
+          renewal_date?: string | null
+          status?: string
+          updated_at?: string
+          user_id: string
+        }
+        Update: {
+          payment_status?: string
+          plan?: string
+          price_ngn?: number
+          renewal_date?: string | null
+          status?: string
+          updated_at?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
+      user_roles: {
+        Row: {
+          id: string
+          role: Database["public"]["Enums"]["app_role"]
+          user_id: string
+        }
+        Insert: {
+          id?: string
+          role: Database["public"]["Enums"]["app_role"]
+          user_id: string
+        }
+        Update: {
+          id?: string
+          role?: Database["public"]["Enums"]["app_role"]
+          user_id?: string
+        }
+        Relationships: []
+      }
     }
     Views: {
       [_ in never]: never
     }
     Functions: {
-      [_ in never]: never
+      has_role: {
+        Args: {
+          _role: Database["public"]["Enums"]["app_role"]
+          _user_id: string
+        }
+        Returns: boolean
+      }
+      platform_stats: {
+        Args: never
+        Returns: {
+          documents: number
+          institutions: number
+          reports: number
+          users: number
+        }[]
+      }
     }
     Enums: {
-      [_ in never]: never
+      app_role: "admin" | "institution_admin" | "user"
+      check_kind: "similarity" | "ai"
+      scan_status: "processing" | "completed" | "failed"
     }
     CompositeTypes: {
       [_ in never]: never
@@ -150,6 +467,10 @@ export type CompositeTypes<
 
 export const Constants = {
   public: {
-    Enums: {},
+    Enums: {
+      app_role: ["admin", "institution_admin", "user"],
+      check_kind: ["similarity", "ai"],
+      scan_status: ["processing", "completed", "failed"],
+    },
   },
 } as const
