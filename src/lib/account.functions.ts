@@ -5,24 +5,47 @@ import { requireSupabaseAuth } from "@/integrations/supabase/auth-middleware";
 import type { Json } from "@/integrations/supabase/types";
 import type { AnalysisResult } from "./analysis-types";
 
+export interface SharedPool {
+  id: string;
+  name: string;
+  plan_id: string;
+  category: string;
+  seats: number;
+  ai_credits: number;
+  plagiarism_credits: number;
+  combined_credits: number;
+  ai_used: number;
+  plagiarism_used: number;
+  combined_used: number;
+  isOwner: boolean;
+  members: { id: string; email: string; status: string }[];
+}
+
 export interface AccountOverview {
   profile: { full_name: string | null; email: string | null; status: string } | null;
   credits: {
     similarity_credits: number;
     ai_credits: number;
+    combined_credits: number;
     similarity_used: number;
     ai_used: number;
+    combined_used: number;
     max_words: number;
+    period_start: string;
   } | null;
   subscription: {
     plan: string;
+    plan_id: string;
+    category: string;
+    billing: string;
     status: string;
     price_ngn: number;
     renewal_date: string | null;
     payment_status: string;
   } | null;
+  group: SharedPool | null;
   roles: string[];
-  totals: { documents: number; similarity: number; ai: number };
+  totals: { documents: number; similarity: number; ai: number; combined: number };
   recent: {
     id: string;
     title: string;
@@ -39,16 +62,12 @@ export const getAccountOverview = createServerFn({ method: "GET" })
   .handler(async ({ context }): Promise<AccountOverview> => {
     const sb = context.supabase;
     const uid = context.userId;
-    const [profile, credits, subscription, roles, scans] = await Promise.all([
+    const [profile, creditsRow, subscription, roles, scans] = await Promise.all([
       sb.from("profiles").select("full_name,email,status").eq("id", uid).maybeSingle(),
-      sb
-        .from("credits")
-        .select("similarity_credits,ai_credits,similarity_used,ai_used,max_words")
-        .eq("user_id", uid)
-        .maybeSingle(),
+      sb.from("credits").select("*").eq("user_id", uid).maybeSingle(),
       sb
         .from("subscriptions")
-        .select("plan,status,price_ngn,renewal_date,payment_status")
+        .select("plan,plan_id,category,billing,status,price_ngn,renewal_date,payment_status")
         .eq("user_id", uid)
         .maybeSingle(),
       sb.from("user_roles").select("role").eq("user_id", uid),
@@ -60,16 +79,56 @@ export const getAccountOverview = createServerFn({ method: "GET" })
         .limit(50),
     ]);
 
+    const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
+    const { ensureCreditCycle, findSharedGroup } = await import("./billing.server");
+
+    let credits = creditsRow.data as any;
+    if (credits) {
+      credits = await ensureCreditCycle(
+        supabaseAdmin,
+        uid,
+        credits,
+        subscription.data?.plan_id ?? "free",
+      );
+    }
+
+    const group = await findSharedGroup(supabaseAdmin, uid);
+    let pool: SharedPool | null = null;
+    if (group) {
+      const { data: members } = await supabaseAdmin
+        .from("sharing_group_members")
+        .select("id,email,status")
+        .eq("group_id", group.id)
+        .order("created_at");
+      pool = {
+        id: group.id,
+        name: group.name,
+        plan_id: group.plan_id,
+        category: group.category,
+        seats: group.seats,
+        ai_credits: group.ai_credits,
+        plagiarism_credits: group.plagiarism_credits,
+        combined_credits: group.combined_credits,
+        ai_used: group.ai_used,
+        plagiarism_used: group.plagiarism_used,
+        combined_used: group.combined_used,
+        isOwner: group.owner_user_id === uid,
+        members: members ?? [],
+      };
+    }
+
     const all = scans.data ?? [];
     return {
       profile: profile.data ?? null,
-      credits: credits.data ?? null,
-      subscription: subscription.data ?? null,
+      credits: credits ?? null,
+      subscription: (subscription.data as AccountOverview["subscription"]) ?? null,
+      group: pool,
       roles: (roles.data ?? []).map((r) => r.role as string),
       totals: {
         documents: all.length,
         similarity: all.filter((s) => s.kind === "similarity").length,
         ai: all.filter((s) => s.kind === "ai").length,
+        combined: all.filter((s) => s.kind === "combined").length,
       },
       recent: all.slice(0, 8),
     };
