@@ -51,8 +51,11 @@ export type Database = {
         Row: {
           ai_credits: number
           ai_used: number
+          combined_credits: number
+          combined_used: number
           expires_at: string | null
           max_words: number
+          period_start: string
           similarity_credits: number
           similarity_used: number
           updated_at: string
@@ -61,8 +64,11 @@ export type Database = {
         Insert: {
           ai_credits?: number
           ai_used?: number
+          combined_credits?: number
+          combined_used?: number
           expires_at?: string | null
           max_words?: number
+          period_start?: string
           similarity_credits?: number
           similarity_used?: number
           updated_at?: string
@@ -71,8 +77,11 @@ export type Database = {
         Update: {
           ai_credits?: number
           ai_used?: number
+          combined_credits?: number
+          combined_used?: number
           expires_at?: string | null
           max_words?: number
+          period_start?: string
           similarity_credits?: number
           similarity_used?: number
           updated_at?: string
@@ -267,10 +276,103 @@ export type Database = {
           },
         ]
       }
+      sharing_group_members: {
+        Row: {
+          created_at: string
+          email: string
+          group_id: string
+          id: string
+          status: string
+          user_id: string | null
+        }
+        Insert: {
+          created_at?: string
+          email: string
+          group_id: string
+          id?: string
+          status?: string
+          user_id?: string | null
+        }
+        Update: {
+          created_at?: string
+          email?: string
+          group_id?: string
+          id?: string
+          status?: string
+          user_id?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "sharing_group_members_group_id_fkey"
+            columns: ["group_id"]
+            isOneToOne: false
+            referencedRelation: "sharing_groups"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      sharing_groups: {
+        Row: {
+          ai_credits: number
+          ai_used: number
+          category: string
+          combined_credits: number
+          combined_used: number
+          created_at: string
+          id: string
+          name: string
+          owner_user_id: string
+          period_start: string
+          plagiarism_credits: number
+          plagiarism_used: number
+          plan_id: string
+          seats: number
+          status: string
+        }
+        Insert: {
+          ai_credits?: number
+          ai_used?: number
+          category: string
+          combined_credits?: number
+          combined_used?: number
+          created_at?: string
+          id?: string
+          name?: string
+          owner_user_id: string
+          period_start?: string
+          plagiarism_credits?: number
+          plagiarism_used?: number
+          plan_id: string
+          seats?: number
+          status?: string
+        }
+        Update: {
+          ai_credits?: number
+          ai_used?: number
+          category?: string
+          combined_credits?: number
+          combined_used?: number
+          created_at?: string
+          id?: string
+          name?: string
+          owner_user_id?: string
+          period_start?: string
+          plagiarism_credits?: number
+          plagiarism_used?: number
+          plan_id?: string
+          seats?: number
+          status?: string
+        }
+        Relationships: []
+      }
       subscriptions: {
         Row: {
+          billing: string
+          category: string
+          current_period_start: string
           payment_status: string
           plan: string
+          plan_id: string
           price_ngn: number
           renewal_date: string | null
           status: string
@@ -278,8 +380,12 @@ export type Database = {
           user_id: string
         }
         Insert: {
+          billing?: string
+          category?: string
+          current_period_start?: string
           payment_status?: string
           plan?: string
+          plan_id?: string
           price_ngn?: number
           renewal_date?: string | null
           status?: string
@@ -287,8 +393,12 @@ export type Database = {
           user_id: string
         }
         Update: {
+          billing?: string
+          category?: string
+          current_period_start?: string
           payment_status?: string
           plan?: string
+          plan_id?: string
           price_ngn?: number
           renewal_date?: string | null
           status?: string
@@ -327,6 +437,10 @@ export type Database = {
         }
         Returns: boolean
       }
+      is_group_member: {
+        Args: { _group_id: string; _user_id: string }
+        Returns: boolean
+      }
       platform_stats: {
         Args: never
         Returns: {
@@ -339,7 +453,7 @@ export type Database = {
     }
     Enums: {
       app_role: "admin" | "institution_admin" | "user"
-      check_kind: "similarity" | "ai"
+      check_kind: "similarity" | "ai" | "combined"
       scan_status: "processing" | "completed" | "failed"
     }
     CompositeTypes: {
@@ -469,7 +583,7 @@ export const Constants = {
   public: {
     Enums: {
       app_role: ["admin", "institution_admin", "user"],
-      check_kind: ["similarity", "ai"],
+      check_kind: ["similarity", "ai", "combined"],
       scan_status: ["processing", "completed", "failed"],
     },
   },
