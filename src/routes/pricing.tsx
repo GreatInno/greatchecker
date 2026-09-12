@@ -55,8 +55,8 @@ function Pricing() {
             </p>
             <div className="grid grid-cols-2 gap-2 text-center">
               <div className="border-border/70 rounded-lg border p-2">
-                <p className="font-display text-base font-bold tabular-nums">{plan.similarity}</p>
-                <p className="text-muted-foreground text-[11px]">similarity credits</p>
+                <p className="font-display text-base font-bold tabular-nums">{plan.plagiarism}</p>
+                <p className="text-muted-foreground text-[11px]">plagiarism credits</p>
               </div>
               <div className="border-border/70 rounded-lg border p-2">
                 <p className="font-display text-base font-bold tabular-nums">{plan.ai}</p>
@@ -64,7 +64,9 @@ function Pricing() {
               </div>
             </div>
             <p className="text-muted-foreground text-xs">
-              Up to {plan.maxWords.toLocaleString()} words per document
+              {plan.maxWords > 0
+                ? `Up to ${plan.maxWords.toLocaleString()} words per document`
+                : "No platform-imposed word limit*"}
             </p>
             <ul className="flex-1 space-y-1.5">
               {plan.features.map((f) => (

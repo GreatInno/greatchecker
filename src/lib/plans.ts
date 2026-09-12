@@ -194,6 +194,9 @@ export const ALL_PLANS: Plan[] = [
   ...PRIVATE_PLANS,
 ];
 
+/** Complete catalogue used by pricing and plan selectors. */
+export const PLANS = ALL_PLANS;
+
 export const getPlan = (id: string): Plan | undefined => ALL_PLANS.find((p) => p.id === id);
 
 export const naira = (n: number) => (n === 0 ? "Free" : `₦${n.toLocaleString("en-NG")}`);
