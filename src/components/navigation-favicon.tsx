@@ -13,11 +13,14 @@ const LOADING_FRAMES = Array.from({ length: 12 }, (_, index) => {
 });
 
 function faviconLink() {
-  let link = document.querySelector<HTMLLinkElement>('link[rel~="icon"]');
+  let link = document.querySelector<HTMLLinkElement>("#navigation-favicon");
 
   if (!link) {
     link = document.createElement("link");
+    link.id = "navigation-favicon";
     link.rel = "icon";
+    link.type = "image/svg+xml";
+    link.href = DEFAULT_FAVICON;
     document.head.append(link);
   }
 
