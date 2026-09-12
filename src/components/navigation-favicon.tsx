@@ -72,6 +72,9 @@ export function NavigationFavicon() {
     const restoreAfterMinimum = () => {
       clearRestoreTimer();
       const remaining = Math.max(0, MINIMUM_LOADING_MS - (performance.now() - startedAt));
+      if (remaining > 0) {
+        faviconLink().href = LOADING_FRAMES[frame] ?? DEFAULT_FAVICON;
+      }
       restoreTimer = setTimeout(() => {
         if (!navigationPending) restore();
       }, remaining);
