@@ -1,9 +1,20 @@
 import { useRouter } from "@tanstack/react-router";
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 
 const DEFAULT_FAVICON = "/favicon.png";
 const MINIMUM_LOADING_MS = 550;
 const FRAME_INTERVAL_MS = 70;
+const PROGRESS_SETTLE_MS = 180;
+
+type ProgressPhase = "hidden" | "starting" | "moving" | "waiting" | "complete";
+
+const PROGRESS_WIDTH: Record<ProgressPhase, string> = {
+  hidden: "w-0",
+  starting: "w-[12%]",
+  moving: "w-[72%]",
+  waiting: "w-[88%]",
+  complete: "w-full",
+};
 
 const LOADING_FRAMES = Array.from({ length: 12 }, (_, index) => {
   const rotation = index * 30;
@@ -48,6 +59,7 @@ function isInternalNavigationClick(event: MouseEvent) {
 
 export function NavigationFavicon() {
   const router = useRouter();
+  const [progressPhase, setProgressPhase] = useState<ProgressPhase>("hidden");
 
   useEffect(() => {
     let frame = 0;
@@ -55,6 +67,32 @@ export function NavigationFavicon() {
     let navigationPending = false;
     let frameTimer: ReturnType<typeof setInterval> | undefined;
     let restoreTimer: ReturnType<typeof setTimeout> | undefined;
+    let progressTimer: ReturnType<typeof setTimeout> | undefined;
+    let hideProgressTimer: ReturnType<typeof setTimeout> | undefined;
+    let progressFrame: number | undefined;
+
+    const clearProgressTimers = () => {
+      if (progressTimer !== undefined) clearTimeout(progressTimer);
+      if (hideProgressTimer !== undefined) clearTimeout(hideProgressTimer);
+      if (progressFrame !== undefined) cancelAnimationFrame(progressFrame);
+      progressTimer = undefined;
+      hideProgressTimer = undefined;
+      progressFrame = undefined;
+    };
+
+    const startProgress = () => {
+      clearProgressTimers();
+      setProgressPhase("starting");
+      progressFrame = requestAnimationFrame(() => {
+        setProgressPhase("moving");
+        progressTimer = setTimeout(() => setProgressPhase("waiting"), 240);
+      });
+    };
+
+    const completeProgress = () => {
+      setProgressPhase("complete");
+      hideProgressTimer = setTimeout(() => setProgressPhase("hidden"), PROGRESS_SETTLE_MS);
+    };
 
     const clearRestoreTimer = () => {
       if (restoreTimer !== undefined) {
@@ -70,6 +108,7 @@ export function NavigationFavicon() {
         frameTimer = undefined;
       }
       faviconLink().href = DEFAULT_FAVICON;
+      completeProgress();
     };
 
     const restoreAfterMinimum = () => {
@@ -87,6 +126,7 @@ export function NavigationFavicon() {
       startedAt = performance.now();
       clearRestoreTimer();
       faviconLink().href = LOADING_FRAMES[frame] ?? DEFAULT_FAVICON;
+      startProgress();
 
       if (frameTimer === undefined) {
         frameTimer = setInterval(() => {
@@ -119,10 +159,22 @@ export function NavigationFavicon() {
       unsubscribeBeforeNavigate();
       unsubscribeResolved();
       clearRestoreTimer();
+      clearProgressTimers();
       if (frameTimer !== undefined) clearInterval(frameTimer);
       faviconLink().href = DEFAULT_FAVICON;
     };
   }, [router]);
 
-  return null;
+  return (
+    <div
+      aria-hidden="true"
+      className={`pointer-events-none fixed inset-x-0 top-0 z-[100] h-0.5 overflow-hidden transition-opacity duration-200 motion-reduce:transition-none ${
+        progressPhase === "hidden" ? "opacity-0" : "opacity-100"
+      }`}
+    >
+      <div
+        className={`bg-primary h-full shadow-[0_0_8px_var(--color-primary)] transition-[width] duration-500 ease-out motion-reduce:duration-0 ${PROGRESS_WIDTH[progressPhase]}`}
+      />
+    </div>
+  );
 }
