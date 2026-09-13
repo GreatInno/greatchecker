@@ -12,4 +12,7 @@ export const BRAND = {
 export const SOCIALS: { label: string; href: string }[] = [];
 
 /** Only confirmed contact channels. The contact form is always available. */
-export const CONTACTS: { label: string; value: string }[] = [];
+export const CONTACTS: { label: string; value: string }[] = [
+  { label: "Email", value: "greatmediaenterprise@gmail.com" },
+  { label: "WhatsApp", value: "+234 705 990 9063" },
+];
