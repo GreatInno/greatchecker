@@ -2,6 +2,7 @@ import { Link } from "@tanstack/react-router";
 import { Menu, X } from "lucide-react";
 import { useState, type ReactNode } from "react";
 
+import { SupportChat } from "@/components/support-chat";
 import { Button } from "@/components/ui/button";
 import { Toaster } from "@/components/ui/sonner";
 import { BRAND, SOCIALS } from "@/lib/brand";
@@ -107,6 +108,8 @@ export function SiteShell({ children }: { children: ReactNode }) {
       </header>
 
       <main className="flex-1">{children}</main>
+
+      <SupportChat />
 
       <footer className="border-border/60 bg-card/40 mt-16 border-t">
         <div className="mx-auto grid max-w-6xl gap-8 px-5 py-12 md:grid-cols-4">
