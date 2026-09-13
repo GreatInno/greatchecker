@@ -47,6 +47,26 @@ export const submitInstitutionEnquiry = createServerFn({ method: "POST" })
     const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
     const { error } = await supabaseAdmin.from("institution_enquiries").insert(data);
     if (error) throw new Error("Could not submit your request. Please try again.");
+
+    const { notifyInbox } = await import("@/lib/notify.server");
+    await notifyInbox(
+      `Institutional access request — ${data.institution_name}`,
+      [
+        `Institution: ${data.institution_name}`,
+        `Type: ${data.institution_type}`,
+        `Contact person: ${data.contact_person}`,
+        `Email: ${data.email}`,
+        `Phone: ${data.phone || "—"}`,
+        `Department: ${data.department || "—"}`,
+        `Expected users: ${data.user_count || "—"}`,
+        `Expected submissions: ${data.expected_submissions || "—"}`,
+        `Services: ${data.services.join(", ") || "—"}`,
+        "",
+        "Requirements:",
+        data.requirements || "—",
+      ].join("\n"),
+      data.email,
+    );
     return { ok: true };
   });
 
@@ -64,5 +84,19 @@ export const submitContactEnquiry = createServerFn({ method: "POST" })
     const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
     const { error } = await supabaseAdmin.from("contact_enquiries").insert(data);
     if (error) throw new Error("Could not send your message. Please try again.");
+
+    const { notifyInbox } = await import("@/lib/notify.server");
+    await notifyInbox(
+      `Contact form — ${data.category}${data.subject ? `: ${data.subject}` : ""}`,
+      [
+        `Category: ${data.category}`,
+        `Name: ${data.name}`,
+        `Email: ${data.email}`,
+        `Subject: ${data.subject || "—"}`,
+        "",
+        data.message,
+      ].join("\n"),
+      data.email,
+    );
     return { ok: true };
   });
