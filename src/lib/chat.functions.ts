@@ -31,7 +31,7 @@ export const askSupportBot = createServerFn({ method: "POST" })
     if (!supabaseUrl || !supabaseAnonKey) {
       console.error("Missing Supabase credentials in environment.");
       return {
-        reply: "Error: Speak to Human Agent.",
+        reply: "Speak to Human Agent.",
       };
     }
 
