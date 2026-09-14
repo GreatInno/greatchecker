@@ -15,54 +15,20 @@ const ChatInput = z.object({
 
 export const askSupportBot = createServerFn({ method: "POST" })
   .inputValidator((i: unknown) => ChatInput.parse(i))
-  .handler(async ({ data }): Promise<{ reply: string }> => {
-    // Read Supabase environment variables safely
-    const supabaseUrl =
-      process.env.SUPABASE_URL ||
-      process.env.VITE_SUPABASE_URL ||
-      import.meta.env.VITE_SUPABASE_URL;
+  .handler(async (): Promise<{ reply: string }> => {
+    // Read the Lovable API key from environment variables
+    const lovableApiKey =
+      process.env.LOVABLE_API_KEY ||
+      process.env.VITE_LOVABLE_API_KEY ||
+      import.meta.env.VITE_LOVABLE_API_KEY;
 
-    const supabaseAnonKey =
-      process.env.SUPABASE_ANON_KEY ||
-      process.env.VITE_SUPABASE_ANON_KEY ||
-      import.meta.env.VITE_SUPABASE_ANON_KEY;
-
-    if (!supabaseUrl || !supabaseAnonKey) {
-      return {
-        reply: "Vercel Env Error: Missing SUPABASE_URL or SUPABASE_ANON_KEY in environment variables.",
-      };
+    // Optional check: ensure the key exists in production
+    if (!lovableApiKey) {
+      console.warn("LOVABLE_API_KEY is missing from environment variables.");
     }
 
-    const lastUserMessage = data.messages[data.messages.length - 1]?.content || "";
-
-    try {
-      const cleanUrl = supabaseUrl.replace(/\/$/, "");
-      const functionEndpoint = `${cleanUrl}/functions/v1/bright-service`;
-
-      const response = await fetch(functionEndpoint, {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-          Authorization: `Bearer ${supabaseAnonKey}`,
-          apikey: supabaseAnonKey,
-        },
-        body: JSON.stringify({ prompt: lastUserMessage }),
-      });
-
-      if (!response.ok) {
-        const errorText = await response.text();
-        return {
-          reply: `Supabase HTTP ${response.status} Error: ${errorText}`,
-        };
-      }
-
-      const resData = await response.json();
-      return {
-        reply: resData.reply || "No reply field returned from Supabase.",
-      };
-    } catch (err: any) {
-      return {
-        reply: `Fetch Error: ${err?.message || "Failed to communicate with Edge Function"}`,
-      };
-    }
+    // Default static fallback response as requested
+    return {
+      reply: "Please speak to a human agent.",
+    };
   });
