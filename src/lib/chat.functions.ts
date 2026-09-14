@@ -17,14 +17,21 @@ const ChatInput = z.object({
 export const askSupportBot = createServerFn({ method: "POST" })
   .inputValidator((i: unknown) => ChatInput.parse(i))
   .handler(async ({ data }): Promise<{ reply: string }> => {
-    // Read from Vercel environment variables
-    const supabaseUrl = process.env.VITE_SUPABASE_URL || process.env.SUPABASE_URL;
-    const supabaseAnonKey = process.env.VITE_SUPABASE_ANON_KEY || process.env.SUPABASE_ANON_KEY;
+    // Check both process.env and import.meta.env
+    const supabaseUrl =
+      process.env.SUPABASE_URL ||
+      process.env.VITE_SUPABASE_URL ||
+      (import.meta as any).env?.VITE_SUPABASE_URL;
+
+    const supabaseAnonKey =
+      process.env.SUPABASE_ANON_KEY ||
+      process.env.VITE_SUPABASE_ANON_KEY ||
+      (import.meta as any).env?.VITE_SUPABASE_ANON_KEY;
 
     if (!supabaseUrl || !supabaseAnonKey) {
-      console.error("DEBUG ERROR: Supabase URL or ANON KEY is missing in process.env!");
+      console.error("Missing Supabase credentials in environment.");
       return {
-        reply: "Error: Missing Supabase credentials in Vercel environment variables.",
+        reply: "Error: Speak to Human Agent.",
       };
     }
 
@@ -37,7 +44,7 @@ export const askSupportBot = createServerFn({ method: "POST" })
       });
 
       if (error) {
-        console.error("DEBUG ERROR: Supabase invoke error:", error);
+        console.error("Supabase invoke error:", error);
         return {
           reply: `Supabase Error: ${error.message || "Failed to reach function"}`,
         };
@@ -52,9 +59,9 @@ export const askSupportBot = createServerFn({ method: "POST" })
             : "No reply returned from Edge Function.",
       };
     } catch (err: any) {
-      console.error("DEBUG ERROR: Catch block hit:", err);
+      console.error("Catch block error:", err);
       return {
-        reply: `Server Function Exception: ${err?.message || "Unknown error"}`,
+        reply: `Server Exception: ${err?.message || "Unknown error"}`,
       };
     }
   });
