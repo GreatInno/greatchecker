@@ -16,27 +16,26 @@ const ChatInput = z.object({
 export const askSupportBot = createServerFn({ method: "POST" })
   .inputValidator((i: unknown) => ChatInput.parse(i))
   .handler(async ({ data }): Promise<{ reply: string }> => {
-    // 1. Read Supabase URL & Anon Key
+    // Read Supabase environment variables safely
     const supabaseUrl =
       process.env.SUPABASE_URL ||
       process.env.VITE_SUPABASE_URL ||
-      (import.meta as any).env?.VITE_SUPABASE_URL;
+      import.meta.env.VITE_SUPABASE_URL;
 
     const supabaseAnonKey =
       process.env.SUPABASE_ANON_KEY ||
       process.env.VITE_SUPABASE_ANON_KEY ||
-      (import.meta as any).env?.VITE_SUPABASE_ANON_KEY;
+      import.meta.env.VITE_SUPABASE_ANON_KEY;
 
     if (!supabaseUrl || !supabaseAnonKey) {
       return {
-        reply: `Speak to Human Agent
+        reply: "Vercel Env Error: Missing SUPABASE_URL or SUPABASE_ANON_KEY in environment variables.",
       };
     }
 
     const lastUserMessage = data.messages[data.messages.length - 1]?.content || "";
 
     try {
-      // 2. Direct HTTP call to your Supabase Edge Function
       const cleanUrl = supabaseUrl.replace(/\/$/, "");
       const functionEndpoint = `${cleanUrl}/functions/v1/bright-service`;
 
@@ -63,7 +62,7 @@ export const askSupportBot = createServerFn({ method: "POST" })
       };
     } catch (err: any) {
       return {
-        reply: `Vercel Fetch Exception: ${err?.message || "Failed to make HTTP request"}`,
+        reply: `Fetch Error: ${err?.message || "Failed to communicate with Edge Function"}`,
       };
     }
   });
