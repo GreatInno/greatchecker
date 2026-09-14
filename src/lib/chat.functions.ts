@@ -17,31 +17,30 @@ const ChatInput = z.object({
 export const askSupportBot = createServerFn({ method: "POST" })
   .inputValidator((i: unknown) => ChatInput.parse(i))
   .handler(async ({ data }): Promise<{ reply: string }> => {
-    // 1. Get Supabase URL & Anon Key from Environment Variables
+    // Read from Vercel environment variables
     const supabaseUrl = process.env.VITE_SUPABASE_URL || process.env.SUPABASE_URL;
     const supabaseAnonKey = process.env.VITE_SUPABASE_ANON_KEY || process.env.SUPABASE_ANON_KEY;
 
     if (!supabaseUrl || !supabaseAnonKey) {
-      console.error("Missing Supabase credentials in environment variables.");
+      console.error("DEBUG ERROR: Supabase URL or ANON KEY is missing in process.env!");
       return {
-        reply: "The assistant is not available right now. Please tap 'Talk to a human agent' and we will help you directly.",
+        reply: "Error: Missing Supabase credentials in Vercel environment variables.",
       };
     }
 
     const supabase = createClient(supabaseUrl, supabaseAnonKey);
-
-    // 2. Get the latest user message
     const lastUserMessage = data.messages[data.messages.length - 1]?.content || "";
 
     try {
-      // 3. Call your Supabase Edge Function ('bright-service')
       const { data: edgeData, error } = await supabase.functions.invoke("bright-service", {
         body: { prompt: lastUserMessage },
       });
 
       if (error) {
-        console.error("Supabase Edge Function Error:", error);
-        throw new Error(error.message);
+        console.error("DEBUG ERROR: Supabase invoke error:", error);
+        return {
+          reply: `Supabase Error: ${error.message || "Failed to reach function"}`,
+        };
       }
 
       const replyText = edgeData?.reply?.trim();
@@ -50,12 +49,12 @@ export const askSupportBot = createServerFn({ method: "POST" })
         reply:
           replyText && replyText.length > 0
             ? replyText
-            : "Sorry, I could not produce an answer for that. Could you rephrase it, or tap 'Talk to a human agent'?",
+            : "No reply returned from Edge Function.",
       };
-    } catch (error) {
-      console.error("Support bot error:", error);
+    } catch (err: any) {
+      console.error("DEBUG ERROR: Catch block hit:", err);
       return {
-        reply: "The assistant could not answer right now. Please try again, or talk to a human agent.",
+        reply: `Server Function Exception: ${err?.message || "Unknown error"}`,
       };
     }
   });
