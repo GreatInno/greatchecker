@@ -1,6 +1,5 @@
 import { createServerFn } from "@tanstack/react-start";
 import { z } from "zod";
-import { createClient } from "@supabase/supabase-js";
 
 const ChatInput = z.object({
   messages: z
@@ -17,7 +16,7 @@ const ChatInput = z.object({
 export const askSupportBot = createServerFn({ method: "POST" })
   .inputValidator((i: unknown) => ChatInput.parse(i))
   .handler(async ({ data }): Promise<{ reply: string }> => {
-    // Check both process.env and import.meta.env
+    // 1. Read Supabase URL & Anon Key
     const supabaseUrl =
       process.env.SUPABASE_URL ||
       process.env.VITE_SUPABASE_URL ||
@@ -29,39 +28,42 @@ export const askSupportBot = createServerFn({ method: "POST" })
       (import.meta as any).env?.VITE_SUPABASE_ANON_KEY;
 
     if (!supabaseUrl || !supabaseAnonKey) {
-      console.error("Missing Supabase credentials in environment.");
       return {
-        reply: "Speak to Human Agent.",
+        reply: `Speak to Human Agent
       };
     }
 
-    const supabase = createClient(supabaseUrl, supabaseAnonKey);
     const lastUserMessage = data.messages[data.messages.length - 1]?.content || "";
 
     try {
-      const { data: edgeData, error } = await supabase.functions.invoke("bright-service", {
-        body: { prompt: lastUserMessage },
+      // 2. Direct HTTP call to your Supabase Edge Function
+      const cleanUrl = supabaseUrl.replace(/\/$/, "");
+      const functionEndpoint = `${cleanUrl}/functions/v1/bright-service`;
+
+      const response = await fetch(functionEndpoint, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          Authorization: `Bearer ${supabaseAnonKey}`,
+          apikey: supabaseAnonKey,
+        },
+        body: JSON.stringify({ prompt: lastUserMessage }),
       });
 
-      if (error) {
-        console.error("Supabase invoke error:", error);
+      if (!response.ok) {
+        const errorText = await response.text();
         return {
-          reply: `Supabase Error: ${error.message || "Failed to reach function"}`,
+          reply: `Supabase HTTP ${response.status} Error: ${errorText}`,
         };
       }
 
-      const replyText = edgeData?.reply?.trim();
-
+      const resData = await response.json();
       return {
-        reply:
-          replyText && replyText.length > 0
-            ? replyText
-            : "No reply returned from Edge Function.",
+        reply: resData.reply || "No reply field returned from Supabase.",
       };
     } catch (err: any) {
-      console.error("Catch block error:", err);
       return {
-        reply: `Server Exception: ${err?.message || "Unknown error"}`,
+        reply: `Vercel Fetch Exception: ${err?.message || "Failed to make HTTP request"}`,
       };
     }
   });
