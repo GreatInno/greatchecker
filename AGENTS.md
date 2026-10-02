@@ -8,3 +8,5 @@
 > Commits you push to the connected branch sync back to Lovable and show up in
 > the editor, so keep the branch in a working state.
 <!-- LOVABLE:END -->
+- Signed-in areas (dashboard, check, institution, admin) use `AppShell`, public pages use `SiteShell` — keeps the workspace separate from the marketing site.
+- Support chatbot answers with the local Lovable AI key when present, otherwise forwards to the Lovable-hosted `/api/public/support-chat` — so non-Lovable hosts (Vercel) still get real answers.
