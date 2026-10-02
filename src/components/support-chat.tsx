@@ -12,7 +12,7 @@ type Msg = { role: "user" | "assistant"; content: string };
 const GREETING: Msg = {
   role: "assistant",
   content:
-    "Hi! I'm the Great Media Checker assistant. Ask me anything — about checks, credits, reports, plans, or any other question. If you'd rather speak to a person, tap 'Talk to a human agent'.",
+    "Hi! I'm the Great Media Checker assistant. Ask me anything — about checks, credits, reports, plans, or any other question. If you'd rather speak to a person, tap 'Human agent' at the top.",
 };
 
 const SUGGESTIONS = [
