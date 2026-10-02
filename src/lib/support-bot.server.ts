@@ -1,20 +1,7 @@
-import { z } from "zod";
-
 import { SUPPORT } from "./support";
+import type { ChatMessages } from "./support-chat-schema";
 
-export const ChatInput = z.object({
-  messages: z
-    .array(
-      z.object({
-        role: z.enum(["user", "assistant"]),
-        content: z.string().min(1).max(4000),
-      }),
-    )
-    .min(1)
-    .max(40),
-});
-
-export type ChatMessages = z.infer<typeof ChatInput>["messages"];
+export { ChatInput } from "./support-chat-schema";
 
 // Public Lovable-hosted backend that answers when this deployment (e.g. Vercel)
 // has no AI key of its own. Override with SUPPORT_CHAT_BACKEND_URL if needed.

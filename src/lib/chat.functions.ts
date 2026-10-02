@@ -1,6 +1,7 @@
 import { createServerFn } from "@tanstack/react-start";
 
-import { ChatInput, answerSupportQuestion } from "./support-bot.server";
+import { ChatInput } from "./support-chat-schema";
+import { answerSupportQuestion } from "./support-bot.server";
 
 export const askSupportBot = createServerFn({ method: "POST" })
   .inputValidator((i: unknown) => ChatInput.parse(i))
