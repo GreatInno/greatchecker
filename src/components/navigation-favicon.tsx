@@ -3,7 +3,7 @@ import { useEffect, useState } from "react";
 
 const DEFAULT_FAVICON = "/favicon.png";
 const MINIMUM_LOADING_MS = 550;
-const FRAME_INTERVAL_MS = 70;
+const FRAME_INTERVAL_MS = 40;
 const PROGRESS_SETTLE_MS = 180;
 
 type ProgressPhase = "hidden" | "starting" | "moving" | "waiting" | "complete";
@@ -16,9 +16,19 @@ const PROGRESS_WIDTH: Record<ProgressPhase, string> = {
   complete: "w-full",
 };
 
-const LOADING_FRAMES = Array.from({ length: 12 }, (_, index) => {
-  const rotation = index * 30;
-  const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><circle cx="32" cy="32" r="29" fill="#191817"/><circle cx="32" cy="32" r="20" fill="none" stroke="#4b4743" stroke-width="7"/><path d="M32 12a20 20 0 0 1 17.32 10" fill="none" stroke="#e79a4a" stroke-width="7" stroke-linecap="round" transform="rotate(${rotation} 32 32)"/><circle cx="32" cy="32" r="7" fill="#e79a4a"/></svg>`;
+// Clean ring spinner: faint full track + bright brand arc with a fading tail,
+// the same style browsers and report tools use for "processing".
+const SPINNER_FRAME_COUNT = 24;
+const SPINNER_RADIUS = 24;
+const SPINNER_CIRCUMFERENCE = 2 * Math.PI * SPINNER_RADIUS;
+
+const LOADING_FRAMES = Array.from({ length: SPINNER_FRAME_COUNT }, (_, index) => {
+  const rotation = (index * 360) / SPINNER_FRAME_COUNT - 90;
+  const head = SPINNER_CIRCUMFERENCE * 0.22;
+  const tail = SPINNER_CIRCUMFERENCE * 0.38;
+  const ring = (length: number, offset: number, color: string, opacity: number) =>
+    `<circle cx="32" cy="32" r="${SPINNER_RADIUS}" fill="none" stroke="${color}" stroke-opacity="${opacity}" stroke-width="7" stroke-linecap="round" stroke-dasharray="${length} ${SPINNER_CIRCUMFERENCE}" stroke-dashoffset="${offset}" transform="rotate(${rotation} 32 32)"/>`;
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><circle cx="32" cy="32" r="${SPINNER_RADIUS}" fill="none" stroke="#9ca3af" stroke-opacity="0.3" stroke-width="7"/>${ring(tail, 0, "#e79a4a", 0.35)}${ring(head, -(tail - head), "#e79a4a", 1)}</svg>`;
 
   return `data:image/svg+xml,${encodeURIComponent(svg)}`;
 });

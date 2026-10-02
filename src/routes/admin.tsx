@@ -5,7 +5,7 @@ import { useState } from "react";
 import { toast } from "sonner";
 
 import { PageHero } from "@/components/page-hero";
-import { SiteShell } from "@/components/site-shell";
+import { AppShell } from "@/components/app-shell";
 import { Button } from "@/components/ui/button";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { useAuth } from "@/hooks/use-auth";
@@ -80,20 +80,20 @@ function AdminPage() {
 
   if (!loading && !user) {
     return (
-      <SiteShell>
+      <AppShell>
         <PageHero title="Sign in to continue" subtitle="This area is restricted." />
         <div className="mx-auto max-w-3xl px-5 py-10">
           <Button asChild size="lg">
             <Link to="/auth">Login</Link>
           </Button>
         </div>
-      </SiteShell>
+      </AppShell>
     );
   }
 
   if (error) {
     return (
-      <SiteShell>
+      <AppShell>
         <PageHero
           title="Access denied"
           subtitle="This account does not have administrator permissions."
@@ -103,12 +103,12 @@ function AdminPage() {
             <Link to="/dashboard">Back to my dashboard</Link>
           </Button>
         </div>
-      </SiteShell>
+      </AppShell>
     );
   }
 
   return (
-    <SiteShell>
+    <AppShell>
       <PageHero
         eyebrow="Restricted"
         title="Administration"
@@ -251,7 +251,7 @@ function AdminPage() {
           </>
         )}
       </div>
-    </SiteShell>
+    </AppShell>
   );
 }
 

@@ -6,7 +6,7 @@ import { useState } from "react";
 import { toast } from "sonner";
 
 import { PageHero } from "@/components/page-hero";
-import { SiteShell } from "@/components/site-shell";
+import { AppShell } from "@/components/app-shell";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -62,21 +62,21 @@ function DashboardPage() {
 
   if (!loading && !user) {
     return (
-      <SiteShell>
+      <AppShell>
         <PageHero title="Sign in to view your dashboard" />
         <div className="mx-auto max-w-3xl px-5 py-10">
           <Button asChild size="lg">
             <Link to="/auth">Login</Link>
           </Button>
         </div>
-      </SiteShell>
+      </AppShell>
     );
   }
 
   const credits = overview?.credits;
 
   return (
-    <SiteShell>
+    <AppShell>
       <PageHero
         eyebrow="Account"
         title={`Welcome${overview?.profile?.full_name ? `, ${overview.profile.full_name}` : ""}`}
@@ -166,7 +166,7 @@ function DashboardPage() {
           </TabsContent>
         </Tabs>
       </div>
-    </SiteShell>
+    </AppShell>
   );
 }
 
