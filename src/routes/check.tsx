@@ -8,7 +8,7 @@ import { toast } from "sonner";
 import { HighlightedDocument, type FlagDetail } from "@/components/highlighted-document";
 import { PageHero } from "@/components/page-hero";
 import { ScoreGauge } from "@/components/score-gauge";
-import { SiteShell } from "@/components/site-shell";
+import { AppShell } from "@/components/app-shell";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
@@ -91,7 +91,7 @@ function CheckPage() {
 
   if (!loading && !user) {
     return (
-      <SiteShell>
+      <AppShell>
         <PageHero
           eyebrow="Start checking"
           title="Sign in to check a document"
@@ -102,12 +102,12 @@ function CheckPage() {
             <Link to="/auth">Login or create a free account</Link>
           </Button>
         </div>
-      </SiteShell>
+      </AppShell>
     );
   }
 
   return (
-    <SiteShell>
+    <AppShell>
       <PageHero
         eyebrow="Document check"
         title="Upload or paste your document"
@@ -268,6 +268,6 @@ function CheckPage() {
           </div>
         )}
       </div>
-    </SiteShell>
+    </AppShell>
   );
 }

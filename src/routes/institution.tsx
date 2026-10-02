@@ -3,7 +3,7 @@ import { useQuery } from "@tanstack/react-query";
 import { useServerFn } from "@tanstack/react-start";
 
 import { PageHero } from "@/components/page-hero";
-import { SiteShell } from "@/components/site-shell";
+import { AppShell } from "@/components/app-shell";
 import { Button } from "@/components/ui/button";
 import { useAuth } from "@/hooks/use-auth";
 import { getInstitutionOverview } from "@/lib/institution.functions";
@@ -42,20 +42,20 @@ function InstitutionPage() {
 
   if (!loading && !user) {
     return (
-      <SiteShell>
+      <AppShell>
         <PageHero title="Sign in to continue" subtitle="This area is for institution accounts." />
         <div className="mx-auto max-w-3xl px-5 py-10">
           <Button asChild size="lg">
             <Link to="/auth">Login</Link>
           </Button>
         </div>
-      </SiteShell>
+      </AppShell>
     );
   }
 
   if (error) {
     return (
-      <SiteShell>
+      <AppShell>
         <PageHero
           title="Not an institution account"
           subtitle="This page opens once your institutional access request has been approved."
@@ -65,7 +65,7 @@ function InstitutionPage() {
             <Link to="/institutional-access">Request institutional access</Link>
           </Button>
         </div>
-      </SiteShell>
+      </AppShell>
     );
   }
 
@@ -74,7 +74,7 @@ function InstitutionPage() {
   const scans = data?.scans ?? [];
 
   return (
-    <SiteShell>
+    <AppShell>
       <PageHero
         eyebrow="Institution"
         title={inst?.name ?? "Institution dashboard"}
@@ -143,7 +143,7 @@ function InstitutionPage() {
           </>
         )}
       </div>
-    </SiteShell>
+    </AppShell>
   );
 }
 
