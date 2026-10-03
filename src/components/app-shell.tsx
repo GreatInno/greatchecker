@@ -9,7 +9,9 @@ import {
   ShieldCheck,
   X,
 } from "lucide-react";
-import { useState, type ReactNode } from "react";
+import { useEffect, useState, type ReactNode } from "react";
+
+import { supabase } from "@/integrations/supabase/client";
 
 import { SupportChat } from "@/components/support-chat";
 import { Toaster } from "@/components/ui/sonner";
@@ -18,8 +20,11 @@ import { useAuth } from "@/hooks/use-auth";
 const APP_NAV = [
   { to: "/dashboard", label: "Dashboard", icon: LayoutDashboard },
   { to: "/check", label: "New check", icon: FileSearch },
-  { to: "/institution", label: "Institution", icon: Building2 },
-  { to: "/admin", label: "Admin", icon: ShieldCheck },
+] as const;
+
+const ROLE_NAV = [
+  { to: "/institution", label: "Institution", icon: Building2, roles: ["institution_admin", "admin"] },
+  { to: "/admin", label: "Admin", icon: ShieldCheck, roles: ["admin"] },
 ] as const;
 
 /** Workspace layout for signed-in areas — no marketing header or footer. */
@@ -27,6 +32,21 @@ export function AppShell({ children }: { children: ReactNode }) {
   const [open, setOpen] = useState(false);
   const { user, signOut } = useAuth();
   const navigate = useNavigate();
+  const [roles, setRoles] = useState<string[]>([]);
+
+  useEffect(() => {
+    if (!user) return setRoles([]);
+    void supabase
+      .from("user_roles")
+      .select("role")
+      .eq("user_id", user.id)
+      .then(({ data }) => setRoles((data ?? []).map((r) => r.role as string)));
+  }, [user]);
+
+  const items = [
+    ...APP_NAV,
+    ...ROLE_NAV.filter((n) => n.roles.some((r) => roles.includes(r))),
+  ];
 
   async function handleSignOut() {
     await signOut();
@@ -35,7 +55,7 @@ export function AppShell({ children }: { children: ReactNode }) {
 
   const nav = (
     <nav className="flex flex-1 flex-col gap-1">
-      {APP_NAV.map(({ to, label, icon: Icon }) => (
+      {items.map(({ to, label, icon: Icon }) => (
         <Link
           key={to}
           to={to}
