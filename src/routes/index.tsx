@@ -12,6 +12,7 @@ import {
   Microscope,
   ShieldCheck,
   Upload,
+  Users,
   Wand2,
 } from "lucide-react";
 
@@ -92,13 +93,48 @@ function Home() {
         </div>
       </section>
 
-      {/* Live stats strip */}
-      <section className="border-border/60 bg-card/40 border-y">
-        <div className="mx-auto grid max-w-6xl grid-cols-2 gap-6 px-5 py-8 md:grid-cols-4">
-          <Stat label="Registered users" value={data?.users} />
-          <Stat label="Documents analysed" value={data?.documents} />
-          <Stat label="Reports generated" value={data?.reports} />
-          <Stat label="Institutions" value={data?.institutions} />
+      {/* Live platform dashboard */}
+      <section className="mx-auto max-w-6xl px-5 pt-16">
+        <div className="relative overflow-hidden rounded-3xl border border-border/60 bg-deep p-6 sm:p-10">
+          <div
+            aria-hidden
+            className="bg-primary/10 pointer-events-none absolute -top-24 -right-20 h-80 w-80 rounded-full blur-3xl"
+          />
+          <div
+            aria-hidden
+            className="border-border/40 pointer-events-none absolute inset-0 bg-[linear-gradient(var(--border)_1px,transparent_1px),linear-gradient(90deg,var(--border)_1px,transparent_1px)] bg-[size:44px_44px] opacity-25 [mask-image:radial-gradient(ellipse_at_top_right,black,transparent_70%)]"
+          />
+          <div className="relative">
+            <div className="flex flex-wrap items-center justify-between gap-3">
+              <div>
+                <p className="text-muted-foreground text-xs font-semibold tracking-widest uppercase">
+                  Live platform activity
+                </p>
+                <h2 className="font-display mt-1 text-2xl font-bold sm:text-3xl">
+                  Numbers that update in real time
+                </h2>
+              </div>
+              <span className="border-primary/40 bg-primary/10 text-primary inline-flex items-center gap-2 rounded-full border px-3 py-1 text-xs font-semibold">
+                <span className="bg-primary h-1.5 w-1.5 animate-pulse rounded-full" />
+                Live data
+              </span>
+            </div>
+            <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+              <DashStat icon={<Users className="h-5 w-5" />} label="Registered users" value={data?.users} />
+              <DashStat icon={<FileSearch className="h-5 w-5" />} label="Documents analysed" value={data?.documents} />
+              <DashStat icon={<FileText className="h-5 w-5" />} label="Reports generated" value={data?.reports} />
+              <DashStat icon={<Building2 className="h-5 w-5" />} label="Institutions" value={data?.institutions} />
+            </div>
+            <div className="border-border/60 text-muted-foreground mt-6 flex flex-wrap items-center gap-x-6 gap-y-2 border-t pt-5 text-xs">
+              <span className="inline-flex items-center gap-1.5">
+                <span className="bg-success h-1.5 w-1.5 rounded-full" /> All checks running normally
+              </span>
+              <span>Reports are generated instantly after every scan.</span>
+              <Link to="/pricing" className="text-primary hover:underline">
+                See plans →
+              </Link>
+            </div>
+          </div>
         </div>
       </section>
 
@@ -243,10 +279,21 @@ function SectionHead({ eyebrow, title }: { eyebrow: string; title: string }) {
   );
 }
 
-function Stat({ label, value }: { label: string; value?: number | undefined }) {
+function DashStat({
+  icon,
+  label,
+  value,
+}: {
+  icon: React.ReactNode;
+  label: string;
+  value?: number | undefined;
+}) {
   return (
-    <div>
-      <p className="font-display text-3xl font-bold tabular-nums">
+    <div className="border-border/60 bg-card/70 rounded-2xl border p-5 transition-colors hover:border-primary/40">
+      <div className="bg-primary/15 text-primary flex h-9 w-9 items-center justify-center rounded-lg">
+        {icon}
+      </div>
+      <p className="font-display mt-4 text-3xl font-bold tabular-nums sm:text-4xl">
         {value === undefined ? "—" : value.toLocaleString()}
       </p>
       <p className="text-muted-foreground mt-1 text-xs">{label}</p>
