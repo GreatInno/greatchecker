@@ -7,6 +7,7 @@ import { Button } from "@/components/ui/button";
 import { Toaster } from "@/components/ui/sonner";
 import { BRAND, SOCIALS } from "@/lib/brand";
 import { useAuth } from "@/hooks/use-auth";
+import logoAsset from "@/assets/great-media-checker-logo.png.asset.json";
 
 const NAV = [
   { to: "/", label: "Home" },
@@ -32,30 +33,27 @@ export function SiteShell({ children }: { children: ReactNode }) {
   const { user } = useAuth();
 
   return (
-    <div className="flex min-h-screen flex-col">
+    <div className="flex min-h-screen flex-col bg-background">
       <Toaster />
-      <header className="border-border/60 bg-background/90 sticky top-0 z-40 border-b backdrop-blur">
-        <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-5 py-3">
+      <header className="border-border/70 bg-background/95 sticky top-0 z-40 border-b backdrop-blur-xl">
+        <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-5 py-3">
           <Link to="/" className="flex items-center gap-3">
-            <img src="/great-logo.png" alt={`${BRAND.name} logo`} className="h-10 w-10 rounded-lg" />
-            <span className="font-display text-lg leading-tight font-bold">
-              Great <span className="text-gradient-brand">Media Checker</span>
-            </span>
+            <img src={logoAsset.url} alt={`${BRAND.name} logo`} className="h-11 w-auto max-w-40 object-contain" />
           </Link>
 
-          <nav className="hidden items-center gap-5 lg:flex">
+          <nav className="hidden items-center gap-5 xl:flex">
             {NAV.map((item) => (
               <Link
                 key={item.to}
                 to={item.to}
-                className="text-muted-foreground hover:text-foreground text-sm font-medium transition-colors [&.active]:text-foreground"
+                className="text-muted-foreground hover:text-primary text-[13px] font-semibold transition-colors [&.active]:text-primary"
               >
                 {item.label}
               </Link>
             ))}
           </nav>
 
-          <div className="hidden items-center gap-2 lg:flex">
+          <div className="hidden items-center gap-2 xl:flex">
             {user ? (
               <Button asChild size="sm">
                 <Link to="/dashboard">My dashboard</Link>
@@ -73,7 +71,7 @@ export function SiteShell({ children }: { children: ReactNode }) {
           </div>
 
           <button
-            className="lg:hidden"
+            className="text-foreground xl:hidden"
             aria-label="Toggle menu"
             onClick={() => setOpen((v) => !v)}
           >
@@ -82,7 +80,7 @@ export function SiteShell({ children }: { children: ReactNode }) {
         </div>
 
         {open && (
-          <div className="border-border/60 border-t px-5 py-3 lg:hidden">
+          <div className="border-border/60 border-t px-5 py-3 xl:hidden">
             <div className="flex flex-col gap-3">
               {NAV.map((item) => (
                 <Link
@@ -111,11 +109,11 @@ export function SiteShell({ children }: { children: ReactNode }) {
 
       <SupportChat />
 
-      <footer className="border-border/60 bg-card/40 mt-16 border-t">
+      <footer className="border-border/60 bg-deep text-primary-foreground mt-0 border-t">
         <div className="mx-auto grid max-w-6xl gap-8 px-5 py-12 md:grid-cols-4">
           <div className="space-y-3">
             <div className="flex items-center gap-2">
-              <img src="/great-logo.png" alt="" className="h-8 w-8 rounded-md" />
+              <img src={logoAsset.url} alt="" className="h-12 w-auto max-w-44 object-contain" />
               <span className="font-display font-bold">{BRAND.name}</span>
             </div>
             <p className="text-muted-foreground text-xs leading-5">{BRAND.tagline}.</p>

@@ -5,7 +5,9 @@ import {
   Globe,
   LayoutDashboard,
   LogOut,
+  Mail,
   Menu,
+  MessageCircle,
   ShieldCheck,
   X,
 } from "lucide-react";
@@ -16,6 +18,7 @@ import { supabase } from "@/integrations/supabase/client";
 import { SupportChat } from "@/components/support-chat";
 import { Toaster } from "@/components/ui/sonner";
 import { useAuth } from "@/hooks/use-auth";
+import logoAsset from "@/assets/great-media-checker-logo.png.asset.json";
 
 const APP_NAV = [
   { to: "/dashboard", label: "Dashboard", icon: LayoutDashboard },
@@ -67,6 +70,25 @@ export function AppShell({ children }: { children: ReactNode }) {
         </Link>
       ))}
       <div className="border-border/60 mt-auto space-y-1 border-t pt-3">
+        <p className="text-muted-foreground px-3 pb-1 text-[11px] font-semibold uppercase tracking-wider">
+          Need help?
+        </p>
+        <a
+          href="https://wa.me/2347059909063"
+          target="_blank"
+          rel="noreferrer noopener"
+          className="text-muted-foreground hover:bg-muted hover:text-primary flex items-center gap-3 rounded-lg px-3 py-2 text-sm font-medium"
+        >
+          <MessageCircle className="h-4 w-4" />
+          Speak to an agent
+        </a>
+        <a
+          href="mailto:greatmediaenterprise@gmail.com"
+          className="text-muted-foreground hover:bg-muted hover:text-primary flex items-center gap-3 rounded-lg px-3 py-2 text-sm font-medium"
+        >
+          <Mail className="h-4 w-4" />
+          Contact us
+        </a>
         <Link
           to="/"
           className="text-muted-foreground hover:bg-muted hover:text-foreground flex items-center gap-3 rounded-lg px-3 py-2 text-sm font-medium"
@@ -93,18 +115,15 @@ export function AppShell({ children }: { children: ReactNode }) {
 
   const brand = (
     <Link to="/dashboard" className="flex items-center gap-2.5">
-      <img src="/great-logo.png" alt="Great Media Checker logo" className="h-8 w-8 rounded-md" />
-      <span className="font-display text-sm leading-tight font-bold">
-        Great <span className="text-gradient-brand">Media Checker</span>
-        <span className="text-muted-foreground block text-[11px] font-medium">Workspace</span>
-      </span>
+      <img src={logoAsset.url} alt="Great Media Checker logo" className="h-10 w-auto max-w-36 object-contain" />
+      <span className="text-muted-foreground border-border border-l pl-2 text-[11px] font-semibold">Workspace</span>
     </Link>
   );
 
   return (
     <div className="bg-background flex min-h-screen">
       <Toaster />
-      <aside className="border-border/60 bg-card/40 sticky top-0 hidden h-screen w-60 shrink-0 flex-col gap-6 border-r px-4 py-5 lg:flex">
+      <aside className="border-border/60 bg-card sticky top-0 hidden h-screen w-64 shrink-0 flex-col gap-6 border-r px-4 py-5 lg:flex">
         {brand}
         {nav}
       </aside>
