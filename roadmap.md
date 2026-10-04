@@ -5,7 +5,10 @@
 - [ ] Rename published address to great-media-checker
 - [ ] Sign-up works with email + password (no confirmation/API key prompt)
 - [ ] Institution requests -> admin approves -> institution dashboard
-- [ ] Home page "Platform activity" restyled as landing-page hero panel
+- [x] Home page "Platform activity" restyled as a prominent live dashboard panel
+- [x] New Great Media Checker logo and matching favicon
+- [x] Navy-and-emerald public site redesign with Sora and Manrope
+- [x] Dashboard contact and agent options
 - [x] Chatbot works on Vercel via Lovable-hosted backend (needs republish)
 - [x] Dashboard opens a separate workspace layout
 - [x] Professional ring spinner in browser tab
