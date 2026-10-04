@@ -28,7 +28,7 @@ const LOADING_FRAMES = Array.from({ length: SPINNER_FRAME_COUNT }, (_, index) =>
   const tail = SPINNER_CIRCUMFERENCE * 0.38;
   const ring = (length: number, offset: number, color: string, opacity: number) =>
     `<circle cx="32" cy="32" r="${SPINNER_RADIUS}" fill="none" stroke="${color}" stroke-opacity="${opacity}" stroke-width="7" stroke-linecap="round" stroke-dasharray="${length} ${SPINNER_CIRCUMFERENCE}" stroke-dashoffset="${offset}" transform="rotate(${rotation} 32 32)"/>`;
-  const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><circle cx="32" cy="32" r="${SPINNER_RADIUS}" fill="none" stroke="#9ca3af" stroke-opacity="0.3" stroke-width="7"/>${ring(tail, 0, "#e79a4a", 0.35)}${ring(head, -(tail - head), "#e79a4a", 1)}</svg>`;
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><circle cx="32" cy="32" r="${SPINNER_RADIUS}" fill="none" stroke="#94a3b8" stroke-opacity="0.28" stroke-width="7"/>${ring(tail, 0, "#078B63", 0.35)}${ring(head, -(tail - head), "#078B63", 1)}</svg>`;
 
   return `data:image/svg+xml,${encodeURIComponent(svg)}`;
 });
