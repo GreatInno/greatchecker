@@ -39,7 +39,7 @@ function Pricing() {
       <div className="mx-auto grid max-w-6xl gap-5 px-5 py-12 md:grid-cols-2 lg:grid-cols-4">
         {PLANS.map((plan) => (
           <div
-            key={plan.name}
+            key={plan.id}
             className={`panel flex flex-col gap-4 p-5 ${plan.popular ? "border-primary" : ""}`}
           >
             <div className="flex items-center justify-between gap-2">
