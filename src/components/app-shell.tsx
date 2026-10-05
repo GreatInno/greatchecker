@@ -16,6 +16,7 @@ import { useEffect, useState, type ReactNode } from "react";
 import { supabase } from "@/integrations/supabase/client";
 
 import { SupportChat } from "@/components/support-chat";
+import { ThemeToggle } from "@/components/theme-toggle";
 import { Toaster } from "@/components/ui/sonner";
 import { useAuth } from "@/hooks/use-auth";
 import logoAsset from "@/assets/great-media-checker-logo.png.asset.json";
@@ -89,6 +90,7 @@ export function AppShell({ children }: { children: ReactNode }) {
           <Mail className="h-4 w-4" />
           Contact us
         </a>
+        <ThemeToggle withLabel />
         <Link
           to="/"
           className="text-muted-foreground hover:bg-muted hover:text-foreground flex items-center gap-3 rounded-lg px-3 py-2 text-sm font-medium"
