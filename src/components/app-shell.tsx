@@ -19,7 +19,7 @@ import { SupportChat } from "@/components/support-chat";
 import { ThemeToggle } from "@/components/theme-toggle";
 import { Toaster } from "@/components/ui/sonner";
 import { useAuth } from "@/hooks/use-auth";
-import logoAsset from "@/assets/great-media-checker-logo.png.asset.json";
+const LOGO_URL = "/great-media-checker-logo.png";
 
 const APP_NAV = [
   { to: "/dashboard", label: "Dashboard", icon: LayoutDashboard },
@@ -117,7 +117,7 @@ export function AppShell({ children }: { children: ReactNode }) {
 
   const brand = (
     <Link to="/dashboard" className="flex items-center gap-2.5">
-      <img src={logoAsset.url} alt="Great Media Checker logo" className="h-10 w-auto max-w-36 object-contain" />
+      <img src={LOGO_URL} alt="Great Media Checker logo" className="h-10 w-auto max-w-36 object-contain" />
       <span className="text-muted-foreground border-border border-l pl-2 text-[11px] font-semibold">Workspace</span>
     </Link>
   );

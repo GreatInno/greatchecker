@@ -8,7 +8,7 @@ import { Button } from "@/components/ui/button";
 import { Toaster } from "@/components/ui/sonner";
 import { BRAND, SOCIALS } from "@/lib/brand";
 import { useAuth } from "@/hooks/use-auth";
-import logoAsset from "@/assets/great-media-checker-logo.png.asset.json";
+const LOGO_URL = "/great-media-checker-logo.png";
 
 const NAV = [
   { to: "/", label: "Home" },
@@ -39,7 +39,7 @@ export function SiteShell({ children }: { children: ReactNode }) {
       <header className="border-border/70 bg-background/95 sticky top-0 z-40 border-b backdrop-blur-xl">
         <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-5 py-3">
           <Link to="/" className="flex items-center gap-3">
-            <img src={logoAsset.url} alt={`${BRAND.name} logo`} className="h-11 w-auto max-w-40 object-contain" />
+            <img src={LOGO_URL} alt={`${BRAND.name} logo`} className="h-11 w-auto max-w-40 object-contain" />
           </Link>
 
           <nav className="hidden items-center gap-5 xl:flex">
@@ -118,7 +118,7 @@ export function SiteShell({ children }: { children: ReactNode }) {
         <div className="mx-auto grid max-w-6xl gap-8 px-5 py-12 md:grid-cols-4">
           <div className="space-y-3">
             <div className="flex items-center gap-2">
-              <img src={logoAsset.url} alt="" className="h-12 w-auto max-w-44 object-contain" />
+              <img src={LOGO_URL} alt="" className="h-12 w-auto max-w-44 object-contain" />
               <span className="font-display font-bold">{BRAND.name}</span>
             </div>
             <p className="text-muted-foreground text-xs leading-5">{BRAND.tagline}.</p>

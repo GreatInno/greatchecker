@@ -20,7 +20,7 @@ import { SiteShell } from "@/components/site-shell";
 import { Button } from "@/components/ui/button";
 import { BRAND } from "@/lib/brand";
 import { getPlatformStats } from "@/lib/platform.functions";
-import logoAsset from "@/assets/great-media-checker-logo.png.asset.json";
+const LOGO_URL = "/great-media-checker-logo.png";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -54,7 +54,7 @@ function Home() {
         <div className="mx-auto flex min-h-[calc(100svh-69px)] max-w-7xl flex-col justify-center px-5 py-12 sm:py-16 lg:py-20">
           <div className="grid items-center gap-10 lg:grid-cols-[1.05fr_.95fr] lg:gap-16">
             <div>
-              <img src={logoAsset.url} alt="Great Media Checker" className="mb-7 h-20 w-auto max-w-[260px] object-contain sm:h-24" />
+              <img src={LOGO_URL} alt="Great Media Checker" className="mb-7 h-20 w-auto max-w-[260px] object-contain sm:h-24" />
               <p className="text-primary text-xs font-bold uppercase tracking-[0.18em]">Document integrity, made clear</p>
               <h1 className="font-display mt-4 max-w-3xl text-4xl leading-[1.12] font-extrabold sm:text-6xl">
                 Know what is original <span className="text-primary">before you submit.</span>
