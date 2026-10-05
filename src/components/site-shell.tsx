@@ -3,6 +3,7 @@ import { Menu, X } from "lucide-react";
 import { useState, type ReactNode } from "react";
 
 import { SupportChat } from "@/components/support-chat";
+import { ThemeToggle } from "@/components/theme-toggle";
 import { Button } from "@/components/ui/button";
 import { Toaster } from "@/components/ui/sonner";
 import { BRAND, SOCIALS } from "@/lib/brand";
@@ -54,6 +55,7 @@ export function SiteShell({ children }: { children: ReactNode }) {
           </nav>
 
           <div className="hidden items-center gap-2 xl:flex">
+            <ThemeToggle />
             {user ? (
               <Button asChild size="sm">
                 <Link to="/dashboard">My dashboard</Link>
@@ -70,13 +72,16 @@ export function SiteShell({ children }: { children: ReactNode }) {
             )}
           </div>
 
-          <button
-            className="text-foreground xl:hidden"
-            aria-label="Toggle menu"
-            onClick={() => setOpen((v) => !v)}
-          >
-            {open ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
-          </button>
+          <div className="flex items-center gap-1 xl:hidden">
+            <ThemeToggle />
+            <button
+              className="text-foreground"
+              aria-label="Toggle menu"
+              onClick={() => setOpen((v) => !v)}
+            >
+              {open ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
+            </button>
+          </div>
         </div>
 
         {open && (
