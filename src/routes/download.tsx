@@ -1,5 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { Apple, Monitor, Smartphone, Terminal, Tablet } from "lucide-react";
+import { Apple, Download, Monitor, Smartphone, Terminal, Tablet } from "lucide-react";
 
 import { PageHero } from "@/components/page-hero";
 import { SiteShell } from "@/components/site-shell";
@@ -13,12 +13,12 @@ export const Route = createFileRoute("/download")({
       {
         name: "description",
         content:
-          "Great Media Checker desktop apps for Windows, macOS and Linux and mobile apps for iOS and Android are in preparation. The full platform runs in your browser today.",
+          "Download Great Media Checker for Windows, macOS and Linux. The desktop app securely opens the full platform; iOS and Android apps are in preparation.",
       },
       { property: "og:title", content: "Great Media Checker Apps" },
       {
         property: "og:description",
-        content: "Windows, macOS, Linux, iOS and Android apps — in preparation.",
+        content: "Get the Great Media Checker desktop app for Windows, macOS and Linux.",
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
@@ -28,9 +28,27 @@ export const Route = createFileRoute("/download")({
 });
 
 const DESKTOP = [
-  { icon: Monitor, os: "Windows", note: "Windows 10 and 11, 64-bit" },
-  { icon: Apple, os: "macOS", note: "macOS 12 Monterey and later" },
-  { icon: Terminal, os: "Linux", note: "Debian, Ubuntu and Fedora" },
+  {
+    icon: Monitor,
+    os: "Windows",
+    note: "Windows 10 and 11, 64-bit",
+    href: "/downloads/GREAT-Media-Checker-Windows-x64.zip",
+    file: "ZIP installer",
+  },
+  {
+    icon: Apple,
+    os: "macOS",
+    note: "Apple silicon, macOS 12 and later",
+    href: "/downloads/GREAT-Media-Checker-macOS-Apple-Silicon.zip",
+    file: "ZIP application",
+  },
+  {
+    icon: Terminal,
+    os: "Linux",
+    note: "64-bit AppImage for modern Linux distributions",
+    href: "/downloads/GREAT-Media-Checker-Linux-x64.AppImage",
+    file: "AppImage",
+  },
 ];
 
 const MOBILE = [
@@ -58,7 +76,7 @@ function Download() {
         <h2 className="font-display mb-4 text-xl font-bold">Desktop</h2>
         <div className="grid gap-5 md:grid-cols-3">
           {DESKTOP.map(({ icon: Icon, os, note }) => (
-            <Card key={os} Icon={Icon} os={os} note={note} />
+            <Card key={os} Icon={Icon} os={os} note={note} href={href} file={file} />
           ))}
         </div>
 
@@ -92,22 +110,35 @@ function Card({
   Icon,
   os,
   note,
+  href,
+  file,
 }: {
   Icon: React.ComponentType<{ className?: string }>;
   os: string;
   note: string;
+  href?: string;
+  file?: string;
 }) {
   return (
     <div className="panel space-y-3 p-6">
       <Icon className="text-primary h-6 w-6" />
       <div className="flex flex-wrap items-center gap-2">
         <h3 className="font-display text-lg font-bold">{os}</h3>
-        <Badge variant="secondary">In preparation</Badge>
+        <Badge variant="secondary">{href ? "Available" : "In preparation"}</Badge>
       </div>
       <p className="text-muted-foreground text-sm">{note}</p>
-      <Button disabled className="w-full">
-        Coming soon
-      </Button>
+      {href ? (
+        <Button asChild className="w-full" aria-label={`Download GREAT Media Checker for ${os}`}>
+          <a href={href} download>
+            <Download aria-hidden="true" className="mr-2 h-4 w-4" />
+            Download {file}
+          </a>
+        </Button>
+      ) : (
+        <Button disabled className="w-full">
+          Coming soon
+        </Button>
+      )}
     </div>
   );
 }

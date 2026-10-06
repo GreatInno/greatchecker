@@ -48,6 +48,12 @@ function faviconLink() {
   return link;
 }
 
+function setFavicon(href: string, type: string) {
+  const link = faviconLink();
+  link.type = type;
+  link.href = href;
+}
+
 function isInternalNavigationClick(event: MouseEvent) {
   if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) {
     return false;
@@ -117,7 +123,7 @@ export function NavigationFavicon() {
         clearInterval(frameTimer);
         frameTimer = undefined;
       }
-      faviconLink().href = DEFAULT_FAVICON;
+      setFavicon(DEFAULT_FAVICON, "image/png");
       completeProgress();
     };
 
@@ -125,7 +131,7 @@ export function NavigationFavicon() {
       clearRestoreTimer();
       const remaining = Math.max(0, MINIMUM_LOADING_MS - (performance.now() - startedAt));
       if (remaining > 0) {
-        faviconLink().href = LOADING_FRAMES[frame] ?? DEFAULT_FAVICON;
+        setFavicon(LOADING_FRAMES[frame] ?? DEFAULT_FAVICON, "image/svg+xml");
       }
       restoreTimer = setTimeout(() => {
         if (!navigationPending) restore();
@@ -135,13 +141,13 @@ export function NavigationFavicon() {
     const start = () => {
       startedAt = performance.now();
       clearRestoreTimer();
-      faviconLink().href = LOADING_FRAMES[frame] ?? DEFAULT_FAVICON;
+      setFavicon(LOADING_FRAMES[frame] ?? DEFAULT_FAVICON, "image/svg+xml");
       startProgress();
 
       if (frameTimer === undefined) {
         frameTimer = setInterval(() => {
           frame = (frame + 1) % LOADING_FRAMES.length;
-          faviconLink().href = LOADING_FRAMES[frame] ?? DEFAULT_FAVICON;
+          setFavicon(LOADING_FRAMES[frame] ?? DEFAULT_FAVICON, "image/svg+xml");
         }, FRAME_INTERVAL_MS);
       }
     };
@@ -178,12 +184,12 @@ export function NavigationFavicon() {
   return (
     <div
       aria-hidden="true"
-      className={`pointer-events-none fixed inset-x-0 top-0 z-[100] h-0.5 overflow-hidden transition-opacity duration-200 motion-reduce:transition-none ${
+      className={`pointer-events-none fixed inset-x-0 top-0 z-[100] h-[3px] overflow-hidden transition-opacity duration-200 motion-reduce:transition-none ${
         progressPhase === "hidden" ? "opacity-0" : "opacity-100"
       }`}
     >
       <div
-        className={`bg-primary h-full shadow-[0_0_8px_var(--color-primary)] transition-[width] duration-500 ease-out motion-reduce:duration-0 ${PROGRESS_WIDTH[progressPhase]}`}
+        className={`bg-navigation-progress h-full shadow-[0_0_10px_var(--color-navigation-progress)] transition-[width] duration-500 ease-out motion-reduce:duration-0 ${PROGRESS_WIDTH[progressPhase]}`}
       />
     </div>
   );
