@@ -12,3 +12,5 @@
 - [x] Chatbot works on Vercel via Lovable-hosted backend (needs republish)
 - [x] Dashboard opens a separate workspace layout
 - [x] Professional ring spinner in browser tab
+- [x] Fix download page compile errors and connect desktop links to real packages
+- [x] Replace the tiny tab icon with a crisp Great Media Checker mark and smooth loading animation

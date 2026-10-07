@@ -1,9 +1,9 @@
 import { useRouter } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
 
-const DEFAULT_FAVICON = "/favicon.png";
+const DEFAULT_FAVICON = "/favicon-great-media.png";
 const MINIMUM_LOADING_MS = 550;
-const FRAME_INTERVAL_MS = 40;
+const FRAME_INTERVAL_MS = 28;
 const PROGRESS_SETTLE_MS = 180;
 
 type ProgressPhase = "hidden" | "starting" | "moving" | "waiting" | "complete";
@@ -18,7 +18,7 @@ const PROGRESS_WIDTH: Record<ProgressPhase, string> = {
 
 // Clean ring spinner: faint full track + bright brand arc with a fading tail,
 // the same style browsers and report tools use for "processing".
-const SPINNER_FRAME_COUNT = 24;
+const SPINNER_FRAME_COUNT = 36;
 const SPINNER_RADIUS = 24;
 const SPINNER_CIRCUMFERENCE = 2 * Math.PI * SPINNER_RADIUS;
 

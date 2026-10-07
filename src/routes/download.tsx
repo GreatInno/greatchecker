@@ -1,5 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { Apple, Download, Monitor, Smartphone, Terminal, Tablet } from "lucide-react";
+import { Apple, Download as DownloadIcon, Monitor, Smartphone, Terminal, Tablet } from "lucide-react";
 
 import { PageHero } from "@/components/page-hero";
 import { SiteShell } from "@/components/site-shell";
@@ -24,7 +24,7 @@ export const Route = createFileRoute("/download")({
       { name: "twitter:card", content: "summary_large_image" },
     ],
   }),
-  component: Download,
+  component: DownloadPage,
 });
 
 const DESKTOP = [
@@ -33,21 +33,21 @@ const DESKTOP = [
     os: "Windows",
     note: "Windows 10 and 11, 64-bit",
     href: "/downloads/GREAT-Media-Checker-Windows-x64.zip",
-    file: "ZIP installer",
+    file: "Windows ZIP",
   },
   {
     icon: Apple,
     os: "macOS",
     note: "Apple silicon, macOS 12 and later",
     href: "/downloads/GREAT-Media-Checker-macOS-Apple-Silicon.zip",
-    file: "ZIP application",
+    file: "macOS ZIP",
   },
   {
     icon: Terminal,
     os: "Linux",
     note: "64-bit AppImage for modern Linux distributions",
-    href: "/downloads/GREAT-Media-Checker-Linux-x64.AppImage",
-    file: "AppImage",
+    href: "/downloads/GREAT-Media-Checker-Linux-x64.tar.gz",
+    file: "Linux archive",
   },
 ];
 
@@ -64,18 +64,18 @@ const MOBILE = [
   },
 ];
 
-function Download() {
+function DownloadPage() {
   return (
     <SiteShell>
       <PageHero
         eyebrow="Apps"
         title="Great Media Checker for desktop and mobile"
-        subtitle="Our installable apps are still being built. We will not publish a download button that leads nowhere, so each one stays marked as in preparation until the real release is ready. Everything the apps will do already works in your browser."
+        subtitle="Choose the desktop edition for your computer. The desktop app securely opens your Great Media Checker account; an internet connection is required. Mobile apps are not yet released."
       />
       <div className="mx-auto max-w-6xl px-5 py-12">
         <h2 className="font-display mb-4 text-xl font-bold">Desktop</h2>
         <div className="grid gap-5 md:grid-cols-3">
-          {DESKTOP.map(({ icon: Icon, os, note }) => (
+          {DESKTOP.map(({ icon: Icon, os, note, href, file }) => (
             <Card key={os} Icon={Icon} os={os} note={note} href={href} file={file} />
           ))}
         </div>
@@ -130,7 +130,7 @@ function Card({
       {href ? (
         <Button asChild className="w-full" aria-label={`Download GREAT Media Checker for ${os}`}>
           <a href={href} download>
-            <Download aria-hidden="true" className="mr-2 h-4 w-4" />
+            <DownloadIcon aria-hidden="true" className="mr-2 h-4 w-4" />
             Download {file}
           </a>
         </Button>
