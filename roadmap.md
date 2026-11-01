@@ -14,3 +14,5 @@
 - [x] Professional ring spinner in browser tab
 - [x] Fix download page compile errors and connect desktop links to real packages
 - [x] Replace the tiny tab icon with a crisp Great Media Checker mark and smooth loading animation
+- [x] Desktop packages rebuilt and hosted: Windows, macOS (Apple silicon), Linux downloads live
+- [x] Dark mode softened: footer, cards and panels readable in dark
