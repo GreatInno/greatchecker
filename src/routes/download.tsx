@@ -27,26 +27,32 @@ export const Route = createFileRoute("/download")({
   component: DownloadPage,
 });
 
+const HOSTED = {
+  windows: "/__l5e/assets-v1/4f930264-2a1f-4b91-99dd-5a429cf5a6f5/GREAT-Media-Checker-Windows-x64.zip",
+  macos: "/__l5e/assets-v1/870b9a20-eff4-4524-9b32-415bcb72d761/GREAT-Media-Checker-macOS-Apple-Silicon.zip",
+  linux: "/__l5e/assets-v1/c183cf5c-b3e7-4725-b0cf-28fe3ba45694/GREAT-Media-Checker-Linux-x64.tar.gz",
+};
+
 const DESKTOP = [
   {
     icon: Monitor,
     os: "Windows",
     note: "Windows 10 and 11, 64-bit",
-    href: "/downloads/GREAT-Media-Checker-Windows-x64.zip",
+    href: HOSTED.windows,
     file: "Windows ZIP",
   },
   {
     icon: Apple,
     os: "macOS",
     note: "Apple silicon, macOS 12 and later",
-    href: "/downloads/GREAT-Media-Checker-macOS-Apple-Silicon.zip",
+    href: HOSTED.macos,
     file: "macOS ZIP",
   },
   {
     icon: Terminal,
     os: "Linux",
-    note: "64-bit AppImage for modern Linux distributions",
-    href: "/downloads/GREAT-Media-Checker-Linux-x64.tar.gz",
+    note: "64-bit archive for modern Linux distributions",
+    href: HOSTED.linux,
     file: "Linux archive",
   },
 ];
