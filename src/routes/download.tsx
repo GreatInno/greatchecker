@@ -28,9 +28,9 @@ export const Route = createFileRoute("/download")({
 });
 
 const HOSTED = {
-  windows: "/__l5e/assets-v1/4f930264-2a1f-4b91-99dd-5a429cf5a6f5/GREAT-Media-Checker-Windows-x64.zip",
-  macos: "/__l5e/assets-v1/870b9a20-eff4-4524-9b32-415bcb72d761/GREAT-Media-Checker-macOS-Apple-Silicon.zip",
-  linux: "/__l5e/assets-v1/c183cf5c-b3e7-4725-b0cf-28fe3ba45694/GREAT-Media-Checker-Linux-x64.tar.gz",
+  windows: "/__l5e/assets-v1/b47949ab-f599-40ed-91c3-11b554898919/GREAT-Media-Checker-Windows-x64.zip",
+  macos: "/__l5e/assets-v1/9e302f7a-11e8-465f-b111-e4049f3a5775/GREAT-Media-Checker-macOS-Apple-Silicon.zip",
+  linux: "/__l5e/assets-v1/fcaad204-3f1a-4dee-9996-a85898cca39e/GREAT-Media-Checker-Linux-x64.tar.gz",
 };
 
 const DESKTOP = [
