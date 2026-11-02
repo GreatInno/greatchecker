@@ -1,4 +1,5 @@
 const { app, BrowserWindow, shell, session } = require("electron");
+const path = require("path");
 
 const APP_URL = new URL("https://greatchecker.lovable.app/");
 const APP_ORIGIN = APP_URL.origin;
