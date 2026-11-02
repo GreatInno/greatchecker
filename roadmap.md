@@ -16,3 +16,4 @@
 - [x] Replace the tiny tab icon with a crisp Great Media Checker mark and smooth loading animation
 - [x] Desktop packages rebuilt and hosted: Windows, macOS (Apple silicon), Linux downloads live
 - [x] Dark mode softened: footer, cards and panels readable in dark
+- [x] Desktop apps show the Great Media Checker icon (Windows, macOS, Linux) instead of the default Electron icon
