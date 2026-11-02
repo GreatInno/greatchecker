@@ -1,4 +1,5 @@
 const { app, BrowserWindow, shell, session } = require("electron");
+const path = require("path");
 
 const APP_URL = new URL("https://greatchecker.lovable.app/");
 const APP_ORIGIN = APP_URL.origin;
@@ -20,6 +21,7 @@ function createWindow() {
     minHeight: 600,
     show: false,
     autoHideMenuBar: true,
+    icon: path.join(__dirname, "..", "build", "icon.png"),
     webPreferences: {
       contextIsolation: true,
       nodeIntegration: false,

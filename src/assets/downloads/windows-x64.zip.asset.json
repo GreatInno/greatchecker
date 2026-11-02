@@ -1,11 +1,1 @@
-{
-  "version": 1,
-  "asset_id": "4f930264-2a1f-4b91-99dd-5a429cf5a6f5",
-  "project_id": "b9a6af64-f759-4f79-b430-8705b00a9cd2",
-  "url": "/__l5e/assets-v1/4f930264-2a1f-4b91-99dd-5a429cf5a6f5/GREAT-Media-Checker-Windows-x64.zip",
-  "r2_key": "a/v1/b9a6af64-f759-4f79-b430-8705b00a9cd2/4f930264-2a1f-4b91-99dd-5a429cf5a6f5/GREAT-Media-Checker-Windows-x64.zip",
-  "original_filename": "GREAT-Media-Checker-Windows-x64.zip",
-  "size": 158072109,
-  "content_type": "application/zip",
-  "created_at": "2026-11-01T06:50:28Z"
-}
+{"version": 1, "asset_id": "b47949ab-f599-40ed-91c3-11b554898919", "project_id": "b9a6af64-f759-4f79-b430-8705b00a9cd2", "url": "/__l5e/assets-v1/b47949ab-f599-40ed-91c3-11b554898919/GREAT-Media-Checker-Windows-x64.zip", "r2_key": "a/v1/b9a6af64-f759-4f79-b430-8705b00a9cd2/b47949ab-f599-40ed-91c3-11b554898919/GREAT-Media-Checker-Windows-x64.zip", "original_filename": "GREAT-Media-Checker-Windows-x64.zip", "size": 159404734, "content_type": "application/zip", "created_at": "2026-11-02T08:20:26Z"}
