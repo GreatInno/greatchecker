@@ -43,6 +43,10 @@ function Privacy() {
         <ul>
           <li>Account information: your name, email address and password credentials.</li>
           <li>
+            Your date of birth, used to verify you are old enough for an account — and, if you are
+            under 18, the email address of the parent or guardian who gave permission.
+          </li>
+          <li>
             Documents and text you submit for a similarity or AI-content check, together with the
             resulting scores and reports.
           </li>
@@ -84,8 +88,9 @@ function Privacy() {
         <h2>Your rights</h2>
         <p>
           You can ask for a copy of the information we hold about you, ask us to correct it, or ask
-          us to delete your account and its contents. Use the contact form and we will act on the
-          request.
+          us to delete your account and its contents. You can delete your own account at any time
+          from the Settings tab of your dashboard; you can also use the contact form and we will act
+          on the request.
         </p>
 
         <h2>Changes</h2>

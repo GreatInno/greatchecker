@@ -68,6 +68,15 @@ function DataProtection() {
           license it to third parties.
         </p>
 
+        <h2>Age verification and student data</h2>
+        <p>
+          Every account must pass an age check at registration: we ask for a date of birth and
+          refuse accounts for anyone under 13. For account holders aged 13 to 17, we record the
+          email address of a parent or guardian and their permission before the account is created.
+          These details are stored only with the account record and are used solely for this
+          purpose.
+        </p>
+
         <h2>Sub-processors</h2>
         <p>
           We use infrastructure and analysis providers to host the platform and run detection. They
@@ -76,9 +85,10 @@ function DataProtection() {
 
         <h2>Retention and deletion</h2>
         <p>
-          Documents and reports are kept until you delete them or close your account. When an account
-          is deleted, its documents and reports are removed; anonymous usage counts may remain in
-          aggregate statistics.
+          Documents and reports are kept until you delete them or close your account. You can delete
+          your entire account yourself from the Settings tab of your dashboard: that removes your
+          profile, credit and subscription records and every document and report stored on the
+          account. Anonymous usage counts may remain in aggregate statistics.
         </p>
 
         <h2>Incidents</h2>

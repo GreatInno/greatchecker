@@ -1,4 +1,4 @@
-import { createFileRoute, Link } from "@tanstack/react-router";
+import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { useServerFn } from "@tanstack/react-start";
 import { Download, LogOut, Trash2 } from "lucide-react";
@@ -13,6 +13,7 @@ import { Input } from "@/components/ui/input";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { useAuth } from "@/hooks/use-auth";
 import {
+  deleteMyAccount,
   getAccountOverview,
   getScan,
   listScans,
@@ -163,6 +164,9 @@ function DashboardPage() {
               fullName={overview?.profile?.full_name ?? ""}
               email={overview?.profile?.email ?? user?.email ?? ""}
             />
+            <div className="mt-8">
+              <DangerZone />
+            </div>
           </TabsContent>
         </Tabs>
       </div>
@@ -334,5 +338,49 @@ function ProfileForm({ fullName, email }: { fullName: string; email: string }) {
       </div>
       <Button disabled={busy}>{busy ? "Saving…" : "Save changes"}</Button>
     </form>
+  );
+}
+
+function DangerZone() {
+  const del = useServerFn(deleteMyAccount);
+  const { signOut } = useAuth();
+  const navigate = useNavigate();
+  const [confirmText, setConfirmText] = useState("");
+  const [busy, setBusy] = useState(false);
+
+  return (
+    <div className="panel max-w-lg space-y-3 border-destructive/40 p-6">
+      <p className="font-display text-sm font-bold">Delete my account</p>
+      <p className="text-muted-foreground text-xs leading-6">
+        This permanently removes your profile, credit and subscription records, sharing-group
+        memberships, and every document and report stored on the account — plus the sign-in itself.
+        It cannot be undone. Type DELETE to confirm.
+      </p>
+      <Input
+        value={confirmText}
+        onChange={(e) => setConfirmText(e.target.value)}
+        placeholder="Type DELETE"
+        aria-label="Type DELETE to confirm account deletion"
+      />
+      <Button
+        variant="destructive"
+        disabled={busy || confirmText.trim().toUpperCase() !== "DELETE"}
+        onClick={async () => {
+          setBusy(true);
+          try {
+            await del({ data: {} });
+            toast.success("Your account and its data have been deleted.");
+            await signOut();
+            navigate({ to: "/" });
+          } catch {
+            toast.error("Could not delete the account right now. Please contact support.");
+          } finally {
+            setBusy(false);
+          }
+        }}
+      >
+        {busy ? "Deleting…" : "Permanently delete my account"}
+      </Button>
+    </div>
   );
 }
