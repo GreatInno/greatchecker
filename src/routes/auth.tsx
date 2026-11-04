@@ -40,8 +40,11 @@ function AuthPage() {
   const [dob, setDob] = useState("");
 
   // People under 18 need a parent or guardian's permission before we may
-  // process their data (NDPA/GDPR/COPPA children's-data rules).
-  const minor = dob ? (calcAge(dob) ?? 99) < 18 : false;
+  // process their data (NDPA/GDPR/COPPA children's-data rules). Under 13
+  // cannot have an account at all.
+  const age = dob ? calcAge(dob) : null;
+  const under13 = age !== null && age < 13;
+  const minor = age !== null && age >= 13 && age < 18;
 
   useEffect(() => {
     if (!loading && user) navigate({ to: "/dashboard" });
@@ -189,6 +192,12 @@ function AuthPage() {
                     and is never published.
                   </p>
                 </div>
+                {under13 && (
+                  <p className="text-destructive text-xs">
+                    You must be at least 13 years old to have your own account. A parent, guardian
+                    or school can contact us about institutional access instead.
+                  </p>
+                )}
                 {minor && (
                   <div className="space-y-2">
                     <Label htmlFor="register-guardian_email">Parent or guardian's email</Label>
