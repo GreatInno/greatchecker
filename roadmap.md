@@ -17,3 +17,5 @@
 - [x] Desktop packages rebuilt and hosted: Windows, macOS (Apple silicon), Linux downloads live
 - [x] Dark mode softened: footer, cards and panels readable in dark
 - [x] Desktop apps show the Great Media Checker icon (Windows, macOS, Linux) instead of the default Electron icon
+- [x] Age verification at signup: 13+ enforced in the UI and database, guardian consent for 13–17, consent version recorded on the profile
+- [x] Self-service account deletion in dashboard settings (right to erasure)

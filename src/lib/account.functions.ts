@@ -272,3 +272,40 @@ export const updateProfile = createServerFn({ method: "POST" })
     if (error) throw new Error(error.message);
     return { ok: true };
   });
+
+// Right-to-erasure: the signed-in user wipes every record held about them and
+// the sign-in itself. The caller is already verified by requireSupabaseAuth;
+// the privileged client is loaded only here, inside the handler.
+export const deleteMyAccount = createServerFn({ method: "POST" })
+  .middleware([requireSupabaseAuth])
+  .handler(async ({ context }) => {
+    const uid = context.userId;
+    const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
+
+    await context.supabase.from("scans").delete().eq("user_id", uid);
+    await supabaseAdmin.from("scans").delete().eq("user_id", uid);
+    await supabaseAdmin.from("credits").delete().eq("user_id", uid);
+    await supabaseAdmin.from("subscriptions").delete().eq("user_id", uid);
+    await supabaseAdmin.from("user_roles").delete().eq("user_id", uid);
+    await supabaseAdmin.from("profiles").delete().eq("id", uid);
+    await supabaseAdmin.from("sharing_group_members").delete().eq("user_id", uid);
+
+    const { data: owned } = await supabaseAdmin
+      .from("sharing_groups")
+      .select("id")
+      .eq("owner_user_id", uid);
+    for (const group of owned ?? []) {
+      await supabaseAdmin.from("sharing_group_members").delete().eq("group_id", group.id);
+      await supabaseAdmin.from("sharing_groups").delete().eq("id", group.id);
+    }
+
+    // Keep the institution record, just detach the admin link.
+    await supabaseAdmin
+      .from("institutions")
+      .update({ admin_user_id: null })
+      .eq("admin_user_id", uid);
+
+    const { error } = await supabaseAdmin.auth.admin.deleteUser(uid);
+    if (error) throw new Error(error.message);
+    return { ok: true };
+  });
