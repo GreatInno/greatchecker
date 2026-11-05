@@ -368,7 +368,7 @@ function DangerZone() {
         onClick={async () => {
           setBusy(true);
           try {
-            await del({ data: {} });
+            await del({ data: undefined });
             toast.success("Your account and its data have been deleted.");
             await signOut();
             navigate({ to: "/" });
