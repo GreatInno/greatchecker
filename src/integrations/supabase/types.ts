@@ -185,8 +185,12 @@ export type Database = {
       profiles: {
         Row: {
           created_at: string
+          data_consent_at: string | null
+          data_consent_version: string | null
+          date_of_birth: string | null
           email: string | null
           full_name: string | null
+          guardian_email: string | null
           id: string
           institution_id: string | null
           phone: string | null
@@ -195,8 +199,12 @@ export type Database = {
         }
         Insert: {
           created_at?: string
+          data_consent_at?: string | null
+          data_consent_version?: string | null
+          date_of_birth?: string | null
           email?: string | null
           full_name?: string | null
+          guardian_email?: string | null
           id: string
           institution_id?: string | null
           phone?: string | null
@@ -205,8 +213,12 @@ export type Database = {
         }
         Update: {
           created_at?: string
+          data_consent_at?: string | null
+          data_consent_version?: string | null
+          date_of_birth?: string | null
           email?: string | null
           full_name?: string | null
+          guardian_email?: string | null
           id?: string
           institution_id?: string | null
           phone?: string | null
