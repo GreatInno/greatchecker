@@ -4,13 +4,11 @@ import { splitSentences } from "./analysis-types";
 const GATEWAY = "https://ai.gateway.lovable.dev/v1/chat/completions";
 const MODEL = "google/gemini-2.5-flash";
 
-const SYSTEM = `You are Great Media Checker, an expert AI-content and plagiarism analyst.
+const SYSTEM = `You are Great Media Checker, an assistant for reviewing writing patterns.
 Analyse the user's document and reply with ONLY minified JSON matching:
-{"aiScore":0-100,"plagiarismScore":0-100,"summary":"one short paragraph",
-"aiFlags":[{"sentence":"exact sentence copied verbatim from the document","confidence":"High|Medium|Low","reason":"short reason"}],
-"plagiarismMatches":[{"sentence":"exact sentence copied verbatim from the document","source":"publication or site name","url":"https://...","similarity":0-100}]}
-Only include sentences that literally appear in the document. Max 12 items per list.
-Plagiarism matches must reference plausible, widely known public sources for common/boilerplate phrasing; if nothing looks copied, return an empty list and a low score.`;
+{"aiScore":0-100,"summary":"one short paragraph",
+"aiFlags":[{"sentence":"exact sentence copied verbatim from the document","confidence":"High|Medium|Low","reason":"observable language pattern, not a claim of authorship"}]}
+Only include exact sentences from the document. Max 12 items. Do not claim that a person used AI. You have no web, Turnitin, publisher, or plagiarism-index search access: never invent sources, URLs, or plagiarism matches.`;
 
 function clamp(n: unknown, fallback = 0): number {
   const v = typeof n === "number" ? n : Number(n);
@@ -19,8 +17,8 @@ function clamp(n: unknown, fallback = 0): number {
 }
 
 /* ---------------- Local heuristic rule engine ----------------
-   Used when no third-party detection API key is configured. It evaluates the
-   ACTUAL sentences of the uploaded document — never static demo text.        */
+   This is a transparent demo review of the actual document text. It does not
+   search the web or determine authorship.                                   */
 
 const AI_PHRASES = [
   "in conclusion","furthermore","moreover","additionally","in today's","it is important to note",
@@ -59,7 +57,7 @@ export function heuristicAnalysis(text: string): AnalysisResult {
   const stdev = Math.sqrt(variance);
   const uniform = lengths.length > 3 && mean > 8 && stdev < mean * 0.28;
 
-  const seen = new Map<string, number>();
+  const seen = new Set<string>();
   const aiFlags: AnalysisResult["aiFlags"] = [];
   const plagiarismMatches: AnalysisResult["plagiarismMatches"] = [];
 
@@ -75,25 +73,25 @@ export function heuristicAnalysis(text: string): AnalysisResult {
     const hits = AI_PHRASES.filter((p) => lower.includes(p));
     if (hits.length) {
       score += hits.length * 2;
-      reasons.push(`formulaic AI phrasing (“${hits.slice(0, 3).join("”, “")}”)`);
+      reasons.push(`formulaic phrases appear (${hits.slice(0, 3).join(", ")})`);
     }
     const lexical = new Set(w).size / w.length;
     if (w.length > 18 && lexical > 0.92) {
       score += 1;
-      reasons.push("long sentence with unusually even, non-repetitive word choice");
+      reasons.push("long sentence with a high unique-word ratio");
     }
     const hedge = w.filter((x) => HEDGES.includes(x)).length;
     if (hedge >= 2) {
       score += 1;
-      reasons.push("multiple hedging qualifiers typical of model output");
+      reasons.push("several qualifying words occur together");
     }
     if (uniform && Math.abs(w.length - mean) < stdev * 0.6) {
       score += 1;
-      reasons.push("low burstiness — sentence length matches the document's uniform rhythm");
+      reasons.push("sentence length matches a steady document rhythm");
     }
     if (!/[;:—()"']/.test(sentence) && w.length > 22) {
       score += 1;
-      reasons.push("long clause with no varied punctuation (low perplexity signal)");
+      reasons.push("long sentence with limited punctuation variation");
     }
     if (score >= 2) {
       const confidence: Confidence = score >= 4 ? "High" : score >= 3 ? "Medium" : "Low";
@@ -105,44 +103,49 @@ export function heuristicAnalysis(text: string): AnalysisResult {
     }
 
     // ---- Plagiarism signals ----
-    const boiler = BOILERPLATE.find((b) => lower.includes(b.phrase));
-    if (boiler) {
+    const fingerprint = sentence.toLowerCase().replace(/[^a-z0-9]+/g, " ").trim();
+    if (seen.has(fingerprint)) {
       plagiarismMatches.push({
         sentence,
-        source: boiler.source,
-        url: boiler.url,
-        similarity: clamp(78 + Math.min(20, boiler.phrase.length / 4), 80),
-      });
-      return;
-    }
-    const fingerprint = w.slice(0, 12).join(" ");
-    const prev = seen.get(fingerprint);
-    if (prev !== undefined && w.length >= 8) {
-      plagiarismMatches.push({
-        sentence,
-        source: "Internal repetition (duplicated passage in this document)",
+        source: "Repeated text within this document",
         url: "",
         similarity: 100,
       });
-    } else {
-      seen.set(fingerprint, 1);
+      return;
+    }
+    seen.add(fingerprint);
+
+    const boiler = BOILERPLATE.find((b) => lower.includes(b.phrase));
+    if (boiler) {
+      const phraseWordCount = wordsOf(boiler.phrase).length;
+      plagiarismMatches.push({
+        sentence,
+        source: `Common phrase reference (not a verified match): ${boiler.source}`,
+        url: boiler.url,
+        similarity: clamp((phraseWordCount / w.length) * 100),
+      });
     }
   });
 
   const aiWeight = aiFlags.reduce(
-    (a, f) => a + (f.confidence === "High" ? 1 : f.confidence === "Medium" ? 0.65 : 0.35),
+    (a, f) =>
+      a +
+      wordsOf(f.sentence).length *
+        (f.confidence === "High" ? 1 : f.confidence === "Medium" ? 0.65 : 0.35),
     0,
   );
-  const aiScore = sentences.length ? clamp((aiWeight / sentences.length) * 100) : 0;
-  const plagWords = plagiarismMatches.reduce((a, m) => a + wordsOf(m.sentence).length, 0);
-  const plagiarismScore = totalWords ? clamp((plagWords / totalWords) * 100) : 0;
+  const aiScore = totalWords ? clamp((aiWeight / totalWords) * 100) : 0;
+  const overlapWords = plagiarismMatches.reduce(
+    (a, m) => a + (wordsOf(m.sentence).length * m.similarity) / 100,
+    0,
+  );
+  const plagiarismScore = totalWords ? clamp((overlapWords / totalWords) * 100) : 0;
 
   const summary =
-    `Local heuristic analysis of ${totalWords} words across ${sentences.length} sentences ` +
-    `(average ${mean.toFixed(1)} words per sentence, ${uniform ? "low" : "healthy"} length variation). ` +
-    `${aiFlags.length} sentence${aiFlags.length === 1 ? "" : "s"} showed AI-style patterns and ` +
-    `${plagiarismMatches.length} matched known boilerplate or repeated passages. ` +
-    `No third-party detection API key is configured, so scores come from on-device linguistic rules applied to your text.`;
+    `Local heuristic review of ${totalWords} words across ${sentences.length} sentences. ` +
+    `${aiFlags.length} sentence${aiFlags.length === 1 ? " contains" : "s contain"} language-pattern signals; this is not an authorship determination. ` +
+    `${plagiarismMatches.length} sentence${plagiarismMatches.length === 1 ? " has" : "s have"} exact repetition or overlap with a small local phrase list. ` +
+    `No Turnitin, web, or publisher database was searched, so these results are not verified plagiarism matches.`;
 
   return {
     aiScore,
@@ -193,9 +196,14 @@ export async function analyzeWithAi(text: string): Promise<AnalysisResult> {
     return heuristicAnalysis(text);
   }
 
+  const documentSentences = new Set(splitSentences(text).map((sentence) => sentence.trim()));
   const aiFlags = Array.isArray(parsed["aiFlags"])
     ? (parsed["aiFlags"] as Array<Record<string, unknown>>)
-        .filter((f) => typeof f["sentence"] === "string")
+        .filter(
+          (f) =>
+            typeof f["sentence"] === "string" &&
+            documentSentences.has(String(f["sentence"]).trim()),
+        )
         .slice(0, 20)
         .map((f) => ({
           sentence: String(f["sentence"]),
@@ -206,24 +214,16 @@ export async function analyzeWithAi(text: string): Promise<AnalysisResult> {
         }))
     : [];
 
-  const plagiarismMatches = Array.isArray(parsed["plagiarismMatches"])
-    ? (parsed["plagiarismMatches"] as Array<Record<string, unknown>>)
-        .filter((m) => typeof m["sentence"] === "string")
-        .slice(0, 20)
-        .map((m) => ({
-          sentence: String(m["sentence"]),
-          source: String(m["source"] ?? "Web source"),
-          url: String(m["url"] ?? ""),
-          similarity: clamp(m["similarity"], 70),
-        }))
-    : [];
+  const localReview = heuristicAnalysis(text);
 
   return {
     aiScore: clamp(parsed["aiScore"]),
-    plagiarismScore: clamp(parsed["plagiarismScore"]),
-    summary: String(parsed["summary"] ?? ""),
+    plagiarismScore: localReview.plagiarismScore,
+    summary:
+      `${String(parsed["summary"] ?? "Language-pattern review complete.")} ` +
+      `Similarity findings are local phrase references and exact in-document repeats only; no Turnitin, web, or publisher database was searched.`,
     aiFlags,
-    plagiarismMatches,
+    plagiarismMatches: localReview.plagiarismMatches,
     mocked: false,
     wordCount: text.trim().split(/\s+/).filter(Boolean).length,
   };

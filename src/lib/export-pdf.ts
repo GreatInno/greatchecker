@@ -164,23 +164,15 @@ export function buildAiReport(result: AnalysisResult, title: string, text: strin
   const label = "AI Writing Overview";
   runningHead(c, label, title);
 
-  const highCount = result.aiFlags.filter((f) => f.confidence === "High").length;
-  const paraphrased = Math.max(
-    0,
-    Math.round((result.aiFlags.filter((f) => f.confidence !== "High").length /
-      Math.max(1, result.aiFlags.length)) * result.aiScore),
-  );
-  const aiOnly = Math.max(0, result.aiScore - paraphrased);
-
   c.y = 96;
   doc.setFont("helvetica", "bold");
   doc.setFontSize(26);
   doc.setTextColor(...INK);
-  doc.text(`${result.aiScore}% detected as AI`, margin, c.y);
+  doc.text(`${result.aiScore}% flagged for review`, margin, c.y);
   c.y += 16;
   paragraph(
     c,
-    "The percentage indicates the combined amount of likely AI-generated text as well as likely AI-generated text that was also likely AI-paraphrased.",
+    "This score reflects writing-pattern signals in the text. It cannot determine who wrote it or prove AI use.",
     { size: 9.5, color: [70, 68, 66], gap: 13, maxWidth: c.width * 0.44 },
   );
 
@@ -192,11 +184,11 @@ export function buildAiReport(result: AnalysisResult, title: string, text: strin
   doc.setFont("helvetica", "bold");
   doc.setFontSize(9.5);
   doc.setTextColor(...INK);
-  doc.text("Caution: Review required.", boxX + 14, 134);
+  doc.text(result.mocked ? "Local demo review." : "Review the evidence.", boxX + 14, 134);
   doc.setFont("helvetica", "normal");
   doc.setFontSize(9);
   const cautionLines = doc.splitTextToSize(
-    "It is essential to understand the limitations of AI detection before making decisions about a student's work. Scores are indicators, not proof, and should be combined with human judgement.",
+    "Language-pattern flags are not proof of AI authorship. No Turnitin or external text database was searched. Review the original work and context before making decisions.",
     boxW - 28,
   ) as string[];
   let cy = 154;
@@ -213,7 +205,7 @@ export function buildAiReport(result: AnalysisResult, title: string, text: strin
   doc.setFont("helvetica", "bold");
   doc.setFontSize(15);
   doc.setTextColor(...INK);
-  doc.text("Detection Groups", margin, c.y);
+  doc.text("Writing-pattern review", margin, c.y);
   c.y += 24;
 
   const group = (count: number, name: string, pct: number, desc: string, dot: RGB) => {
@@ -235,13 +227,19 @@ export function buildAiReport(result: AnalysisResult, title: string, text: strin
     }
     c.y = ly + 12;
   };
-  group(highCount, "AI-generated only", aiOnly, "Likely AI-generated text from a large-language model.", [70, 190, 190]);
   group(
-    result.aiFlags.length - highCount,
-    "AI-generated text that was AI-paraphrased",
-    paraphrased,
-    "Likely AI-generated text that was likely revised using an AI-paraphrase tool or word spinner.",
+    result.aiFlags.length,
+    "Sentences with language-pattern signals",
+    result.aiScore,
+    "These sentences matched local style heuristics. This is a review aid, not authorship evidence.",
     AI,
+  );
+  group(
+    Math.max(0, splitSentences(text).length - result.aiFlags.length),
+    "Other document sentences",
+    Math.max(0, 100 - result.aiScore),
+    "No local style signals were raised for these sentences; that does not establish how they were written.",
+    [70, 190, 190],
   );
 
   doc.setDrawColor(...RULE);
@@ -250,7 +248,7 @@ export function buildAiReport(result: AnalysisResult, title: string, text: strin
   paragraph(c, "Disclaimer", { size: 8.5, bold: true, gap: 12 });
   paragraph(
     c,
-    "Our AI writing assessment is designed to help educators identify text that might be prepared by a generative AI tool. It may not always be accurate (it may produce false positive or false negative results), so it should not be used as the sole basis for adverse actions against a student.",
+    "This heuristic review can produce false positives and false negatives. Do not use the score as the sole basis for an adverse decision about a student or writer.",
     { size: 8, color: MUTED, gap: 11 },
   );
 
@@ -315,7 +313,7 @@ export function buildAiReport(result: AnalysisResult, title: string, text: strin
   const bodyHead = () => runningHead(c, "AI Writing — Document Text", title);
   bodyHead();
   paragraph(c, "Document text, line by line", { size: 13, bold: true, gap: 20 });
-  paragraph(c, "Highlighted lines were flagged as likely AI-generated.", { size: 9, color: MUTED, gap: 18 });
+  paragraph(c, "Highlighted lines contain writing-pattern signals for human review; they do not prove AI authorship.", { size: 9, color: MUTED, gap: 18 });
   const map = new Map<string, { color: RGB; soft: RGB; tag: string }>();
   result.aiFlags.forEach((f) =>
     map.set(normalize(f.sentence), { color: AI, soft: AI_SOFT, tag: `AI · ${f.confidence.toUpperCase()}` }),
@@ -349,10 +347,16 @@ export function buildPlagiarismReport(result: AnalysisResult, title: string, tex
     c.y += 21;
   }
   c.y += 6;
+  paragraph(
+    c,
+    "Local demo similarity review: only exact repeats inside this document and a small common-phrase list are checked. No Turnitin, web, or publisher database was searched; references below are not verified source matches.",
+    { size: 8.5, color: MUTED, gap: 12 },
+  );
+  c.y += 6;
   doc.setFont("helvetica", "bold");
   doc.setFontSize(8.5);
   doc.setTextColor(...PLAG);
-  doc.text("ORIGINALITY REPORT", margin, c.y);
+  doc.text("LOCAL SIMILARITY REVIEW", margin, c.y);
   c.y += 8;
   doc.setDrawColor(...RULE);
   doc.line(margin, c.y, pw - margin, c.y);
@@ -391,7 +395,7 @@ export function buildPlagiarismReport(result: AnalysisResult, title: string, tex
   doc.setFont("helvetica", "bold");
   doc.setFontSize(8.5);
   doc.setTextColor(...PLAG);
-  doc.text("PRIMARY SOURCES", margin, c.y);
+  doc.text("LOCAL INDICATIONS — NOT VERIFIED MATCHES", margin, c.y);
   c.y += 18;
 
   if (!result.plagiarismMatches.length) {
@@ -423,7 +427,13 @@ export function buildPlagiarismReport(result: AnalysisResult, title: string, tex
     }
     doc.setFontSize(7.5);
     doc.setTextColor(...MUTED);
-    doc.text(m.url ? "Internet Source" : "Repeated / boilerplate text", margin + 30, ny);
+    doc.text(
+      m.url
+        ? "Common phrase reference — not verified online"
+        : "Exact repeated text within this document",
+      margin + 30,
+      ny,
+    );
     if (m.url) {
       doc.setFontSize(7.5);
       doc.text(doc.splitTextToSize(m.url, c.width - 130)[0] as string, margin + 30, ny + 10);

@@ -198,8 +198,28 @@ function CheckPage() {
         {result && (
           <div className="space-y-6">
             <div className="grid gap-5 sm:grid-cols-2">
-              <ScoreGauge label="AI detection score" value={result.aiScore} tone="ai" />
-              <ScoreGauge label="Similarity score" value={result.plagiarismScore} tone="plag" />
+              <ScoreGauge
+                label={result.mocked ? "Writing-pattern signals" : "AI writing signal estimate"}
+                value={result.aiScore}
+                tone="ai"
+              />
+              <ScoreGauge
+                label="Local similarity estimate"
+                value={result.plagiarismScore}
+                tone="plag"
+              />
+            </div>
+
+            <div
+              role="status"
+              className="border-primary/20 bg-primary/5 text-muted-foreground border-l-4 p-4 text-sm leading-6"
+            >
+              <strong className="text-foreground">
+                {result.mocked ? "Local demo analysis" : "Similarity is a local review"}
+              </strong>{" "}
+              {result.mocked
+                ? "These heuristic writing-pattern and text-overlap estimates are not proof of AI authorship or plagiarism. No Turnitin, web, or publisher database was searched."
+                : "AI writing signals are indicators, not proof of authorship. Similarity checks only cover exact repeats in this document and a small common-phrase list; no Turnitin, web, or publisher database was searched."}
             </div>
 
             <div className="panel space-y-3 p-6">
