@@ -19,3 +19,4 @@
 - [x] Desktop apps show the Great Media Checker icon (Windows, macOS, Linux) instead of the default Electron icon
 - [x] Age verification at signup: 13+ enforced in the UI and database, guardian consent for 13–17, consent version recorded on the profile
 - [x] Self-service account deletion in dashboard settings (right to erasure)
+- [ ] Finish and verify the Vercel-ready heuristic AI/similarity reports, including honest evidence labels and sentence-level tests

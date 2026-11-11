@@ -68,7 +68,7 @@ export function HighlightedDocument({
         push(
           m.sentence,
           "plag",
-          `Plagiarism · ${m.similarity}% match with ${m.source}`,
+          `Similarity indication · ${m.similarity}% estimated overlap · ${m.source}`,
           { kind: "plag", match: m },
           `plag-${i}`,
         ),

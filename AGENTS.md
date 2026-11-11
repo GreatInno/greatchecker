@@ -11,3 +11,4 @@
 - Signed-in areas (dashboard, check, institution, admin) use `AppShell`, public pages use `SiteShell` — keeps the workspace separate from the marketing site.
 - Support chatbot answers with the local Lovable AI key when present, otherwise forwards to the Lovable-hosted `/api/public/support-chat` — so non-Lovable hosts (Vercel) still get real answers.
 - Desktop downloads are minimal Electron wrappers that open the hosted app; stage only the Electron entry point and package manifest so secrets and unrelated source are never included.
+- Heuristic document analysis stays server-only in `src/lib/analysis.server.ts`; keep sentence-level rules deterministic and cover them with focused Bun tests so fallback behavior stays auditable.
