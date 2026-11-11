@@ -270,17 +270,17 @@ function CheckPage() {
                 {detail?.detail.kind === "plag" && (
                   <div className="space-y-2 text-sm">
                     <p className="font-medium">
-                      {detail.detail.match.source} · {detail.detail.match.similarity}% match
+                      {detail.detail.match.url ? "Common-phrase reference" : "Repeated text in this document"} · {detail.detail.match.similarity}% estimated overlap
                     </p>
                     <p className="text-muted-foreground italic">“{detail.detail.match.sentence}”</p>
-                    <a
+                    {detail.detail.match.url && <a
                       className="text-primary text-xs break-all underline"
                       href={detail.detail.match.url}
                       target="_blank"
                       rel="noreferrer noopener"
                     >
                       {detail.detail.match.url}
-                    </a>
+                    </a>}
                   </div>
                 )}
               </aside>

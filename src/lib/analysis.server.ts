@@ -45,6 +45,22 @@ function wordsOf(s: string): string[] {
   return s.toLowerCase().match(/[a-z']+/g) ?? [];
 }
 
+function normalizeSentenceWhitespace(sentence: string): string {
+  return sentence.replace(/\s+/g, " ").trim();
+}
+
+export function keepExactDocumentSentences(text: string, candidates: readonly string[]): string[] {
+  const documentSentences = new Set(splitSentences(text).map(normalizeSentenceWhitespace));
+  const included = new Set<string>();
+
+  return candidates.filter((candidate) => {
+    const normalized = normalizeSentenceWhitespace(candidate);
+    if (!documentSentences.has(normalized) || included.has(normalized)) return false;
+    included.add(normalized);
+    return true;
+  });
+}
+
 export function heuristicAnalysis(text: string): AnalysisResult {
   const sentences = splitSentences(text);
   const totalWords = text.trim().split(/\s+/).filter(Boolean).length;
@@ -64,42 +80,43 @@ export function heuristicAnalysis(text: string): AnalysisResult {
   sentences.forEach((sentence) => {
     const lower = sentence.toLowerCase();
     const w = wordsOf(sentence);
-    if (w.length < 5) return;
 
     // ---- AI signals ----
-    const reasons: string[] = [];
-    let score = 0;
+    if (w.length >= 5) {
+      const reasons: string[] = [];
+      let score = 0;
 
-    const hits = AI_PHRASES.filter((p) => lower.includes(p));
-    if (hits.length) {
-      score += hits.length * 2;
-      reasons.push(`formulaic phrases appear (${hits.slice(0, 3).join(", ")})`);
-    }
-    const lexical = new Set(w).size / w.length;
-    if (w.length > 18 && lexical > 0.92) {
-      score += 1;
-      reasons.push("long sentence with a high unique-word ratio");
-    }
-    const hedge = w.filter((x) => HEDGES.includes(x)).length;
-    if (hedge >= 2) {
-      score += 1;
-      reasons.push("several qualifying words occur together");
-    }
-    if (uniform && Math.abs(w.length - mean) < stdev * 0.6) {
-      score += 1;
-      reasons.push("sentence length matches a steady document rhythm");
-    }
-    if (!/[;:—()"']/.test(sentence) && w.length > 22) {
-      score += 1;
-      reasons.push("long sentence with limited punctuation variation");
-    }
-    if (score >= 2) {
-      const confidence: Confidence = score >= 4 ? "High" : score >= 3 ? "Medium" : "Low";
-      aiFlags.push({
-        sentence,
-        confidence,
-        reason: `${reasons.join("; ")}.`.replace(/^./, (c) => c.toUpperCase()),
-      });
+      const hits = AI_PHRASES.filter((p) => lower.includes(p));
+      if (hits.length) {
+        score += hits.length * 2;
+        reasons.push(`formulaic phrases appear (${hits.slice(0, 3).join(", ")})`);
+      }
+      const lexical = new Set(w).size / w.length;
+      if (w.length > 18 && lexical > 0.92) {
+        score += 1;
+        reasons.push("long sentence with a high unique-word ratio");
+      }
+      const hedge = w.filter((x) => HEDGES.includes(x)).length;
+      if (hedge >= 2) {
+        score += 1;
+        reasons.push("several qualifying words occur together");
+      }
+      if (uniform && Math.abs(w.length - mean) < stdev * 0.6) {
+        score += 1;
+        reasons.push("sentence length matches a steady document rhythm");
+      }
+      if (!/[;:—()"']/.test(sentence) && w.length > 22) {
+        score += 1;
+        reasons.push("long sentence with limited punctuation variation");
+      }
+      if (score >= 2) {
+        const confidence: Confidence = score >= 4 ? "High" : score >= 3 ? "Medium" : "Low";
+        aiFlags.push({
+          sentence,
+          confidence,
+          reason: `${reasons.join("; ")}.`.replace(/^./, (c) => c.toUpperCase()),
+        });
+      }
     }
 
     // ---- Plagiarism signals ----
@@ -196,13 +213,25 @@ export async function analyzeWithAi(text: string): Promise<AnalysisResult> {
     return heuristicAnalysis(text);
   }
 
-  const documentSentences = new Set(splitSentences(text).map((sentence) => sentence.trim()));
-  const aiFlags = Array.isArray(parsed["aiFlags"])
+  const rawFlags = Array.isArray(parsed["aiFlags"])
     ? (parsed["aiFlags"] as Array<Record<string, unknown>>)
+    : [];
+  const exactDocumentSentences = new Set(
+    keepExactDocumentSentences(
+      text,
+      rawFlags.flatMap((flag) => (typeof flag["sentence"] === "string" ? [flag["sentence"]] : [])),
+    ).map(normalizeSentenceWhitespace),
+  );
+  const usedSentences = new Set<string>();
+  const aiFlags = rawFlags
         .filter(
-          (f) =>
-            typeof f["sentence"] === "string" &&
-            documentSentences.has(String(f["sentence"]).trim()),
+          (f) => {
+            if (typeof f["sentence"] !== "string") return false;
+            const sentence = normalizeSentenceWhitespace(f["sentence"]);
+            if (!exactDocumentSentences.has(sentence) || usedSentences.has(sentence)) return false;
+            usedSentences.add(sentence);
+            return true;
+          },
         )
         .slice(0, 20)
         .map((f) => ({

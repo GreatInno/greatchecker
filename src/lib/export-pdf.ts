@@ -264,8 +264,8 @@ export function buildAiReport(result: AnalysisResult, title: string, text: strin
   doc.addPage();
   c.y = c.margin;
   runningHead(c, "AI Writing — Flagged Sentences", title);
-  paragraph(c, `Flagged AI Sentences (${result.aiFlags.length})`, { size: 14, bold: true, gap: 24 });
-  if (!result.aiFlags.length) paragraph(c, "No AI-generated sentences were detected.", { color: MUTED });
+  paragraph(c, `Writing-pattern sentences for review (${result.aiFlags.length})`, { size: 14, bold: true, gap: 24 });
+  if (!result.aiFlags.length) paragraph(c, "No language-pattern signals were flagged in this heuristic review.", { color: MUTED });
   result.aiFlags.forEach((f, i) => {
     doc.setFont("helvetica", "bolditalic");
     doc.setFontSize(10);
@@ -362,11 +362,16 @@ export function buildPlagiarismReport(result: AnalysisResult, title: string, tex
   doc.line(margin, c.y, pw - margin, c.y);
   c.y += 34;
 
-  const internet = result.plagiarismMatches.filter((m) => m.url).length;
-  const total = Math.max(1, result.plagiarismMatches.length);
-  const internetPct = Math.round((internet / total) * result.plagiarismScore);
-  const publications = 0;
-  const otherPct = Math.max(0, result.plagiarismScore - internetPct - publications);
+  const totalWords = Math.max(1, result.wordCount);
+  const repeatedWords = result.plagiarismMatches
+    .filter((match) => !match.url)
+    .reduce((sum, match) => sum + (splitSentences(match.sentence).join(" ").split(/\s+/).length * match.similarity) / 100, 0);
+  const phraseWords = result.plagiarismMatches
+    .filter((match) => Boolean(match.url))
+    .reduce((sum, match) => sum + (splitSentences(match.sentence).join(" ").split(/\s+/).length * match.similarity) / 100, 0);
+  const repeatedPct = Math.min(100, Math.round((repeatedWords / totalWords) * 100));
+  const phrasePct = Math.min(100, Math.round((phraseWords / totalWords) * 100));
+  const remainingPct = Math.max(0, 100 - repeatedPct - phrasePct);
 
   const stat = (x: number, value: number, label: string, big: boolean) => {
     doc.setFont("helvetica", "bold");
@@ -383,10 +388,10 @@ export function buildPlagiarismReport(result: AnalysisResult, title: string, tex
     doc.text(label.toUpperCase(), x, c.y + 15);
   };
   const colW = c.width / 4;
-  stat(margin, result.plagiarismScore, "Similarity index", true);
-  stat(margin + colW, internetPct, "Internet sources", false);
-  stat(margin + colW * 2, publications, "Publications", false);
-  stat(margin + colW * 3, otherPct, "Other matches", false);
+  stat(margin, result.plagiarismScore, "Local similarity estimate", true);
+  stat(margin + colW, repeatedPct, "Repeated text", false);
+  stat(margin + colW * 2, phrasePct, "Common-phrase references", false);
+  stat(margin + colW * 3, remainingPct, "Remaining text", false);
   c.y += 34;
   doc.setDrawColor(...RULE);
   doc.line(margin, c.y, pw - margin, c.y);
@@ -399,7 +404,7 @@ export function buildPlagiarismReport(result: AnalysisResult, title: string, tex
   c.y += 18;
 
   if (!result.plagiarismMatches.length) {
-    paragraph(c, "No matching sources were found for this submission.", { color: MUTED });
+    paragraph(c, "No repeated sentences or common-phrase references were found in this document.", { color: MUTED });
   }
 
   result.plagiarismMatches.forEach((m, i) => {
@@ -467,7 +472,7 @@ export function buildPlagiarismReport(result: AnalysisResult, title: string, tex
   const bodyHead = () => runningHead(c, "Similarity — Document Text", title);
   bodyHead();
   paragraph(c, "Document text, line by line", { size: 13, bold: true, gap: 20 });
-  paragraph(c, "Highlighted lines matched a source listed above.", { size: 9, color: MUTED, gap: 18 });
+  paragraph(c, "Highlights show exact repeats within this document or overlap with a local common-phrase reference; neither is a verified external match.", { size: 9, color: MUTED, gap: 18 });
   const map = new Map<string, { color: RGB; soft: RGB; tag: string }>();
   result.plagiarismMatches.forEach((m, i) =>
     map.set(normalize(m.sentence), {
