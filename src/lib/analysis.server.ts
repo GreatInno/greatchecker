@@ -57,11 +57,11 @@ export function heuristicAnalysis(text: string): AnalysisResult {
   const stdev = Math.sqrt(variance);
   const uniform = lengths.length > 3 && mean > 8 && stdev < mean * 0.28;
 
-  const seen = new Set<string>();
+  const seen = new Map<string, number>();
   const aiFlags: AnalysisResult["aiFlags"] = [];
   const plagiarismMatches: AnalysisResult["plagiarismMatches"] = [];
 
-  sentences.forEach((sentence) => {
+  sentences.forEach((sentence, sentenceIndex) => {
     const lower = sentence.toLowerCase();
     const words = wordsOf(sentence);
 
@@ -107,12 +107,13 @@ export function heuristicAnalysis(text: string): AnalysisResult {
     if (fingerprint && seen.has(fingerprint)) {
       plagiarismMatches.push({
         sentence,
-        source: "Repeated text within this document",
+        source: `Repeated within this document · first occurrence at sentence ${seen.get(fingerprint)}`,
         url: "",
         similarity: 100,
       });
+    } else if (fingerprint) {
+      seen.set(fingerprint, sentenceIndex + 1);
     }
-    if (fingerprint) seen.add(fingerprint);
   });
 
   const aiWeight = aiFlags.reduce(
