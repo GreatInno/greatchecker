@@ -170,7 +170,7 @@ export function buildAiReport(result: AnalysisResult, title: string, text: strin
   doc.setFont("helvetica", "bold");
   doc.setFontSize(26);
   doc.setTextColor(...INK);
-  doc.text(`${result.aiScore}% flagged for review`, margin, c.y);
+  doc.text(`${result.aiScore}% of words in flagged sentences`, margin, c.y);
   c.y += 16;
   paragraph(
     c,
@@ -318,7 +318,7 @@ export function buildAiReport(result: AnalysisResult, title: string, text: strin
   paragraph(c, "Highlighted lines contain writing-pattern signals for human review; they do not prove AI authorship.", { size: 9, color: MUTED, gap: 18 });
   const map = new Map<string, { color: RGB; soft: RGB; tag: string }>();
   result.aiFlags.forEach((f) =>
-    map.set(normalize(f.sentence), { color: AI, soft: AI_SOFT, tag: `AI · ${f.confidence.toUpperCase()}` }),
+    map.set(normalize(f.sentence), { color: AI, soft: AI_SOFT, tag: `WRITING PATTERN · ${f.confidence.toUpperCase()}` }),
   );
   renderDocumentBody(c, text, map, bodyHead);
 
