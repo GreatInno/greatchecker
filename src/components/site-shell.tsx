@@ -135,7 +135,7 @@ export function SiteShell({ children }: { children: ReactNode }) {
               { to: "/auth", label: "Create an account" },
             ]}
           />
-          <FooterCol title="Legal" links={LEGAL} />
+          <FooterLegal links={LEGAL} />
         </div>
         <div className="border-border text-muted-foreground flex flex-wrap items-center justify-between gap-3 border-t px-5 py-5 text-xs">
           <div className="flex flex-wrap items-center gap-x-2 gap-y-1">
@@ -157,6 +157,36 @@ export function SiteShell({ children }: { children: ReactNode }) {
           </div>
         </div>
       </footer>
+    </div>
+  );
+}
+
+function FooterLegal({
+  links,
+}: {
+  links: readonly { to: string; label: string }[];
+}) {
+  const descriptions: Record<string, string> = {
+    "/privacy": "How personal information is handled",
+    "/terms": "Rules for using the platform",
+    "/security": "Account and platform safeguards",
+    "/data-protection": "Your data rights and choices",
+    "/cookies": "Browser storage and preferences",
+  };
+
+  return (
+    <div>
+      <h3 className="mb-3 text-sm font-semibold tracking-wide">Trust &amp; Legal</h3>
+      <ul className="space-y-3">
+        {links.map((link) => (
+          <li key={link.to}>
+            <Link to={link.to} className="group block rounded-lg transition-colors hover:text-primary">
+              <span className="block text-xs font-semibold text-foreground transition-colors group-hover:text-primary">{link.label}</span>
+              <span className="mt-0.5 block text-[11px] leading-4 text-muted-foreground">{descriptions[link.to]}</span>
+            </Link>
+          </li>
+        ))}
+      </ul>
     </div>
   );
 }
