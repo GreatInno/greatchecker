@@ -98,26 +98,26 @@ const paid = (
 });
 
 export const AI_PLANS: Plan[] = [
-  paid("ai_starter", "Starter", "individual_ai", 12000, 4, "ai", "Occasional AI checks"),
-  paid("ai_basic", "Basic", "individual_ai", 20000, 7, "ai", "Regular AI checks"),
-  paid("ai_standard", "Standard", "individual_ai", 40000, 15, "ai", "Frequent AI checks"),
-  paid("ai_pro", "Pro", "individual_ai", 100000, 30, "ai", "Heavy AI checking"),
+  paid("ai_starter", "Starter", "individual_ai", 15000, 4, "ai", "Occasional AI checks"),
+  paid("ai_basic", "Basic", "individual_ai", 25000, 7, "ai", "Regular AI checks"),
+  paid("ai_standard", "Standard", "individual_ai", 45000, 15, "ai", "Frequent AI checks"),
+  paid("ai_pro", "Pro", "individual_ai", 85000, 30, "ai", "Heavy AI checking"),
 ];
 
 export const PLAGIARISM_PLANS: Plan[] = [
   paid("plag_starter", "Starter", "individual_plagiarism", 12000, 4, "plagiarism", "Occasional plagiarism checks"),
   paid("plag_basic", "Basic", "individual_plagiarism", 20000, 7, "plagiarism", "Regular plagiarism checks"),
   paid("plag_standard", "Standard", "individual_plagiarism", 40000, 15, "plagiarism", "Frequent plagiarism checks"),
-  paid("plag_pro", "Pro", "individual_plagiarism", 100000, 30, "plagiarism", "Heavy plagiarism checking"),
+  paid("plag_pro", "Pro", "individual_plagiarism", 75000, 30, "plagiarism", "Heavy plagiarism checking"),
 ];
 
 export const COMBINED_PLANS: Plan[] = [
-  paid("combo_starter", "Starter", "individual_combined", 15000, 4, "combined", "Both reports, occasionally"),
-  paid("combo_basic", "Basic", "individual_combined", 25000, 7, "combined", "Both reports, regularly", {
+  paid("combo_starter", "Starter", "individual_combined", 20000, 4, "combined", "Both reports, occasionally"),
+  paid("combo_basic", "Basic", "individual_combined", 35000, 7, "combined", "Both reports, regularly", {
     popular: true,
   }),
-  paid("combo_standard", "Standard", "individual_combined", 50000, 15, "combined", "Both reports, frequently"),
-  paid("combo_pro", "Pro", "individual_combined", 100000, 30, "combined", "Both reports, heavy use"),
+  paid("combo_standard", "Standard", "individual_combined", 65000, 15, "combined", "Both reports, frequently"),
+  paid("combo_pro", "Pro", "individual_combined", 120000, 30, "combined", "Both reports, heavy use"),
 ];
 
 const payg = (id: string, name: string, priceNgn: number, type: CreditType, blurb: string): Plan => ({
@@ -137,9 +137,9 @@ const payg = (id: string, name: string, priceNgn: number, type: CreditType, blur
 });
 
 export const PAYG_PLANS: Plan[] = [
-  payg("payg_ai", "AI detection check", 4000, "ai", "One AI detection report"),
-  payg("payg_plag", "Plagiarism check", 4000, "plagiarism", "One plagiarism report"),
-  payg("payg_combined", "AI + plagiarism check", 5000, "combined", "Both reports from one submission"),
+  payg("payg_ai", "AI detection check", 5000, "ai", "One AI detection report"),
+  payg("payg_plag", "Plagiarism check", 5000, "plagiarism", "One plagiarism report"),
+  payg("payg_combined", "AI + plagiarism check", 8000, "combined", "Both reports from one submission"),
 ];
 
 const shared = (
@@ -173,15 +173,15 @@ const shared = (
 });
 
 export const STUDENT_PLANS: Plan[] = [
-  shared("student_plag", "Student Plagiarism", "student", 20000, 7, "plagiarism", "Small student groups"),
-  shared("student_ai", "Student AI", "student", 20000, 7, "ai", "Small student groups"),
-  shared("student_combo", "Student AI + Plagiarism", "student", 30000, 10, "combined", "Small student groups"),
+  shared("student_plag", "Student Plagiarism", "student", 25000, 7, "plagiarism", "Small student groups"),
+  shared("student_ai", "Student AI", "student", 25000, 7, "ai", "Small student groups"),
+  shared("student_combo", "Student AI + Plagiarism", "student", 40000, 10, "combined", "Small student groups"),
 ];
 
 export const PRIVATE_PLANS: Plan[] = [
-  shared("private_plag", "Private Plagiarism", "private", 30000, 12, "plagiarism", "Private group of up to 5"),
-  shared("private_ai", "Private AI", "private", 30000, 12, "ai", "Private group of up to 5"),
-  shared("private_combo", "Private AI + Plagiarism", "private", 60000, 20, "combined", "Private group of up to 5"),
+  shared("private_plag", "Private Plagiarism", "private", 40000, 12, "plagiarism", "Private group of up to 5"),
+  shared("private_ai", "Private AI", "private", 40000, 12, "ai", "Private group of up to 5"),
+  shared("private_combo", "Private AI + Plagiarism", "private", 80000, 20, "combined", "Private group of up to 5"),
 ];
 
 export const ALL_PLANS: Plan[] = [
