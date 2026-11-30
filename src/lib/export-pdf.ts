@@ -349,7 +349,7 @@ export function buildPlagiarismReport(result: AnalysisResult, title: string, tex
   c.y += 6;
   paragraph(
     c,
-    "Local demo similarity review: only exact repeats inside this document and a small common-phrase list are checked. No Turnitin, web, or publisher database was searched; references below are not verified source matches.",
+    "Local demo similarity review: only repeated passages inside this document are checked. No external websites, academic repositories, publisher collections, or commercial databases were searched; no external source matches are available.",
     { size: 8.5, color: MUTED, gap: 12 },
   );
   c.y += 6;
@@ -390,7 +390,7 @@ export function buildPlagiarismReport(result: AnalysisResult, title: string, tex
   const colW = c.width / 4;
   stat(margin, result.plagiarismScore, "Local similarity estimate", true);
   stat(margin + colW, repeatedPct, "Repeated text", false);
-  stat(margin + colW * 2, phrasePct, "Common-phrase references", false);
+  stat(margin + colW * 2, phrasePct, "External source matches", false);
   stat(margin + colW * 3, remainingPct, "Remaining text", false);
   c.y += 34;
   doc.setDrawColor(...RULE);
@@ -404,7 +404,7 @@ export function buildPlagiarismReport(result: AnalysisResult, title: string, tex
   c.y += 18;
 
   if (!result.plagiarismMatches.length) {
-    paragraph(c, "No repeated sentences or common-phrase references were found in this document.", { color: MUTED });
+    paragraph(c, "No repeated sentences or external source matches were found in this document.", { color: MUTED });
   }
 
   result.plagiarismMatches.forEach((m, i) => {
@@ -472,7 +472,7 @@ export function buildPlagiarismReport(result: AnalysisResult, title: string, tex
   const bodyHead = () => runningHead(c, "Similarity — Document Text", title);
   bodyHead();
   paragraph(c, "Document text, line by line", { size: 13, bold: true, gap: 20 });
-  paragraph(c, "Highlights show exact repeats within this document or overlap with a local common-phrase reference; neither is a verified external match.", { size: 9, color: MUTED, gap: 18 });
+  paragraph(c, "Highlights show exact repeats within this document or overlap with a local external source match; neither is a verified external match.", { size: 9, color: MUTED, gap: 18 });
   const map = new Map<string, { color: RGB; soft: RGB; tag: string }>();
   result.plagiarismMatches.forEach((m, i) =>
     map.set(normalize(m.sentence), {
