@@ -60,7 +60,7 @@ function Home() {
                 Know what is original <span className="text-primary">before you submit.</span>
               </h1>
               <p className="text-muted-foreground mt-6 max-w-2xl text-lg leading-8">
-                Check essays, theses and articles for AI-written patterns and matched sources. Review every flagged sentence, then download two clear reports.
+                Review essays, theses and research documents with clear writing-pattern indicators, repeated-passage checks and downloadable reports. Keep the final judgement in human hands.
               </p>
               <div className="mt-8 flex flex-wrap gap-3">
                 <Button asChild size="lg" className="h-12 px-6 text-base shadow-lg shadow-primary/15">
@@ -80,7 +80,7 @@ function Home() {
           </div>
           <div className="mt-12 border-t border-border pt-6">
             <p className="text-muted-foreground text-center text-xs font-bold uppercase tracking-[0.14em] sm:text-left">
-              Sentence-level evidence · Separate AI and similarity reports · Private account history
+              Document review tools · Clear report explanations · Private account history
             </p>
           </div>
         </div>
@@ -98,15 +98,15 @@ function Home() {
             <div className="flex flex-wrap items-center justify-between gap-3">
               <div>
                 <p className="text-primary text-xs font-semibold tracking-widest uppercase">
-                  Live platform activity
+                  A clearer review workflow
                 </p>
                 <h2 className="font-display mt-1 text-2xl font-bold sm:text-3xl">
-                  Numbers that update in real time
+                  A more transparent way to review your writing
                 </h2>
               </div>
               <span className="border-primary/50 bg-primary/10 text-primary inline-flex items-center gap-2 rounded-full border px-3 py-1 text-xs font-semibold">
                 <span className="bg-primary h-1.5 w-1.5 animate-pulse rounded-full" />
-                Live data
+                Built for careful review
               </span>
             </div>
             <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
@@ -117,9 +117,9 @@ function Home() {
             </div>
             <div className="border-primary-foreground/15 text-primary-foreground/65 mt-6 flex flex-wrap items-center gap-x-6 gap-y-2 border-t pt-5 text-xs">
               <span className="inline-flex items-center gap-1.5">
-                <span className="bg-success h-1.5 w-1.5 rounded-full" /> All checks running normally
+                <span className="bg-success h-1.5 w-1.5 rounded-full" /> Designed to support responsible review
               </span>
-              <span>Reports are generated instantly after every scan.</span>
+              <span>Review indicators are prompts for further checking, not academic verdicts.</span>
               <Link to="/pricing" className="text-primary hover:underline">
                 See plans →
               </Link>
@@ -134,13 +134,13 @@ function Home() {
         <SectionHead eyebrow="How it works" title="Three steps. A few minutes." />
         <div className="mt-10 grid gap-5 md:grid-cols-3">
           <Step n="01" icon={<Upload className="h-5 w-5" />} title="Upload or paste">
-            PDF, Word, TXT or Markdown — or paste text straight in.
+            Upload a supported document or paste your text to begin.
           </Step>
           <Step n="02" icon={<Wand2 className="h-5 w-5" />} title="We analyse every sentence">
-            Each line is checked for matched sources and AI-writing patterns.
+            The platform reviews writing patterns and repeated text within the submitted document.
           </Step>
           <Step n="03" icon={<FileText className="h-5 w-5" />} title="Review & download">
-            Click any highlight for the reason, then download both PDF reports.
+            Review the highlighted passages and explanations, then download your report.
           </Step>
         </div>
       </section>
@@ -151,13 +151,13 @@ function Home() {
         <SectionHead eyebrow="Features" title="Everything you need before you submit" />
         <div className="mt-10 grid gap-5 md:grid-cols-3">
           <Feature icon={<FileSearch className="h-5 w-5" />} title="Similarity checking">
-            Matched passages with percentages and source links.
+            Identify repeated passages within the submitted document and review them in context.
           </Feature>
           <Feature icon={<Microscope className="h-5 w-5" />} title="AI content detection">
-            Sentence-level confidence with a plain-language explanation.
+            Writing-pattern indicators with explanations to support human review—not proof of AI authorship.
           </Feature>
           <Feature icon={<BookOpenCheck className="h-5 w-5" />} title="Two separate reports">
-            An AI Writing Report and a Similarity Report, ready to share.
+            Downloadable findings that explain what was reviewed and what the indicators mean.
           </Feature>
           <Feature icon={<GraduationCap className="h-5 w-5" />} title="Student sharing plans">
             Split a credit pool with classmates and save together.
@@ -227,19 +227,19 @@ function ReportPreview() {
         </div>
         <div className="space-y-3 px-5 pb-6 text-sm leading-7">
           <p className="text-muted-foreground">
-            Climate adaptation in coastal cities requires coordinated planning.{" "}
+            A strong research paper makes its argument clearly and supports key claims with evidence.{" "}
             <mark className="bg-primary/25 text-foreground rounded px-1">
-              Furthermore, it is important to note that resilience is multifaceted.
+              The submitted document can be reviewed for repeated wording and writing patterns.
             </mark>{" "}
-            Local data shows flooding has doubled since 2010.{" "}
+            Reviewers should always compare findings with original sources and references.{" "}
             <mark className="bg-destructive/25 text-foreground rounded px-1">
-              Sea levels have risen about 20 cm since 1900.
+              A flagged passage is a prompt to investigate, not a confirmed match.
             </mark>
           </p>
           <div className="border-border/60 bg-background/70 rounded-xl border p-3 text-xs">
             <p className="font-semibold">Why this was flagged</p>
             <p className="text-muted-foreground mt-1">
-              Formulaic transition and generic phrasing typical of AI-generated text.
+              Generic or repeated phrasing may warrant a closer human review. This indicator does not establish authorship.
             </p>
           </div>
         </div>
