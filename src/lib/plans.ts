@@ -165,7 +165,7 @@ const shared = (
   audience,
   features: [
     "Up to 5 people",
-    `Shared pool of ${credits} ${type === "combined" ? "combined" : type === "ai" ? "AI" : "plagiarism"} checks per month`,
+    `Shared pool of ${credits} ${type === "combined" ? "combined AI + similarity" : type === "ai" ? "AI writing-pattern" : "local similarity"} reviews per month`,
     "Owner invites and manages members",
     "Owner sees usage and remaining shared credits",
     NO_WORD_LIMIT_LABEL,
