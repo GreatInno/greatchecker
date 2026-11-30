@@ -2,7 +2,7 @@
  * Great Media Checker pricing catalogue.
  *
  * Credit types are strictly separate:
- *  - ai          -> AI detection checks only
+ *  - ai          -> AI writing-pattern reviews only
  *  - plagiarism  -> plagiarism / similarity checks only
  *  - combined    -> one submission that produces BOTH reports, costing ONE combined credit
  */
@@ -57,11 +57,11 @@ export const FREE_PLAN: Plan = {
   shared: false,
   audience: "Try the platform",
   features: [
-    "2 AI detection checks per month",
-    "2 plagiarism checks per month",
+    "2 AI writing-pattern reviews per month",
+    "2 local repeated-text reviews per month",
     "Up to 5,000 words per document",
     "Basic reports and limited history",
-    "Combined AI + plagiarism checks not included",
+    "Combined AI + similarity reviews not included",
   ],
 };
 
@@ -88,9 +88,9 @@ const paid = (
   shared: false,
   audience,
   features: [
-    `${credits} ${type === "combined" ? "combined AI + plagiarism" : type === "ai" ? "AI detection" : "plagiarism"} checks per month`,
+    `${credits} ${type === "combined" ? "combined AI + similarity" : type === "ai" ? "AI writing-pattern" : "local similarity"} reviews per month`,
     NO_WORD_LIMIT_LABEL,
-    "Full sentence-level highlighting",
+    "Sentence-level document highlighting",
     "Downloadable PDF reports",
     "Full document history",
   ],
@@ -101,23 +101,23 @@ export const AI_PLANS: Plan[] = [
   paid("ai_starter", "Starter", "individual_ai", 15000, 4, "ai", "Occasional AI checks"),
   paid("ai_basic", "Basic", "individual_ai", 25000, 7, "ai", "Regular AI checks"),
   paid("ai_standard", "Standard", "individual_ai", 45000, 15, "ai", "Frequent AI checks"),
-  paid("ai_pro", "Pro", "individual_ai", 85000, 30, "ai", "Heavy AI checking"),
+  paid("ai_pro", "Pro", "individual_ai", 120000, 30, "ai", "Heavy AI checking"),
 ];
 
 export const PLAGIARISM_PLANS: Plan[] = [
   paid("plag_starter", "Starter", "individual_plagiarism", 12000, 4, "plagiarism", "Occasional plagiarism checks"),
   paid("plag_basic", "Basic", "individual_plagiarism", 20000, 7, "plagiarism", "Regular plagiarism checks"),
   paid("plag_standard", "Standard", "individual_plagiarism", 40000, 15, "plagiarism", "Frequent plagiarism checks"),
-  paid("plag_pro", "Pro", "individual_plagiarism", 75000, 30, "plagiarism", "Heavy plagiarism checking"),
+  paid("plag_pro", "Pro", "individual_plagiarism", 120000, 30, "plagiarism", "Heavy plagiarism checking"),
 ];
 
 export const COMBINED_PLANS: Plan[] = [
-  paid("combo_starter", "Starter", "individual_combined", 20000, 4, "combined", "Both reports, occasionally"),
-  paid("combo_basic", "Basic", "individual_combined", 35000, 7, "combined", "Both reports, regularly", {
+  paid("combo_starter", "Starter", "individual_combined", 20000, 4, "combined", "Both review reports, occasionally"),
+  paid("combo_basic", "Basic", "individual_combined", 35000, 7, "combined", "Both review reports, regularly", {
     popular: true,
   }),
-  paid("combo_standard", "Standard", "individual_combined", 65000, 15, "combined", "Both reports, frequently"),
-  paid("combo_pro", "Pro", "individual_combined", 120000, 30, "combined", "Both reports, heavy use"),
+  paid("combo_standard", "Standard", "individual_combined", 65000, 15, "combined", "Both review reports, frequently"),
+  paid("combo_pro", "Pro", "individual_combined", 160000, 30, "combined", "Both review reports, heavy use"),
 ];
 
 const payg = (id: string, name: string, priceNgn: number, type: CreditType, blurb: string): Plan => ({
@@ -137,9 +137,9 @@ const payg = (id: string, name: string, priceNgn: number, type: CreditType, blur
 });
 
 export const PAYG_PLANS: Plan[] = [
-  payg("payg_ai", "AI detection check", 5000, "ai", "One AI detection report"),
-  payg("payg_plag", "Plagiarism check", 5000, "plagiarism", "One plagiarism report"),
-  payg("payg_combined", "AI + plagiarism check", 8000, "combined", "Both reports from one submission"),
+  payg("payg_ai", "AI writing-pattern review", 5000, "ai", "One AI writing-pattern review"),
+  payg("payg_plag", "Local similarity review", 5000, "plagiarism", "One local similarity review"),
+  payg("payg_combined", "AI + plagiarism check", 8000, "combined", "Both review reports from one submission"),
 ];
 
 const shared = (
