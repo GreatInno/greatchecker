@@ -55,12 +55,12 @@ function Home() {
           <div className="grid items-center gap-10 lg:grid-cols-[1.05fr_.95fr] lg:gap-16">
             <div>
               <img src={LOGO_URL} alt="Great Media Checker" className="mb-7 h-20 w-auto max-w-[260px] object-contain sm:h-24" />
-              <p className="text-primary text-xs font-bold uppercase tracking-[0.18em]">Document integrity, made clear</p>
+              <p className="text-primary text-xs font-bold uppercase tracking-[0.18em]">Academic integrity tools by Great Media Enterprise</p>
               <h1 className="font-display mt-4 max-w-3xl text-4xl leading-[1.12] font-extrabold sm:text-6xl">
-                Review your writing <span className="text-primary">with greater clarity.</span>
+                Understand your document <span className="text-primary">before you submit.</span>
               </h1>
               <p className="text-muted-foreground mt-6 max-w-2xl text-lg leading-8">
-                Review essays, theses and research documents with clear writing-pattern indicators, repeated-passage checks and downloadable reports. Keep the final judgement in human hands.
+                A clearer workspace for students, researchers and institutions to review writing patterns, spot repeated passages and understand document-level findings before submission. Final academic judgements stay in human hands.
               </p>
               <div className="mt-8 flex flex-wrap gap-3">
                 <Button asChild size="lg" className="h-12 px-6 text-base shadow-lg shadow-primary/15">
