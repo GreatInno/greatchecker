@@ -61,10 +61,10 @@ function Home() {
               <img src={LOGO_URL} alt="Great Media Checker" className="mb-7 h-20 w-auto max-w-[260px] object-contain sm:h-24" />
               <p className="text-primary text-xs font-bold uppercase tracking-[0.18em]">Academic integrity tools by Great Media Enterprise</p>
               <h1 className="font-display mt-4 max-w-3xl text-4xl leading-[1.12] font-extrabold sm:text-6xl">
-                Understand your document <span className="text-primary">before you submit.</span>
+                Protect the integrity of your work. <span className="text-primary">Submit with confidence.</span>
               </h1>
               <p className="text-muted-foreground mt-6 max-w-2xl text-lg leading-8">
-                A clearer workspace for students, researchers and institutions to review writing patterns, spot repeated passages and understand document-level findings before submission. Final academic judgements stay in human hands.
+                Bring your document review into one focused workspace. Explore writing-pattern indicators, identify repeated passages within your text, and understand what deserves a closer look—before you submit or publish. Built for students, researchers and institutions.
               </p>
               <div className="mt-8 flex flex-wrap gap-3">
                 <Button asChild size="lg" className="h-12 px-6 text-base shadow-lg shadow-primary/15">
@@ -84,7 +84,7 @@ function Home() {
           </div>
           <div className="mt-12 border-t border-border pt-6">
             <p className="text-muted-foreground text-center text-xs font-bold uppercase tracking-[0.14em] sm:text-left">
-              Document review tools · Clear report explanations · Private account history
+              AI writing-pattern review · Document similarity review · Clearer reports
             </p>
           </div>
         </div>
@@ -189,6 +189,21 @@ function Home() {
               <p className="text-muted-foreground mt-2 text-sm leading-6">{b}</p>
             </div>
           ))}
+        </div>
+      </section>
+
+      {/* Leadership */}
+      <section className="border-y border-border bg-secondary/35 py-20">
+        <div className="mx-auto grid max-w-6xl items-center gap-8 px-5 md:grid-cols-[1fr_2fr]">
+          <div className="mx-auto flex h-40 w-40 items-center justify-center rounded-full border-4 border-background bg-primary/10 font-display text-4xl font-extrabold text-primary shadow-xl">OG</div>
+          <div>
+            <p className="text-primary text-xs font-bold uppercase tracking-[0.18em]">Leadership</p>
+            <h2 className="font-display mt-2 text-3xl font-bold sm:text-4xl">Built with purpose. Led from Nigeria.</h2>
+            <p className="mt-4 text-lg font-semibold">Okoh Great</p>
+            <p className="text-primary text-sm font-semibold">CEO &amp; Co-Founder, Great Media Enterprise</p>
+            <p className="text-muted-foreground mt-3 max-w-2xl text-sm leading-7">Great Media Checker is developed by Great Media Enterprise to make practical document-integrity tools more accessible to students, researchers and institutions.</p>
+            <a className="mt-4 inline-flex text-sm font-semibold text-primary hover:underline" href="https://greatmediaenterprise.vercel.app" target="_blank" rel="noreferrer">Visit Great Media Enterprise <span aria-hidden="true">↗</span></a>
+          </div>
         </div>
       </section>
 
