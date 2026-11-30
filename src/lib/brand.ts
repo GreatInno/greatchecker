@@ -1,9 +1,9 @@
 export const BRAND = {
   name: "Great Media Checker",
   short: "Great Media Checker",
-  tagline: "Document analysis, similarity checking and AI-content detection",
+  tagline: "Clearer document review. More confident academic work.",
   company: "Great Media Checker (GREAT TECH)",
-  domain: "https://great-media-checker.lovable.app",
+  domain: "https://greatmediachecker.vercel.app",
   independence:
     "Great Media Checker is an independent technology company. It is not owned by, operated by, or affiliated with Turnitin or any other third-party detection service.",
 };
