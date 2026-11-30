@@ -206,3 +206,23 @@
   border-radius: 0.25rem;
   padding: 0.05rem 0.15rem;
 }
+
+
+@keyframes greatCheckerHeroSlide {
+  0%, 28% { opacity: 1; transform: translateY(0) scale(1); }
+  33%, 95% { opacity: 0; transform: translateY(18px) scale(.97); }
+  100% { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+.hero-slide {
+  opacity: 0;
+  animation: greatCheckerHeroSlide 18s infinite;
+  will-change: opacity, transform;
+}
+.hero-slide-two { animation-delay: 6s; }
+.hero-slide-three { animation-delay: 12s; }
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-slide { animation: none; opacity: 0; }
+  .hero-slide-one { opacity: 1; }
+}
