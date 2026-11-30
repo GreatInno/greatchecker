@@ -7,7 +7,6 @@ import { Input } from "@/components/ui/input";
 import { askSupportBot } from "@/lib/chat.functions";
 import { SUPPORT, mailtoLink, whatsappLink } from "@/lib/support";
 
-const FALLBACK_URL = "https://greatchecker.lovable.app/api/public/support-chat";
 
 type Msg = { role: "user" | "assistant"; content: string };
 
@@ -45,20 +44,7 @@ export function SupportChat() {
     setBusy(true);
     try {
       const payload = next.slice(-20).map((m) => ({ role: m.role, content: m.content }));
-      let reply: string;
-      try {
-        reply = (await ask({ data: { messages: payload } })).reply;
-      } catch {
-        // Hosts without their own AI (e.g. Vercel) ask the main site directly.
-        const r = await fetch(FALLBACK_URL, {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ messages: payload }),
-        });
-        const b = (await r.json().catch(() => null)) as { reply?: string; error?: string } | null;
-        if (!r.ok || !b?.reply) throw new Error(b?.error || "The assistant is busy. Please try again.");
-        reply = b.reply;
-      }
+      const reply = (await ask({ data: { messages: payload } })).reply;
       setMessages((m) => [...m, { role: "assistant", content: reply }]);
     } catch (error) {
       setMessages((m) => [
