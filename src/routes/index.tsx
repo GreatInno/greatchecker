@@ -196,7 +196,7 @@ function Home() {
       <section className="border-y border-border bg-secondary/35 py-20">
         <div className="mx-auto grid max-w-6xl items-center gap-8 px-5 md:grid-cols-[1fr_2fr]">
           <div className="mx-auto w-full max-w-sm">
-            <img src="/great-leadership.jpg" alt="Okoh Great, CEO of Great Media Checker" className="aspect-[4/5] w-full rounded-2xl border border-border object-cover object-top shadow-xl" />
+            <img src="/great-leadership.jpg" alt="Okoh Great, CEO of Great Media Checker" className="aspect-square w-full rounded-2xl border border-border bg-muted object-contain shadow-xl" />
           </div>
           <div>
             <p className="text-primary text-xs font-bold uppercase tracking-[0.18em]">Leadership</p>
