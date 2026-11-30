@@ -59,7 +59,6 @@ function Home() {
           <div className="grid items-center gap-10 lg:grid-cols-[1.05fr_.95fr] lg:gap-16">
             <div>
               <img src={LOGO_URL} alt="Great Media Checker" className="mb-7 h-20 w-auto max-w-[260px] object-contain sm:h-24" />
-              <p className="text-primary text-xs font-bold uppercase tracking-[0.18em]">Academic integrity tools by Great Media Enterprise</p>
               <h1 className="font-display mt-4 max-w-3xl text-4xl leading-[1.12] font-extrabold sm:text-6xl">
                 Protect the integrity of your work. <span className="text-primary">Submit with confidence.</span>
               </h1>
@@ -237,38 +236,54 @@ function Home() {
 
 function ReportPreview() {
   return (
-    <div className="relative overflow-hidden rounded-2xl border border-border bg-card shadow-[0_28px_80px_-35px_var(--color-deep)]">
-      <div className="relative overflow-hidden p-0">
-        <div className="border-border/60 flex items-center justify-between border-b px-5 py-3">
-          <div className="flex items-center gap-2 text-sm font-semibold">
-            <FileText className="text-primary h-4 w-4" /> research-essay.docx
-          </div>
-          <span className="text-muted-foreground text-xs">1,248 words</span>
+    <div className="hero-showcase relative mx-auto w-full max-w-xl overflow-hidden rounded-[2rem] border border-border/70 bg-gradient-to-br from-card via-secondary/60 to-primary/10 p-4 shadow-[0_30px_90px_-35px_var(--color-deep)] sm:p-6">
+      <div className="pointer-events-none absolute -right-20 -top-20 h-64 w-64 rounded-full bg-primary/15 blur-3xl" />
+      <div className="relative mb-5 flex items-center justify-between">
+        <div>
+          <p className="text-xs font-bold uppercase tracking-[0.18em] text-primary">Great Media Checker</p>
+          <p className="mt-1 text-sm font-semibold">A clearer view of your document</p>
         </div>
-        <div className="grid grid-cols-2 gap-3 p-5">
-          <Gauge label="Writing patterns" value={18} />
-          <Gauge label="Repeated text" value={7} />
-          <p className="text-muted-foreground col-span-2 text-[11px]">Illustrative preview only. Values shown are examples, not results from a real document scan.</p>
-        </div>
-        <div className="space-y-3 px-5 pb-6 text-sm leading-7">
-          <p className="text-muted-foreground">
-            A strong research paper makes its argument clearly and supports key claims with evidence.{" "}
-            <mark className="bg-primary/25 text-foreground rounded px-1">
-              The submitted document can be reviewed for repeated wording and writing patterns.
-            </mark>{" "}
-            Reviewers should always compare findings with original sources and references.{" "}
-            <mark className="bg-destructive/25 text-foreground rounded px-1">
-              A flagged passage is a prompt to investigate, not a confirmed match.
-            </mark>
-          </p>
-          <div className="border-border/60 bg-background/70 rounded-xl border p-3 text-xs">
-            <p className="font-semibold">Why this was flagged</p>
-            <p className="text-muted-foreground mt-1">
-              Generic or repeated phrasing may warrant a closer human review. This indicator does not establish authorship.
-            </p>
+        <span className="rounded-full border border-primary/20 bg-primary/10 px-3 py-1 text-[11px] font-semibold text-primary">DOCUMENT REVIEW</span>
+      </div>
+      <div className="hero-stage relative min-h-[350px] sm:min-h-[390px]">
+        <div className="hero-slide hero-slide-one absolute inset-0">
+          <div className="mx-auto h-full max-w-[390px] rotate-[-2deg] rounded-2xl border border-border bg-card p-5 shadow-2xl sm:p-7">
+            <div className="flex items-center justify-between border-b border-border pb-4">
+              <div className="flex items-center gap-2"><FileText className="h-5 w-5 text-primary" /><span className="text-sm font-bold">Research document</span></div>
+              <span className="text-[10px] text-muted-foreground">DOC / PDF</span>
+            </div>
+            <div className="mt-5 space-y-3">
+              <div className="h-3 w-3/4 rounded bg-muted" /><div className="h-2 w-full rounded bg-muted/80" /><div className="h-2 w-11/12 rounded bg-muted/80" />
+              <div className="rounded-lg border border-primary/25 bg-primary/10 p-3"><div className="mb-2 h-2 w-1/3 rounded bg-primary/50" /><div className="h-2 w-full rounded bg-primary/30" /><div className="mt-2 h-2 w-4/5 rounded bg-primary/30" /></div>
+              <div className="h-2 w-full rounded bg-muted/80" /><div className="h-2 w-10/12 rounded bg-muted/80" /><div className="h-2 w-4/5 rounded bg-muted/80" />
+              <div className="mt-5 flex items-center gap-2 rounded-lg bg-secondary p-3 text-xs font-semibold"><Upload className="h-4 w-4 text-primary" /> Upload. Review. Understand.</div>
+            </div>
           </div>
+          <div className="absolute bottom-2 left-1 rounded-xl border border-border bg-card/95 px-4 py-3 shadow-lg backdrop-blur"><p className="text-[10px] font-semibold uppercase tracking-wider text-muted-foreground">Step 01</p><p className="text-sm font-bold">Bring your document</p></div>
+        </div>
+        <div className="hero-slide hero-slide-two absolute inset-0">
+          <div className="mx-auto h-full max-w-[390px] rotate-[1.5deg] rounded-2xl border border-border bg-card p-5 shadow-2xl sm:p-7">
+            <div className="flex items-center justify-between border-b border-border pb-4"><div className="flex items-center gap-2"><FileSearch className="h-5 w-5 text-primary" /><span className="text-sm font-bold">Review highlights</span></div><span className="rounded-full bg-primary/10 px-2 py-1 text-[10px] font-bold text-primary">ANALYSIS</span></div>
+            <div className="mt-5 space-y-4 text-xs leading-6 text-muted-foreground">
+              <p>Academic writing communicates ideas with clarity and evidence. <mark className="rounded bg-primary/20 px-1 text-foreground">Review highlighted writing patterns</mark> and compare them with your sources.</p>
+              <p>Some passages may contain <mark className="rounded bg-orange-400/25 px-1 text-foreground">repeated wording within this document</mark>. Open each highlight to understand why it was flagged.</p>
+              <p>Always check the original context before making a decision.</p>
+            </div>
+            <div className="mt-5 grid grid-cols-2 gap-3"><div className="rounded-xl bg-secondary p-3"><p className="text-[10px] text-muted-foreground">Writing patterns</p><p className="mt-1 text-2xl font-extrabold text-primary">Review</p></div><div className="rounded-xl bg-secondary p-3"><p className="text-[10px] text-muted-foreground">Repeated text</p><p className="mt-1 text-2xl font-extrabold">Check</p></div></div>
+          </div>
+          <div className="absolute bottom-2 right-1 rounded-xl border border-border bg-card/95 px-4 py-3 shadow-lg backdrop-blur"><p className="text-[10px] font-semibold uppercase tracking-wider text-muted-foreground">Step 02</p><p className="text-sm font-bold">See what needs a look</p></div>
+        </div>
+        <div className="hero-slide hero-slide-three absolute inset-0">
+          <div className="mx-auto h-full max-w-[390px] rotate-[-1deg] rounded-2xl border border-border bg-card p-5 shadow-2xl sm:p-7">
+            <div className="flex items-center gap-2 border-b border-border pb-4"><ShieldCheck className="h-5 w-5 text-primary" /><span className="text-sm font-bold">Your review report</span></div>
+            <div className="mt-5 rounded-xl bg-primary/10 p-4"><p className="text-xs font-semibold text-primary">REPORT READY</p><p className="mt-1 text-xl font-extrabold">Clear findings</p><p className="mt-1 text-xs text-muted-foreground">A structured summary to guide your next steps.</p></div>
+            <div className="mt-4 space-y-3"><div className="flex items-center justify-between rounded-lg border border-border p-3"><span className="text-xs font-medium">Writing pattern review</span><CheckCircle2 className="h-4 w-4 text-primary" /></div><div className="flex items-center justify-between rounded-lg border border-border p-3"><span className="text-xs font-medium">Repeated text review</span><CheckCircle2 className="h-4 w-4 text-primary" /></div><div className="flex items-center justify-between rounded-lg border border-border p-3"><span className="text-xs font-medium">Downloadable report</span><FileText className="h-4 w-4 text-primary" /></div></div>
+            <div className="mt-5 flex items-center justify-center gap-2 rounded-lg bg-primary py-3 text-xs font-bold text-primary-foreground"><FileText className="h-4 w-4" /> Ready for your review</div>
+          </div>
+          <div className="absolute bottom-2 left-1 rounded-xl border border-border bg-card/95 px-4 py-3 shadow-lg backdrop-blur"><p className="text-[10px] font-semibold uppercase tracking-wider text-muted-foreground">Step 03</p><p className="text-sm font-bold">Understand your results</p></div>
         </div>
       </div>
+      <div className="relative mt-4 flex items-center justify-center gap-2"><span className="h-1.5 w-8 rounded-full bg-primary" /><span className="h-1.5 w-3 rounded-full bg-primary/25" /><span className="h-1.5 w-3 rounded-full bg-primary/25" /><span className="ml-2 text-[10px] font-medium text-muted-foreground">AUTOMATIC PREVIEW</span></div>
     </div>
   );
 }
