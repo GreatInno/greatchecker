@@ -48,7 +48,7 @@ function CheckPage() {
 
   const [title, setTitle] = useState("Untitled document");
   const [text, setText] = useState("");
-  const [kind, setKind] = useState<"similarity" | "ai">("similarity");
+  const [kind, setKind] = useState<"similarity" | "ai" | "combined">("similarity");
   const [busy, setBusy] = useState(false);
   const [dragging, setDragging] = useState(false);
   const [result, setResult] = useState<AnalysisResult | null>(null);
@@ -111,7 +111,7 @@ function CheckPage() {
       <PageHero
         eyebrow="Document check"
         title="Upload or paste your document"
-        subtitle="Supported files: PDF, DOCX, TXT and Markdown. Choose a similarity check or an AI-content check — each uses its own credit balance."
+        subtitle="Supported files: PDF, DOCX, TXT and Markdown. Choose similarity, AI content, or a combined review. Each option uses its own credit balance."
       />
 
       <div className="mx-auto max-w-6xl space-y-8 px-5 py-10">
@@ -125,10 +125,11 @@ function CheckPage() {
             </div>
             <div className="space-y-2">
               <span className="text-sm font-medium">Check type</span>
-              <Tabs value={kind} onValueChange={(v) => setKind(v as "similarity" | "ai")}>
-                <TabsList className="grid w-full grid-cols-2">
+              <Tabs value={kind} onValueChange={(v) => setKind(v as "similarity" | "ai" | "combined")}>
+                <TabsList className="grid w-full grid-cols-3">
                   <TabsTrigger value="similarity">Similarity</TabsTrigger>
                   <TabsTrigger value="ai">AI content</TabsTrigger>
+                  <TabsTrigger value="combined">Combined</TabsTrigger>
                 </TabsList>
               </Tabs>
             </div>
@@ -185,6 +186,10 @@ function CheckPage() {
               ) : kind === "ai" ? (
                 <>
                   <Sparkles className="mr-2 h-4 w-4" /> Run AI check
+                </>
+              ) : kind === "combined" ? (
+                <>
+                  <Sparkles className="mr-2 h-4 w-4" /> Run combined check
                 </>
               ) : (
                 <>
