@@ -175,13 +175,13 @@ export const removeScan = createServerFn({ method: "POST" })
 const RunInput = z.object({
   text: z.string().min(40, "Add at least 40 characters to analyse."),
   title: z.string().min(1),
-  kind: z.enum(["similarity", "ai"]),
+  kind: z.enum(["similarity", "ai", "combined"]),
 });
 
 export interface RunCheckResult {
   scanId: string;
   result: AnalysisResult;
-  credits: { similarity_credits: number; ai_credits: number };
+  credits: { similarity_credits: number; ai_credits: number; combined_credits: number };
 }
 
 export const runCheck = createServerFn({ method: "POST" })
@@ -193,7 +193,7 @@ export const runCheck = createServerFn({ method: "POST" })
 
     const { data: credits } = await sb
       .from("credits")
-      .select("similarity_credits,ai_credits,similarity_used,ai_used,max_words")
+      .select("similarity_credits,ai_credits,combined_credits,similarity_used,ai_used,combined_used,max_words")
       .eq("user_id", uid)
       .maybeSingle();
     if (!credits) throw new Error("Your account has no credit record yet. Contact support.");
@@ -205,12 +205,15 @@ export const runCheck = createServerFn({ method: "POST" })
       );
 
     const isAi = data.kind === "ai";
-    const balance = isAi ? credits.ai_credits : credits.similarity_credits;
+    const isCombined = data.kind === "combined";
+    const balance = isAi ? credits.ai_credits : isCombined ? credits.combined_credits : credits.similarity_credits;
     if (balance < 1)
       throw new Error(
         isAi
           ? "You have no AI credits left. Top up or upgrade your plan."
-          : "You have no similarity credits left. Top up or upgrade your plan.",
+          : isCombined
+            ? "You have no combined AI + similarity credits left. Top up or upgrade your plan."
+            : "You have no similarity credits left. Top up or upgrade your plan.",
       );
 
     const { analyzeWithAi, heuristicAnalysis } = await import("./analysis.server");
@@ -224,10 +227,12 @@ export const runCheck = createServerFn({ method: "POST" })
 
     const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
     const next = {
-      similarity_credits: isAi ? credits.similarity_credits : credits.similarity_credits - 1,
+      similarity_credits: !isAi && !isCombined ? credits.similarity_credits - 1 : credits.similarity_credits,
       ai_credits: isAi ? credits.ai_credits - 1 : credits.ai_credits,
-      similarity_used: isAi ? credits.similarity_used : credits.similarity_used + 1,
+      combined_credits: isCombined ? credits.combined_credits - 1 : credits.combined_credits,
+      similarity_used: !isAi && !isCombined ? credits.similarity_used + 1 : credits.similarity_used,
       ai_used: isAi ? credits.ai_used + 1 : credits.ai_used,
+      combined_used: isCombined ? credits.combined_used + 1 : credits.combined_used,
       updated_at: new Date().toISOString(),
     };
     await supabaseAdmin.from("credits").update(next).eq("user_id", uid);
@@ -255,6 +260,7 @@ export const runCheck = createServerFn({ method: "POST" })
       credits: {
         similarity_credits: next.similarity_credits,
         ai_credits: next.ai_credits,
+        combined_credits: next.combined_credits,
       },
     };
   });
