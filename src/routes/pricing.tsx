@@ -55,7 +55,7 @@ function Pricing() {
             <p className="font-display text-2xl font-bold">
               {naira(plan.priceNgn)}
               {plan.priceNgn > 0 && (
-                <span className="text-muted-foreground text-xs font-normal"> /month</span>
+                <span className="text-muted-foreground text-xs font-normal">{plan.billing === "monthly" ? " /month" : " · one-time"}</span>
               )}
             </p>
             <div className="grid grid-cols-2 gap-2 text-center">
@@ -82,7 +82,7 @@ function Pricing() {
               ))}
             </ul>
             <Button asChild variant={plan.popular ? "default" : "secondary"} className="w-full">
-              <Link to="/auth">{plan.priceNgn === 0 ? "Start free" : "Choose plan"}</Link>
+              <Link to={plan.priceNgn === 0 ? "/auth" : "/contact"}>{plan.priceNgn === 0 ? "Start free" : "Contact to activate"}</Link>
             </Button>
           </div>
         ))}
