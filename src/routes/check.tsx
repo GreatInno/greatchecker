@@ -199,7 +199,7 @@ function CheckPage() {
           <div className="space-y-6">
             <div className="grid gap-5 sm:grid-cols-2">
               <ScoreGauge
-                label={result.mocked ? "Writing-pattern signals" : "AI writing signal estimate"}
+                label={"Writing-pattern signals"}
                 value={result.aiScore}
                 tone="ai"
               />
@@ -215,11 +215,11 @@ function CheckPage() {
               className="border-primary/20 bg-primary/5 text-muted-foreground border-l-4 p-4 text-sm leading-6"
             >
               <strong className="text-foreground">
-                {result.mocked ? "Local demo analysis" : "Similarity is a local review"}
+                {"Local document review"}
               </strong>{" "}
               {result.mocked
-                ? "These heuristic writing-pattern and text-overlap estimates are not proof of AI authorship or plagiarism. No Turnitin, web, or publisher database was searched."
-                : "AI writing signals are indicators, not proof of authorship. Similarity checks only cover exact repeats in this document and a small common-phrase list; no Turnitin, web, or publisher database was searched."}
+                ? "This local review highlights writing-pattern signals and repeated passages within the uploaded document. It does not search external sources and cannot prove AI authorship or plagiarism."
+                : "AI writing signals are indicators, not proof of authorship. Similarity checks identify repeated passages within this document only; no external websites, academic repositories, or publisher databases are searched."}
             </div>
 
             <div className="panel space-y-3 p-6">
