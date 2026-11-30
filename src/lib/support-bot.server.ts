@@ -1,5 +1,5 @@
 import type { ChatMessages } from "./support-chat-schema";
-import { SUPPORT, mailtoLink, whatsappLink } from "./support";
+import { SUPPORT } from "./support";
 
 export { ChatInput } from "./support-chat-schema";
 
