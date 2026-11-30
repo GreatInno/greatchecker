@@ -114,7 +114,7 @@ export function SiteShell({ children }: { children: ReactNode }) {
 
       <SupportChat />
 
-      <footer className="border-border/60 bg-deep text-primary-foreground mt-0 border-t">
+      <footer className="border-border bg-secondary/65 text-foreground mt-0 border-t">
         <div className="mx-auto grid max-w-6xl gap-8 px-5 py-12 md:grid-cols-4">
           <div className="space-y-3">
             <div className="flex items-center gap-2">
@@ -137,7 +137,7 @@ export function SiteShell({ children }: { children: ReactNode }) {
           />
           <FooterCol title="Legal" links={LEGAL} />
         </div>
-        <div className="border-border/60 text-muted-foreground flex flex-wrap items-center justify-between gap-3 border-t px-5 py-5 text-xs">
+        <div className="border-border text-muted-foreground flex flex-wrap items-center justify-between gap-3 border-t px-5 py-5 text-xs">
           <span>
             © {new Date().getFullYear()} {BRAND.company}. All rights reserved.
           </span>
@@ -167,7 +167,7 @@ function FooterCol({
       <ul className="space-y-2">
         {links.map((l) => (
           <li key={l.to}>
-            <Link to={l.to} className="text-muted-foreground hover:text-foreground text-xs">
+            <Link to={l.to} className="text-muted-foreground hover:text-primary text-xs transition-colors">
               {l.label}
             </Link>
           </li>
