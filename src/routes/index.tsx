@@ -51,7 +51,11 @@ function Home() {
     <SiteShell>
       {/* Hero */}
       <section className="relative overflow-hidden bg-background">
-        <div className="mx-auto flex min-h-[calc(100svh-69px)] max-w-7xl flex-col justify-center px-5 py-12 sm:py-16 lg:py-20">
+        <div aria-hidden="true" className="pointer-events-none absolute inset-0 overflow-hidden">
+          <div className="absolute -top-28 right-[6%] h-96 w-96 rounded-full bg-primary/10 blur-3xl" />
+          <div className="absolute bottom-0 left-[-7rem] h-72 w-72 rounded-full bg-accent/10 blur-3xl" />
+        </div>
+        <div className="relative z-10 mx-auto flex min-h-[calc(100svh-69px)] max-w-7xl flex-col justify-center px-5 py-12 sm:py-16 lg:py-20">
           <div className="grid items-center gap-10 lg:grid-cols-[1.05fr_.95fr] lg:gap-16">
             <div>
               <img src={LOGO_URL} alt="Great Media Checker" className="mb-7 h-20 w-auto max-w-[260px] object-contain sm:h-24" />
