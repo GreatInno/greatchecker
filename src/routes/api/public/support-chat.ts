@@ -1,6 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 
-import { ChatInput, answerWithLocalAi } from "@/lib/support-bot.server";
+import { ChatInput, answerSupportQuestion } from "@/lib/support-bot.server";
 
 // Simple per-instance rate limit to discourage abuse of this public endpoint.
 const WINDOW_MS = 60_000;
@@ -46,8 +46,7 @@ export const Route = createFileRoute("/api/public/support-chat")({
         if (!parsed.success) return json({ error: "Invalid message." }, 400);
 
         try {
-          const reply = await answerWithLocalAi(parsed.data.messages);
-          if (reply === null) return json({ error: "Assistant is not configured." }, 503);
+          const reply = await answerSupportQuestion(parsed.data.messages);
           return json({ reply });
         } catch (error) {
           console.error("public support chat error", error);
