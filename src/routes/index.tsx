@@ -191,26 +191,6 @@ function Home() {
         </div>
       </section>
 
-      {/* Leadership */}
-      <section className="border-y border-border bg-secondary/35 py-20">
-        <div className="mx-auto grid max-w-6xl items-center gap-8 px-5 md:grid-cols-[1fr_2fr]">
-          <div className="mx-auto w-full max-w-sm">
-            <img src="/great-leadership.jpg" alt="Okoh Great, CEO of Great Media Checker" className="aspect-square w-full rounded-2xl border border-border bg-muted object-contain shadow-xl" />
-          </div>
-          <div>
-            <p className="text-primary text-xs font-bold uppercase tracking-[0.18em]">Leadership</p>
-            <h2 className="font-display mt-2 text-3xl font-bold sm:text-4xl">Leadership behind Great Media Checker</h2>
-            <p className="mt-5 text-xl font-bold">Okoh Great</p>
-            <p className="text-primary mt-1 text-sm font-semibold">CEO of Great Media Checker · Founder &amp; CEO, Great Media Enterprise</p>
-            <p className="text-muted-foreground mt-4 max-w-2xl text-sm leading-7">Okoh Great is a Nigerian technology entrepreneur, full-stack developer, AI website designer, data analyst and digital marketer. He founded Great Media Enterprise and leads the development of Great Media Checker, building practical digital tools that help students, researchers and organisations work with greater clarity and confidence.</p>
-            <div className="mt-5 flex flex-wrap gap-4">
-              <a className="inline-flex text-sm font-semibold text-primary hover:underline" href="https://www.linkedin.com/in/okohgreat/" target="_blank" rel="noreferrer">LinkedIn profile ↗</a>
-              <a className="inline-flex text-sm font-semibold text-primary hover:underline" href="https://greatmediaenterprise.vercel.app" target="_blank" rel="noreferrer">Great Media Enterprise website ↗</a>
-            </div>
-          </div>
-        </div>
-      </section>
-
       {/* CTA */}
       <section className="bg-deep px-5 py-20 text-primary-foreground">
         <div className="mx-auto max-w-4xl text-center">
