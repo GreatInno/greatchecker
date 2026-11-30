@@ -40,7 +40,7 @@ export interface Plan {
   popular?: boolean;
 }
 
-export const WORD_LIMIT_NOTE = "*Document size remains subject to supported file and API limits.";
+export const WORD_LIMIT_NOTE = "*Document size remains subject to current file-processing limits.";
 export const NO_WORD_LIMIT_LABEL = "No Great Media Checker-imposed word limit*";
 
 export const FREE_PLAN: Plan = {
@@ -105,10 +105,10 @@ export const AI_PLANS: Plan[] = [
 ];
 
 export const PLAGIARISM_PLANS: Plan[] = [
-  paid("plag_starter", "Starter", "individual_plagiarism", 12000, 4, "plagiarism", "Occasional plagiarism checks"),
-  paid("plag_basic", "Basic", "individual_plagiarism", 20000, 7, "plagiarism", "Regular plagiarism checks"),
-  paid("plag_standard", "Standard", "individual_plagiarism", 40000, 15, "plagiarism", "Frequent plagiarism checks"),
-  paid("plag_pro", "Pro", "individual_plagiarism", 120000, 30, "plagiarism", "Heavy plagiarism checking"),
+  paid("plag_starter", "Starter", "individual_plagiarism", 15000, 4, "plagiarism", "Occasional local similarity reviews"),
+  paid("plag_basic", "Basic", "individual_plagiarism", 25000, 7, "plagiarism", "Regular local similarity reviews"),
+  paid("plag_standard", "Standard", "individual_plagiarism", 50000, 15, "plagiarism", "Frequent local similarity reviews"),
+  paid("plag_pro", "Pro", "individual_plagiarism", 120000, 30, "plagiarism", "High-volume local similarity reviews"),
 ];
 
 export const COMBINED_PLANS: Plan[] = [
@@ -139,7 +139,7 @@ const payg = (id: string, name: string, priceNgn: number, type: CreditType, blur
 export const PAYG_PLANS: Plan[] = [
   payg("payg_ai", "AI writing-pattern review", 5000, "ai", "One AI writing-pattern review"),
   payg("payg_plag", "Local similarity review", 5000, "plagiarism", "One local similarity review"),
-  payg("payg_combined", "AI + plagiarism check", 8000, "combined", "Both review reports from one submission"),
+  payg("payg_combined", "AI + similarity review", 8000, "combined", "Both review reports from one submission"),
 ];
 
 const shared = (
@@ -173,15 +173,15 @@ const shared = (
 });
 
 export const STUDENT_PLANS: Plan[] = [
-  shared("student_plag", "Student Plagiarism", "student", 25000, 7, "plagiarism", "Small student groups"),
+  shared("student_plag", "Student Similarity", "student", 25000, 7, "plagiarism", "Small student groups"),
   shared("student_ai", "Student AI", "student", 25000, 7, "ai", "Small student groups"),
-  shared("student_combo", "Student AI + Plagiarism", "student", 40000, 10, "combined", "Small student groups"),
+  shared("student_combo", "Student AI + Similarity", "student", 40000, 10, "combined", "Small student groups"),
 ];
 
 export const PRIVATE_PLANS: Plan[] = [
-  shared("private_plag", "Private Plagiarism", "private", 40000, 12, "plagiarism", "Private group of up to 5"),
+  shared("private_plag", "Private Similarity", "private", 40000, 12, "plagiarism", "Private group of up to 5"),
   shared("private_ai", "Private AI", "private", 40000, 12, "ai", "Private group of up to 5"),
-  shared("private_combo", "Private AI + Plagiarism", "private", 80000, 20, "combined", "Private group of up to 5"),
+  shared("private_combo", "Private AI + Similarity", "private", 80000, 20, "combined", "Private group of up to 5"),
 ];
 
 export const ALL_PLANS: Plan[] = [
