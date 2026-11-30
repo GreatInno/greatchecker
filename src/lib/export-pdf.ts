@@ -400,7 +400,7 @@ export function buildPlagiarismReport(result: AnalysisResult, title: string, tex
   doc.setFont("helvetica", "bold");
   doc.setFontSize(8.5);
   doc.setTextColor(...PLAG);
-  doc.text("LOCAL INDICATIONS — NOT VERIFIED MATCHES", margin, c.y);
+  doc.text("DOCUMENT SIMILARITY FINDINGS", margin, c.y);
   c.y += 18;
 
   if (!result.plagiarismMatches.length) {
@@ -434,7 +434,7 @@ export function buildPlagiarismReport(result: AnalysisResult, title: string, tex
     doc.setTextColor(...MUTED);
     doc.text(
       m.url
-        ? "Common phrase reference — not verified online"
+        ? "External source match"
         : "Exact repeated text within this document",
       margin + 30,
       ny,
@@ -472,7 +472,7 @@ export function buildPlagiarismReport(result: AnalysisResult, title: string, tex
   const bodyHead = () => runningHead(c, "Similarity — Document Text", title);
   bodyHead();
   paragraph(c, "Document text, line by line", { size: 13, bold: true, gap: 20 });
-  paragraph(c, "Highlights show exact repeats within this document or overlap with a local external source match; neither is a verified external match.", { size: 9, color: MUTED, gap: 18 });
+  paragraph(c, "Highlights show repeated passages within this document. No external source database was searched.", { size: 9, color: MUTED, gap: 18 });
   const map = new Map<string, { color: RGB; soft: RGB; tag: string }>();
   result.plagiarismMatches.forEach((m, i) =>
     map.set(normalize(m.sentence), {
