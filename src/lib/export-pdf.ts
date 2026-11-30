@@ -184,7 +184,7 @@ export function buildAiReport(result: AnalysisResult, title: string, text: strin
   doc.setFont("helvetica", "bold");
   doc.setFontSize(9.5);
   doc.setTextColor(...INK);
-  doc.text(result.mocked ? "Local demo review." : "Review the evidence.", boxX + 14, 134);
+  doc.text(result.mocked ? "Local writing-pattern review." : "Review the evidence.", boxX + 14, 134);
   doc.setFont("helvetica", "normal");
   doc.setFontSize(9);
   const cautionLines = doc.splitTextToSize(
@@ -349,7 +349,7 @@ export function buildPlagiarismReport(result: AnalysisResult, title: string, tex
   c.y += 6;
   paragraph(
     c,
-    "Local demo similarity review: only repeated passages inside this document are checked. No external websites, academic repositories, publisher collections, or commercial databases were searched; no external source matches are available.",
+    "Local similarity review: only repeated passages inside this document are checked. No external websites, academic repositories, publisher collections, or commercial databases were searched; no external source matches are available.",
     { size: 8.5, color: MUTED, gap: 12 },
   );
   c.y += 6;
