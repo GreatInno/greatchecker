@@ -33,9 +33,14 @@ function Pricing() {
     <SiteShell>
       <PageHero
         eyebrow="Pricing"
-        title="Plans with separate similarity and AI credits"
-        subtitle="One similarity credit covers one similarity check. One AI credit covers one AI check. Each plan also sets the largest document you can submit in a single check."
+        title="Straightforward plans for document review"
+        subtitle="Choose AI writing-pattern reviews, local repeated-text reviews, or both. Credits are shown clearly, and paid plans are activated manually while online checkout is being prepared."
       />
+      <div className="mx-auto max-w-6xl px-5 pt-8">
+        <div className="rounded-xl border border-primary/20 bg-primary/5 p-4 text-sm leading-6 text-muted-foreground">
+          Current checks run locally without a third-party API. Similarity review identifies repeated passages inside the submitted document; it does not search the internet or academic repositories. AI results are writing-pattern indicators, not proof of AI authorship. External source matching will be offered only when a verified source provider is integrated.
+        </div>
+      </div>
       <div className="mx-auto grid max-w-6xl gap-5 px-5 py-12 md:grid-cols-2 lg:grid-cols-4">
         {PLANS.map((plan) => (
           <div
@@ -56,11 +61,11 @@ function Pricing() {
             <div className="grid grid-cols-2 gap-2 text-center">
               <div className="border-border/70 rounded-lg border p-2">
                 <p className="font-display text-base font-bold tabular-nums">{plan.plagiarism}</p>
-                <p className="text-muted-foreground text-[11px]">plagiarism credits</p>
+                <p className="text-muted-foreground text-[11px]">similarity credits</p>
               </div>
               <div className="border-border/70 rounded-lg border p-2">
                 <p className="font-display text-base font-bold tabular-nums">{plan.ai}</p>
-                <p className="text-muted-foreground text-[11px]">AI credits</p>
+                <p className="text-muted-foreground text-[11px]">AI review credits</p>
               </div>
             </div>
             <p className="text-muted-foreground text-xs">
