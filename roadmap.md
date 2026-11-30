@@ -9,7 +9,6 @@
 - [x] New Great Media Checker logo and matching favicon
 - [x] Navy-and-emerald public site redesign with Sora and Manrope
 - [x] Dashboard contact and agent options
-- [x] Chatbot works on Vercel via Lovable-hosted backend (needs republish)
 - [x] Dashboard opens a separate workspace layout
 - [x] Professional ring spinner in browser tab
 - [x] Fix download page compile errors and connect desktop links to real packages
