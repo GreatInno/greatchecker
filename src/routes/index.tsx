@@ -224,6 +224,7 @@ function ReportPreview() {
         <div className="grid grid-cols-2 gap-3 p-5">
           <Gauge label="Writing patterns" value={18} />
           <Gauge label="Repeated text" value={7} />
+          <p className="text-muted-foreground col-span-2 text-[11px]">Illustrative preview only. Values shown are examples, not results from a real document scan.</p>
         </div>
         <div className="space-y-3 px-5 pb-6 text-sm leading-7">
           <p className="text-muted-foreground">
