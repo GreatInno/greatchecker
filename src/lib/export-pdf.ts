@@ -111,13 +111,17 @@ function renderDocumentBody(
   head: () => void,
 ) {
   const { doc, margin } = c;
-  // Preserve paragraph breaks while numbering each sentence for review.
-  const paragraphs = text.replace(/\r\n?/g, "\n").split(/\n\s*\n/).map((p) => p.trim()).filter(Boolean);
+  // Preserve every source line (including blank paragraph breaks) and number each sentence row.
+  const sourceLines = text.replace(/\r\n?/g, "\n").split("\n");
   const numW = 26;
   const bodyW = c.width - numW - 8;
   let rowNumber = 0;
-  paragraphs.forEach((paragraph) => {
-    splitSentences(paragraph).forEach((sentence) => {
+  sourceLines.forEach((sourceLine) => {
+    if (!sourceLine.trim()) {
+      c.y += 7;
+      return;
+    }
+    splitSentences(sourceLine).forEach((sentence) => {
       rowNumber += 1;
       const info = flagged.get(normalize(sentence));
       doc.setFont("helvetica", "normal");
@@ -153,7 +157,6 @@ function renderDocumentBody(
       }
       c.y = top + blockH + 4;
     });
-    c.y += 7;
   });
 }
 /* ---------------------------------------------------------------
