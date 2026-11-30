@@ -127,7 +127,7 @@ function DashboardPage() {
           </TabsContent>
 
           <TabsContent value="usage" className="pt-6">
-            <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+            <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
               <Metric label="Similarity checks used" value={credits?.similarity_used} />
               <Metric label="AI checks used" value={credits?.ai_used} />
               <Metric label="Combined checks used" value={credits?.combined_used} />
