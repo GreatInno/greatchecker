@@ -272,6 +272,7 @@ function CheckPage() {
                     <p className="font-medium">
                       {detail.detail.match.url ? "External source match" : "Repeated text in this document"} · {detail.detail.match.similarity}% estimated overlap
                     </p>
+                    <p className="text-muted-foreground text-xs">{detail.detail.match.source}</p>
                     <p className="text-muted-foreground italic">“{detail.detail.match.sentence}”</p>
                     {detail.detail.match.url && <a
                       className="text-primary text-xs break-all underline"
