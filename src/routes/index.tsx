@@ -25,16 +25,16 @@ const LOGO_URL = "/great-media-checker-logo.png";
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "Great Media Checker — Similarity & AI Content Detection" },
+      { title: "Great Media Checker — Document Integrity Review" },
       {
         name: "description",
         content:
-          "Check documents for similarity and AI-generated writing in minutes, with sentence-level highlighting and two downloadable reports.",
+          "Review documents with writing-pattern indicators, repeated-text checks and clear downloadable findings. Human review remains essential.",
       },
-      { property: "og:title", content: "Great Media Checker — Similarity & AI Content Detection" },
+      { property: "og:title", content: "Great Media Checker — Document Integrity Review" },
       {
         property: "og:description",
-        content: "Know your work is original before you submit it. Similarity + AI reports in minutes.",
+        content: "Review your document with clearer indicators and explanations before submission.",
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
@@ -57,7 +57,7 @@ function Home() {
               <img src={LOGO_URL} alt="Great Media Checker" className="mb-7 h-20 w-auto max-w-[260px] object-contain sm:h-24" />
               <p className="text-primary text-xs font-bold uppercase tracking-[0.18em]">Document integrity, made clear</p>
               <h1 className="font-display mt-4 max-w-3xl text-4xl leading-[1.12] font-extrabold sm:text-6xl">
-                Know what is original <span className="text-primary">before you submit.</span>
+                Review your writing <span className="text-primary">with greater clarity.</span>
               </h1>
               <p className="text-muted-foreground mt-6 max-w-2xl text-lg leading-8">
                 Review essays, theses and research documents with clear writing-pattern indicators, repeated-passage checks and downloadable reports. Keep the final judgement in human hands.
@@ -213,7 +213,7 @@ function Home() {
 
 function ReportPreview() {
   return (
-    <div className="relative border border-border bg-card shadow-[0_28px_80px_-35px_var(--color-deep)]">
+    <div className="relative overflow-hidden rounded-2xl border border-border bg-card shadow-[0_28px_80px_-35px_var(--color-deep)]">
       <div className="relative overflow-hidden p-0">
         <div className="border-border/60 flex items-center justify-between border-b px-5 py-3">
           <div className="flex items-center gap-2 text-sm font-semibold">
@@ -222,8 +222,8 @@ function ReportPreview() {
           <span className="text-muted-foreground text-xs">1,248 words</span>
         </div>
         <div className="grid grid-cols-2 gap-3 p-5">
-          <Gauge label="AI writing" value={18} />
-          <Gauge label="Similarity" value={7} />
+          <Gauge label="Writing patterns" value={18} />
+          <Gauge label="Repeated text" value={7} />
         </div>
         <div className="space-y-3 px-5 pb-6 text-sm leading-7">
           <p className="text-muted-foreground">
