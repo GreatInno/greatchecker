@@ -202,7 +202,7 @@ function Home() {
             <p className="text-primary text-xs font-bold uppercase tracking-[0.18em]">Leadership</p>
             <h2 className="font-display mt-2 text-3xl font-bold sm:text-4xl">Leadership behind Great Media Checker</h2>
             <p className="mt-5 text-xl font-bold">Okoh Great</p>
-            <p className="text-primary mt-1 text-sm font-semibold">CEO, Great Media Checker · CEO &amp; Founder, Great Media Enterprise</p>
+            <p className="text-primary mt-1 text-sm font-semibold">CEO of Great Media Checker · Founder &amp; CEO, Great Media Enterprise</p>
             <p className="text-muted-foreground mt-4 max-w-2xl text-sm leading-7">Okoh Great is a Nigerian technology entrepreneur, full-stack developer, AI website designer, data analyst and digital marketer. He founded Great Media Enterprise and leads the development of Great Media Checker, building practical digital tools that help students, researchers and organisations work with greater clarity and confidence.</p>
             <div className="mt-5 flex flex-wrap gap-4">
               <a className="inline-flex text-sm font-semibold text-primary hover:underline" href="https://www.linkedin.com/in/okohgreat/" target="_blank" rel="noreferrer">LinkedIn profile ↗</a>
