@@ -85,9 +85,10 @@ function DashboardPage() {
       />
 
       <div className="mx-auto max-w-6xl space-y-8 px-5 py-10">
-        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
           <Metric label="Similarity credits" value={credits?.similarity_credits} />
           <Metric label="AI credits" value={credits?.ai_credits} />
+          <Metric label="Combined credits" value={credits?.combined_credits} />
           <Metric label="Documents checked" value={overview?.totals.documents} />
           <Metric
             label="Words per document"
@@ -129,6 +130,7 @@ function DashboardPage() {
             <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
               <Metric label="Similarity checks used" value={credits?.similarity_used} />
               <Metric label="AI checks used" value={credits?.ai_used} />
+              <Metric label="Combined checks used" value={credits?.combined_used} />
               <Metric label="Similarity documents" value={overview?.totals.similarity} />
               <Metric label="AI documents" value={overview?.totals.ai} />
             </div>
@@ -251,7 +253,7 @@ function ScanList({ scans }: { scans: ScanRow[] }) {
             <p className="font-medium">{s.title}</p>
             <p className="text-muted-foreground text-xs">
               {new Date(s.created_at).toLocaleString()} · {s.word_count ?? 0} words ·{" "}
-              {s.kind === "ai" ? "AI check" : "Similarity check"}
+              {s.kind === "ai" ? "AI check" : s.kind === "combined" ? "Combined check" : "Similarity check"}
             </p>
           </div>
           <div className="text-muted-foreground flex gap-4 text-xs">
