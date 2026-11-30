@@ -148,7 +148,7 @@ export function heuristicAnalysis(text: string): AnalysisResult {
 
 /**
  * Keep the existing server API stable while operating independently of
- * Lovable or an unconfigured third-party AI provider.
+ * or an unconfigured third-party AI provider.
  */
 export async function analyzeWithAi(text: string): Promise<AnalysisResult> {
   return heuristicAnalysis(text);
