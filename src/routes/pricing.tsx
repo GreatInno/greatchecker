@@ -14,7 +14,7 @@ export const Route = createFileRoute("/pricing")({
       {
         name: "description",
         content:
-          "Free, Starter, Standard, Professional, Professional Plus, Mega Plus, Team and Team Plus plans, each with separate similarity credits and AI credits.",
+          "Affordable plans for AI writing-pattern reviews, local repeated-text reviews and combined document review.",
       },
       { property: "og:title", content: "Great Media Checker Pricing" },
       {
@@ -48,7 +48,7 @@ function Pricing() {
             className={`panel flex flex-col gap-4 p-5 ${plan.popular ? "border-primary" : ""}`}
           >
             <div className="flex items-center justify-between gap-2">
-              <h2 className="font-display text-lg font-bold">{plan.name}</h2>
+              <div><p className="text-muted-foreground mb-1 text-[10px] font-semibold uppercase tracking-wider">{plan.category.replaceAll("_", " ")}</p><h2 className="font-display text-lg font-bold">{plan.name}</h2></div>
               {plan.popular && <Badge>Popular</Badge>}
             </div>
             <p className="text-muted-foreground text-xs">{plan.audience}</p>
