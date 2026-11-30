@@ -111,49 +111,51 @@ function renderDocumentBody(
   head: () => void,
 ) {
   const { doc, margin } = c;
-  const sentences = splitSentences(text);
+  // Preserve paragraph breaks while numbering each sentence for review.
+  const paragraphs = text.replace(/\r\n?/g, "\n").split(/\n\s*\n/).map((p) => p.trim()).filter(Boolean);
   const numW = 26;
   const bodyW = c.width - numW - 8;
-
-  sentences.forEach((sentence, i) => {
-    const info = flagged.get(normalize(sentence));
-    doc.setFont("helvetica", info ? "bold" : "normal");
-    doc.setFontSize(9.5);
-    const lines = doc.splitTextToSize(sentence, bodyW - (info ? 12 : 0)) as string[];
-    const blockH = lines.length * 13 + (info ? 16 : 6);
-    ensure(c, blockH + 4, () => head());
-
-    const top = c.y;
-    if (info) {
-      doc.setFillColor(...info.soft);
-      doc.rect(margin + numW, top - 2, c.width - numW, blockH, "F");
-      doc.setFillColor(...info.color);
-      doc.rect(margin + numW, top - 2, 3, blockH, "F");
-    }
-    doc.setFont("helvetica", "normal");
-    doc.setFontSize(8);
-    doc.setTextColor(...MUTED);
-    doc.text(String(i + 1).padStart(2, "0"), margin, top + 9);
-
-    doc.setFont("helvetica", info ? "bold" : "normal");
-    doc.setFontSize(9.5);
-    doc.setTextColor(...INK);
-    let ly = top + 9;
-    for (const l of lines) {
-      doc.text(l, margin + numW + (info ? 12 : 6), ly);
-      ly += 13;
-    }
-    if (info) {
-      doc.setFont("helvetica", "bold");
-      doc.setFontSize(7.5);
-      doc.setTextColor(...info.color);
-      const tw = doc.getTextWidth(info.tag);
-      doc.text(info.tag, margin + c.width - tw - 6, top + blockH - 1);
-    }
-    c.y = top + blockH + 4;
+  let rowNumber = 0;
+  paragraphs.forEach((paragraph) => {
+    splitSentences(paragraph).forEach((sentence) => {
+      rowNumber += 1;
+      const info = flagged.get(normalize(sentence));
+      doc.setFont("helvetica", "normal");
+      doc.setFontSize(9.5);
+      const lines = doc.splitTextToSize(sentence, bodyW - (info ? 12 : 0)) as string[];
+      const blockH = lines.length * 13 + (info ? 16 : 6);
+      ensure(c, blockH + 4, () => head());
+      const top = c.y;
+      if (info) {
+        doc.setFillColor(...info.soft);
+        doc.rect(margin + numW, top - 2, c.width - numW, blockH, "F");
+        doc.setFillColor(...info.color);
+        doc.rect(margin + numW, top - 2, 3, blockH, "F");
+      }
+      doc.setFont("helvetica", "normal");
+      doc.setFontSize(8);
+      doc.setTextColor(...MUTED);
+      doc.text(String(rowNumber).padStart(2, "0"), margin, top + 9);
+      doc.setFont("helvetica", info ? "bold" : "normal");
+      doc.setFontSize(9.5);
+      doc.setTextColor(...INK);
+      let ly = top + 9;
+      for (const line of lines) {
+        doc.text(line, margin + numW + (info ? 12 : 6), ly);
+        ly += 13;
+      }
+      if (info) {
+        doc.setFont("helvetica", "bold");
+        doc.setFontSize(7.5);
+        doc.setTextColor(...info.color);
+        const tw = doc.getTextWidth(info.tag);
+        doc.text(info.tag, margin + c.width - tw - 6, top + blockH - 1);
+      }
+      c.y = top + blockH + 4;
+    });
+    c.y += 7;
   });
 }
-
 /* ---------------------------------------------------------------
    1. AI Writing Report (AI writing overview style)
 ---------------------------------------------------------------- */
@@ -390,7 +392,7 @@ export function buildPlagiarismReport(result: AnalysisResult, title: string, tex
   const colW = c.width / 4;
   stat(margin, result.plagiarismScore, "Local similarity estimate", true);
   stat(margin + colW, repeatedPct, "Repeated text", false);
-  stat(margin + colW * 2, phrasePct, "External source matches", false);
+  stat(margin + colW * 2, phrasePct, "Verified external matches", false);
   stat(margin + colW * 3, remainingPct, "Remaining text", false);
   c.y += 34;
   doc.setDrawColor(...RULE);
@@ -400,11 +402,11 @@ export function buildPlagiarismReport(result: AnalysisResult, title: string, tex
   doc.setFont("helvetica", "bold");
   doc.setFontSize(8.5);
   doc.setTextColor(...PLAG);
-  doc.text("DOCUMENT SIMILARITY FINDINGS", margin, c.y);
+  doc.text("REPEATED-PASSAGE FINDINGS", margin, c.y);
   c.y += 18;
 
   if (!result.plagiarismMatches.length) {
-    paragraph(c, "No repeated sentences or external source matches were found in this document.", { color: MUTED });
+    paragraph(c, "No repeated passages within this document were found. External sources were not searched.", { color: MUTED });
   }
 
   result.plagiarismMatches.forEach((m, i) => {
@@ -434,8 +436,8 @@ export function buildPlagiarismReport(result: AnalysisResult, title: string, tex
     doc.setTextColor(...MUTED);
     doc.text(
       m.url
-        ? "External source match"
-        : "Exact repeated text within this document",
+        ? "Verified external source match"
+        : "Repeated passage within this document",
       margin + 30,
       ny,
     );
@@ -478,7 +480,7 @@ export function buildPlagiarismReport(result: AnalysisResult, title: string, tex
     map.set(normalize(m.sentence), {
       color: SOURCE_COLORS[i % SOURCE_COLORS.length]!,
       soft: PLAG_SOFT,
-      tag: `SOURCE ${i + 1} · ${m.similarity}%`,
+      tag: `REPEATED TEXT · ${m.similarity}%`,
     }),
   );
   renderDocumentBody(c, text, map, bodyHead);
