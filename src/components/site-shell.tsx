@@ -138,9 +138,16 @@ export function SiteShell({ children }: { children: ReactNode }) {
           <FooterCol title="Legal" links={LEGAL} />
         </div>
         <div className="border-border text-muted-foreground flex flex-wrap items-center justify-between gap-3 border-t px-5 py-5 text-xs">
-          <span>
-            © {new Date().getFullYear()} {BRAND.company}. All rights reserved.
-          </span>
+          <div className="flex flex-wrap items-center gap-x-2 gap-y-1">
+            <span>© {new Date().getFullYear()} {BRAND.company}. All rights reserved.</span>
+            <span aria-hidden="true">·</span>
+            <span>
+              Built by{" "}
+              <a href="https://greatmediaenterprise.vercel.app" target="_blank" rel="noreferrer noopener" className="font-semibold text-foreground transition-colors hover:text-primary">
+                Great Media Enterprise
+              </a>
+            </span>
+          </div>
           <div className="flex gap-4">
             {SOCIALS.map((s) => (
               <a key={s.href} href={s.href} target="_blank" rel="noreferrer noopener">
