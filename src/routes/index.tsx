@@ -195,14 +195,19 @@ function Home() {
       {/* Leadership */}
       <section className="border-y border-border bg-secondary/35 py-20">
         <div className="mx-auto grid max-w-6xl items-center gap-8 px-5 md:grid-cols-[1fr_2fr]">
-          <div className="mx-auto flex h-40 w-40 items-center justify-center rounded-full border-4 border-background bg-primary/10 font-display text-4xl font-extrabold text-primary shadow-xl">OG</div>
+          <div className="mx-auto w-full max-w-sm">
+            <img src="/great-leadership.jpg" alt="Okoh Great, CEO of Great Media Checker" className="aspect-[4/5] w-full rounded-2xl border border-border object-cover object-top shadow-xl" />
+          </div>
           <div>
             <p className="text-primary text-xs font-bold uppercase tracking-[0.18em]">Leadership</p>
-            <h2 className="font-display mt-2 text-3xl font-bold sm:text-4xl">Built with purpose. Led from Nigeria.</h2>
-            <p className="mt-4 text-lg font-semibold">Okoh Great</p>
-            <p className="text-primary text-sm font-semibold">CEO &amp; Co-Founder, Great Media Enterprise</p>
-            <p className="text-muted-foreground mt-3 max-w-2xl text-sm leading-7">Great Media Checker is developed by Great Media Enterprise to make practical document-integrity tools more accessible to students, researchers and institutions.</p>
-            <a className="mt-4 inline-flex text-sm font-semibold text-primary hover:underline" href="https://greatmediaenterprise.vercel.app" target="_blank" rel="noreferrer">Visit Great Media Enterprise <span aria-hidden="true">↗</span></a>
+            <h2 className="font-display mt-2 text-3xl font-bold sm:text-4xl">Leadership behind Great Media Checker</h2>
+            <p className="mt-5 text-xl font-bold">Okoh Great</p>
+            <p className="text-primary mt-1 text-sm font-semibold">CEO, Great Media Checker · CEO &amp; Founder, Great Media Enterprise</p>
+            <p className="text-muted-foreground mt-4 max-w-2xl text-sm leading-7">Okoh Great is a Nigerian technology entrepreneur, full-stack developer, AI website designer, data analyst and digital marketer. He founded Great Media Enterprise and leads the development of Great Media Checker, building practical digital tools that help students, researchers and organisations work with greater clarity and confidence.</p>
+            <div className="mt-5 flex flex-wrap gap-4">
+              <a className="inline-flex text-sm font-semibold text-primary hover:underline" href="https://www.linkedin.com/in/okohgreat/" target="_blank" rel="noreferrer">LinkedIn profile ↗</a>
+              <a className="inline-flex text-sm font-semibold text-primary hover:underline" href="https://greatmediaenterprise.vercel.app" target="_blank" rel="noreferrer">Great Media Enterprise website ↗</a>
+            </div>
           </div>
         </div>
       </section>
