@@ -240,8 +240,7 @@ export async function analyzeWithAi(text: string): Promise<AnalysisResult> {
             ? String(f["confidence"])
             : "Medium") as Confidence,
           reason: String(f["reason"] ?? "Stylistic patterns consistent with AI generation."),
-        }))
-    : [];
+        }));
 
   const localReview = heuristicAnalysis(text);
 
