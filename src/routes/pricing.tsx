@@ -58,7 +58,7 @@ function Pricing() {
                 <span className="text-muted-foreground text-xs font-normal">{plan.billing === "monthly" ? " /month" : " · one-time"}</span>
               )}
             </p>
-            <div className="grid grid-cols-2 gap-2 text-center">
+            <div className={`grid ${plan.combined > 0 ? "grid-cols-3" : "grid-cols-2"} gap-2 text-center`}>
               <div className="border-border/70 rounded-lg border p-2">
                 <p className="font-display text-base font-bold tabular-nums">{plan.plagiarism}</p>
                 <p className="text-muted-foreground text-[11px]">similarity credits</p>
@@ -67,6 +67,7 @@ function Pricing() {
                 <p className="font-display text-base font-bold tabular-nums">{plan.ai}</p>
                 <p className="text-muted-foreground text-[11px]">AI review credits</p>
               </div>
+              {plan.combined > 0 && <div className="border-border/70 rounded-lg border p-2"><p className="font-display text-base font-bold tabular-nums">{plan.combined}</p><p className="text-muted-foreground text-[11px]">combined credits</p></div>}
             </div>
             <p className="text-muted-foreground text-xs">
               {plan.maxWords > 0
