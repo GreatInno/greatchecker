@@ -75,21 +75,21 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "Great Media Checker — Similarity & AI Content Detection" },
+      { title: "Great Media Checker — Document Integrity Review" },
       {
         name: "description",
         content:
-          "Great Media Checker scans documents for similarity and AI-generated writing, with highlighted sentences and downloadable reports.",
+          "Great Media Checker helps review documents with writing-pattern indicators, repeated-text checks and clear downloadable findings.",
       },
       { name: "author", content: "Great Media Checker (GREAT TECH)" },
       {
         property: "og:title",
-        content: "Great Media Checker — Similarity & AI Content Detection",
+        content: "Great Media Checker — Document Integrity Review",
       },
       {
         property: "og:description",
         content:
-          "Check documents for similarity and AI-written text, with scores, highlights and PDF reports.",
+          "Review writing patterns and repeated text with clear explanations and downloadable reports.",
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
